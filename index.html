@@ -11,35 +11,35 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#edf2f5;color:#222;padding-bottom:90px;font-size:14px}
-header{height:70px;background:linear-gradient(120deg,#59d532,#12a938);display:flex;align-items:center;justify-content:center;color:white;font-size:23px;font-weight:bold;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px #0002}
+header{height:65px;background:linear-gradient(120deg,#59d532,#12a938);display:flex;align-items:center;justify-content:center;color:white;font-size:21px;font-weight:bold;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px #0002}
 .logo{letter-spacing:3px}
 .page{display:none;padding:14px}
 .page.active{display:block}
 button{cursor:pointer}
 #loading{text-align:center;padding:35px;color:#159d38}
 .auth-container{max-width:440px;margin:30px auto;background:white;padding:24px 18px;border-radius:16px;box-shadow:0 5px 20px #0001}
-.auth-title{text-align:center;color:#159d38;font-size:23px;margin-bottom:9px}
+.auth-title{text-align:center;color:#159d38;font-size:21px;margin-bottom:9px}
 .auth-description{text-align:center;color:#777;margin-bottom:20px;line-height:1.5}
 .auth-tabs{display:flex;margin-bottom:20px;background:#edf5ef;border-radius:9px;padding:4px}
 .auth-tabs button{flex:1;border:0;padding:11px 5px;border-radius:7px;background:transparent;font-size:14px;font-weight:bold;color:#555}
 .auth-tabs button.selected{background:#20b342;color:white}
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:bold;margin-bottom:7px;font-size:13px}
-.field input,.field select,.field textarea{width:100%;min-height:45px;border:1px solid #ddd;border-radius:9px;padding:10px;font-size:14px;outline:none;background:white}
+.field input,.field select,.field textarea{width:100%;min-height:43px;border:1px solid #ddd;border-radius:9px;padding:10px;font-size:14px;outline:none;background:white}
 .field textarea{min-height:85px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:#20b342}
 .phone-box{display:flex;gap:7px}
 .phone-prefix{display:flex;align-items:center;justify-content:center;background:#eaf7ed;color:#159d38;font-weight:bold;padding:0 10px;border-radius:9px;border:1px solid #ccebd3;white-space:nowrap}
 .phone-box input{flex:1;min-width:0}
-.main-button,.copy-button{width:100%;min-height:45px;border:0;border-radius:9px;background:linear-gradient(120deg,#59d532,#12a938);color:white;font-size:15px;font-weight:bold;margin-top:7px}
+.main-button,.copy-button{width:100%;min-height:43px;border:0;border-radius:9px;background:linear-gradient(120deg,#59d532,#12a938);color:white;font-size:14px;font-weight:bold;margin-top:7px}
 .main-button:disabled{opacity:.6}
 .auth-message{text-align:center;margin-top:13px;font-size:13px;line-height:1.5}
 .error{color:#d32f2f}.success{color:#159d38}
 #connectionScreen{display:none;position:fixed;inset:0;background:#fffffff5;z-index:1000;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
 .loader{width:50px;height:50px;border:5px solid #dff3e4;border-top:5px solid #20b342;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:20px}
 @keyframes spin{to{transform:rotate(360deg)}}
-#successToast{display:none;position:fixed;top:80px;left:5%;width:90%;padding:13px;background:#159d38;color:white;text-align:center;border-radius:10px;z-index:900;font-weight:bold}
-.carousel{position:relative;width:100%;height:245px;overflow:hidden;margin:0 auto 15px;border-radius:0 0 16px 16px}
+#successToast{display:none;position:fixed;top:75px;left:5%;width:90%;padding:13px;background:#159d38;color:white;text-align:center;border-radius:10px;z-index:900;font-weight:bold}
+.carousel{position:relative;width:100%;height:230px;overflow:hidden;margin:0 auto 15px;border-radius:0 0 16px 16px}
 .carousel-track{display:flex;height:100%;transition:transform .7s ease}
 .slide{min-width:100%;height:100%;padding:0 4px}
 .slide img{width:100%;height:100%;object-fit:cover;border-radius:15px}
@@ -50,67 +50,67 @@ button{cursor:pointer}
 .bell{font-size:21px;margin-right:10px}
 .notification-text{white-space:nowrap;color:#555;font-size:12px;animation:scrollText 18s linear infinite}
 @keyframes scrollText{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
-.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:25px}
-.action-card{background:white;min-height:115px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;box-shadow:0 4px 12px #0001;cursor:pointer;border-top:4px solid #d35c70}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.action-card{background:white;min-height:105px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;box-shadow:0 4px 12px #0001;cursor:pointer;border-top:4px solid #d35c70}
 .action-card.withdraw{border-top-color:#f4a400}
-.action-icon{width:55px;height:55px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:30px;color:white;background:linear-gradient(140deg,#d84b9d,#8d20d9)}
+.action-icon{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:27px;color:white;background:linear-gradient(140deg,#d84b9d,#8d20d9)}
 .withdraw .action-icon{background:linear-gradient(140deg,#ffbf00,#f07800)}
-.action-card strong{font-size:15px}
-.section-title{font-size:18px;margin:20px 0 13px;color:#151b23}
+.action-card strong{font-size:14px}
+.section-title{font-size:17px;margin:19px 0 12px;color:#151b23}
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:20px}
-.service-card{background:white;min-height:105px;border-radius:13px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:10px 4px;box-shadow:0 4px 12px #0001;cursor:pointer;text-align:center}
-.service-card .icon{font-size:32px}
+.service-card{background:white;min-height:100px;border-radius:13px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;padding:10px 4px;box-shadow:0 4px 12px #0001;cursor:pointer;text-align:center}
+.service-card .icon{font-size:29px}
 .service-card strong{font-size:12px}
 .home-information{background:white;padding:15px;border-radius:14px;margin-bottom:14px;box-shadow:0 3px 12px #0001}
-.home-information img{width:100%;height:145px;object-fit:cover;border-radius:9px;margin-bottom:13px}
-.home-information h2{color:#bd2424;margin-bottom:9px;font-size:18px}
-.home-information p{font-size:14px;line-height:1.6;color:#444}
+.home-information img{width:100%;height:140px;object-fit:cover;border-radius:9px;margin-bottom:12px}
+.home-information h2{color:#bd2424;margin-bottom:9px;font-size:17px}
+.home-information p{font-size:13px;line-height:1.6;color:#444}
 .invest-intro{background:white;padding:15px;border-radius:12px;margin-bottom:14px;box-shadow:0 3px 10px #0001}
-.invest-intro h2{color:#159d38;font-size:19px;margin-bottom:7px}
+.invest-intro h2{color:#159d38;font-size:18px;margin-bottom:7px}
 .invest-intro p{color:#666;line-height:1.5;font-size:13px}
 .product-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
-.product-tab{border:0;border-radius:8px;background:white;color:#555;padding:11px 4px;font-size:14px;font-weight:bold;box-shadow:0 2px 7px #0001}
+.product-tab{border:0;border-radius:8px;background:white;color:#555;padding:10px 4px;font-size:13px;font-weight:bold;box-shadow:0 2px 7px #0001}
 .product-tab.active{background:#20b342;color:white}
 .product-list{display:flex;flex-direction:column;gap:13px}
 .product-card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 4px 13px #0001;border:1px solid #e8e8e8}
-.product-photo{width:100%;height:155px;object-fit:cover;display:block;background:#eaf7ed}
+.product-photo{width:100%;height:145px;object-fit:cover;display:block;background:#eaf7ed}
 .product-content{padding:13px}
-.product-name{font-size:18px;font-weight:bold;color:#159d38;margin-bottom:9px}
-.product-price{font-size:20px;font-weight:bold;color:#e32626;margin-bottom:12px}
+.product-name{font-size:16px;font-weight:bold;color:#159d38;margin-bottom:9px}
+.product-price{font-size:18px;font-weight:bold;color:#e32626;margin-bottom:12px}
 .product-details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.product-detail{background:#f7f9f7;padding:10px 8px;border-radius:8px;min-height:55px}
+.product-detail{background:#f7f9f7;padding:10px 8px;border-radius:8px;min-height:53px}
 .product-detail span{display:block;color:#666;font-size:11px;margin-bottom:5px}
-.product-detail strong{display:block;color:#222;font-size:13px}
+.product-detail strong{display:block;color:#222;font-size:12px}
 .product-total{margin-top:9px;background:#f0f8f1;padding:10px;border-radius:8px;display:flex;justify-content:space-between;gap:8px}
 .product-total span{font-size:12px;color:#444}
-.product-total strong{font-size:14px;color:#159d38;text-align:right}
-.buy-button{width:100%;height:43px;margin-top:12px;border:0;border-radius:8px;background:linear-gradient(120deg,#59d532,#12a938);color:white;font-size:14px;font-weight:bold}
-.product-coming{display:none;background:white;border-radius:12px;padding:28px 15px;text-align:center;color:#777;line-height:1.7}
-.product-coming strong{display:block;color:#159d38;font-size:18px;margin-bottom:8px}
-.profile-top{background:white;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:11px;margin-bottom:15px;font-weight:bold}
+.product-total strong{font-size:13px;color:#159d38;text-align:right}
+.buy-button{width:100%;height:41px;margin-top:12px;border:0;border-radius:8px;background:linear-gradient(120deg,#59d532,#12a938);color:white;font-size:13px;font-weight:bold}
+.product-coming{display:none;background:white;border-radius:12px;padding:25px 15px;text-align:center;color:#777;line-height:1.7}
+.product-coming strong{display:block;color:#159d38;font-size:16px;margin-bottom:8px}
+.profile-top{background:white;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:11px;margin-bottom:15px;font-weight:bold}
 .vip{color:#d6a000}
 .wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wallet-card{min-height:115px;border-radius:17px;padding:17px 12px;background:linear-gradient(130deg,#65d843,#16ae39);color:white;box-shadow:0 5px 12px #0002}
-.wallet-card h3{font-size:14px;font-weight:normal;line-height:1.5;margin-bottom:10px}
-.wallet-card strong{font-size:20px}
+.wallet-card{min-height:105px;border-radius:15px;padding:15px 11px;background:linear-gradient(130deg,#65d843,#16ae39);color:white;box-shadow:0 5px 12px #0002}
+.wallet-card h3{font-size:13px;font-weight:normal;line-height:1.5;margin-bottom:10px}
+.wallet-card strong{font-size:18px}
 .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat-card{background:white;padding:15px 12px;border-radius:13px;box-shadow:0 4px 10px #0001;border-top:4px solid #20b342}
-.stat-card p{color:#777;line-height:1.5;margin-bottom:6px;font-size:13px}
-.stat-card strong{font-size:18px}
-.menu-item{background:white;border-radius:10px;padding:12px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:bold;cursor:pointer}
+.stat-card{background:white;padding:14px 11px;border-radius:13px;box-shadow:0 4px 10px #0001;border-top:4px solid #20b342}
+.stat-card p{color:#777;line-height:1.5;margin-bottom:6px;font-size:12px}
+.stat-card strong{font-size:16px}
+.menu-item{background:white;border-radius:10px;padding:11px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:bold;cursor:pointer}
 .menu-left{display:flex;align-items:center;gap:11px}
-.menu-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(130deg,#61d83d,#13b03c);display:flex;align-items:center;justify-content:center;color:white;font-size:21px}
-.arrow{color:#8a805f;font-size:22px}
+.menu-icon{width:39px;height:39px;border-radius:11px;background:linear-gradient(130deg,#61d83d,#13b03c);display:flex;align-items:center;justify-content:center;color:white;font-size:19px}
+.arrow{color:#8a805f;font-size:21px}
 .empty-card{background:white;padding:20px 15px;text-align:center;border-radius:12px;line-height:1.6;color:#666}
-.back-button{background:#20b342;color:white;border:0;padding:10px 16px;border-radius:8px;margin-bottom:13px;font-weight:bold}
+.back-button{background:#20b342;color:white;border:0;padding:10px 15px;border-radius:8px;margin-bottom:13px;font-weight:bold}
 .referral-box{background:white;padding:15px;border-radius:13px;box-shadow:0 3px 12px #0001;margin-bottom:15px}
-.referral-box h3{color:#159d38;margin-bottom:9px;font-size:16px}
+.referral-box h3{color:#159d38;margin-bottom:9px;font-size:15px}
 .referral-box p{color:#666;line-height:1.5;margin-bottom:10px;font-size:13px}
 .referral-link{width:100%;min-height:42px;border:1px solid #ccebd3;background:#f2faf4;border-radius:8px;padding:10px;color:#176b30;font-size:12px;overflow-wrap:anywhere;margin-bottom:9px}
-.copy-button{min-height:42px;font-size:13px;margin-top:5px}
+.copy-button{min-height:40px;font-size:13px;margin-top:5px}
 .level-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
 .level-card{background:white;border-radius:11px;padding:13px 9px;text-align:center;box-shadow:0 3px 10px #0001;border-top:4px solid #20b342}
-.level-card strong{display:block;font-size:20px;color:#159d38;margin-bottom:5px}
+.level-card strong{display:block;font-size:19px;color:#159d38;margin-bottom:5px}
 .level-card span{display:block;color:#666;font-size:12px}
 .team-list{display:flex;flex-direction:column;gap:9px}
 .team-member{background:white;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -118,42 +118,55 @@ button{cursor:pointer}
 .team-member small{color:#888}
 .team-level{background:#eaf7ed;color:#159d38;padding:6px 8px;border-radius:15px;font-size:11px;font-weight:bold}
 .team-message{background:white;border-radius:10px;padding:17px;text-align:center;color:#777;line-height:1.6}
-.bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:70px;background:white;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -3px 12px #0001;z-index:30}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:68px;background:white;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -3px 12px #0001;z-index:30}
 .nav-item{flex:1;text-align:center;color:#aaa;font-size:11px;cursor:pointer;padding:6px 0}
-.nav-icon{display:block;font-size:23px;margin-bottom:3px}
+.nav-icon{display:block;font-size:22px;margin-bottom:3px}
 .nav-item.active{color:#16b77b;font-weight:bold}
 .sub-box{background:white;padding:15px;border-radius:12px;line-height:1.6}
 .payment-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.payment-option{border:1px solid #dce9df;background:white;border-radius:11px;padding:15px 8px;text-align:center;font-weight:bold;line-height:1.5}
+.payment-option{border:1px solid #dce9df;background:white;border-radius:11px;padding:13px 8px;text-align:center;font-weight:bold;line-height:1.5}
 .payment-option.active{border:2px solid #20b342;background:#f0faf2;color:#159d38}
 .payment-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.payment-method{border:1px solid #ddd;border-radius:8px;padding:12px 5px;background:white;font-size:13px}
+.payment-method{border:1px solid #ddd;border-radius:8px;padding:12px 5px;background:white;font-size:12px}
 .payment-method.active{border:2px solid #20b342;color:#159d38;background:#f0faf2}
 .info-box{background:#f1f8f2;border:1px solid #d8eddb;padding:12px;border-radius:9px;margin:12px 0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .chat-box{background:white;border-radius:12px;padding:12px;min-height:300px;display:flex;flex-direction:column}
-.chat-messages{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:5px 0}
+.chat-messages{height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:5px 0}
 .chat-bubble{max-width:85%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .chat-bubble.mine{align-self:flex-end;background:#dcf5e2;color:#205c2c}
 .chat-bubble.theirs{align-self:flex-start;background:#f0f2f3;color:#333}
 .chat-time{font-size:10px;color:#888;margin-top:4px}
 .chat-compose{display:flex;gap:7px;margin-top:10px}
 .chat-compose input{flex:1;min-width:0;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:13px}
-.chat-compose button{border:0;border-radius:8px;background:#20b342;color:white;padding:0 15px;font-weight:bold}
+.chat-compose button{border:0;border-radius:8px;background:#20b342;color:white;padding:0 14px;font-weight:bold}
 .quick-replies{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
 .quick-replies button{white-space:nowrap;border:1px solid #cde8d2;background:#f3faf4;color:#28743a;border-radius:20px;padding:7px 10px;font-size:11px}
 .support-link{display:block;background:white;padding:13px;border-radius:9px;margin:8px 0;color:#159d38;text-decoration:none;font-weight:bold;border:1px solid #e5eee7}
-#adminPanel{display:none}
-.admin-card{background:white;padding:13px;border-radius:11px;margin:10px 0}
+.admin-card{background:white;padding:14px;border-radius:11px;margin:10px 0;box-shadow:0 2px 8px #0001}
+.admin-card h3{font-size:15px;color:#159d38;margin-bottom:10px}
+.admin-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.admin-stat{background:#f3faf4;padding:12px;border-radius:9px}
+.admin-stat span{display:block;color:#777;font-size:11px;margin-bottom:6px}
+.admin-stat strong{font-size:18px;color:#159d38}
+.admin-tabs{display:flex;gap:7px;overflow-x:auto;margin:12px 0}
+.admin-tabs button{white-space:nowrap;border:0;background:white;border-radius:8px;padding:10px 12px;color:#444;font-size:12px}
+.admin-tabs button.active{background:#159d38;color:white}
+.admin-section{display:none}
+.admin-section.active{display:block}
+.admin-table-wrap{overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;min-width:570px}
+.admin-table th,.admin-table td{padding:10px 8px;border-bottom:1px solid #eee;text-align:left;font-size:11px}
+.admin-table th{background:#f2f8f3;color:#28743a}
+.admin-action{border:0;border-radius:6px;background:#159d38;color:white;padding:8px 10px;font-size:11px}
+.admin-note{font-size:12px;color:#777;line-height:1.6}
 @media(max-width:380px){
-.carousel{height:205px}
-.action-icon{width:47px;height:47px;font-size:25px}
-.action-card strong{font-size:13px}
-.wallet-card{padding:14px 9px}
+.carousel{height:200px}
+.action-icon{width:45px;height:45px;font-size:24px}
+.action-card strong{font-size:12px}
+.wallet-card{padding:13px 9px}
 .wallet-card h3{font-size:12px}
-.product-photo{height:135px}
+.product-photo{height:130px}
 .product-content{padding:10px}
-.product-name{font-size:16px}
-.product-price{font-size:18px}
 }
 </style>
 </head>
@@ -240,6 +253,12 @@ button{cursor:pointer}
 <div class="notification-text">Bienvenue sur AIGOLCI ! Découvrez nos services et votre espace personnel.</div>
 </div>
 
+<!-- Bouton administrateur visible uniquement pour le compte admin -->
+<div id="homeAdminButton" class="admin-card" style="display:none;border-left:4px solid #159d38;cursor:pointer" onclick="openAdmin()">
+<strong style="color:#159d38">⚙ ADMINISTRATION AIGOLCI</strong>
+<p class="admin-note" style="margin-top:5px">Accéder à votre espace de gestion.</p>
+</div>
+
 <div class="action-grid">
 <div class="action-card" onclick="openMenu('recharge')">
 <div class="action-icon">＋</div><strong>Recharge</strong>
@@ -271,7 +290,7 @@ button{cursor:pointer}
 <section id="investPage" class="page">
 <div class="invest-intro">
 <h2>Nos produits</h2>
-<p>Consultez les informations de chaque produit avant de faire votre choix.</p>
+<p>Consultez les informations de chaque produit avant de faire votre choix. Les montants annoncés ne constituent pas une garantie de revenu.</p>
 </div>
 <div class="product-tabs">
 <button class="product-tab active" onclick="showProductCategory('M1',this)">M1</button>
@@ -370,22 +389,125 @@ Les produits seront ajoutés prochainement.
 <div class="sub-box" id="subContent"></div>
 </section>
 
+<!-- ESPACE ADMINISTRATEUR INTEGRE DANS LE MEME INDEX.HTML -->
 <section id="adminPage" class="page">
 <button class="back-button" onclick="goBack()">← Retour</button>
-<h2 class="section-title">Administration AIGOLCI</h2>
+<h2 class="section-title">⚙ Administration AIGOLCI</h2>
+
 <div class="admin-card">
-<h3>Configuration des paiements</h3>
-<p style="color:#777;margin:7px 0">La configuration des coordonnées sera reliée à la base de données d'administration.</p>
-<div class="info-box">Les numéros Mobile Money et adresses crypto doivent être enregistrés et vérifiés par l'administrateur avant leur affichage aux membres.</div>
+<strong style="color:#159d38">Espace administrateur</strong>
+<p class="admin-note" style="margin-top:6px">Connecté avec un compte autorisé par le rôle administrateur Supabase.</p>
+</div>
+
+<div class="admin-stats">
+<div class="admin-stat"><span>Membres chargés</span><strong id="adminMemberCount">0</strong></div>
+<div class="admin-stat"><span>Portefeuilles chargés</span><strong id="adminWalletCount">0</strong></div>
+<div class="admin-stat"><span>Achats enregistrés</span><strong id="adminPurchaseCount">0</strong></div>
+<div class="admin-stat"><span>Transactions chargées</span><strong id="adminTransactionCount">0</strong></div>
+</div>
+
+<button class="main-button" onclick="loadAdminDashboard()">Actualiser le tableau de bord</button>
+<div id="adminStatus" class="info-box">Chargement des données administratives...</div>
+
+<div class="admin-tabs">
+<button class="active" onclick="showAdminTab('adminOverview',this)">Vue générale</button>
+<button onclick="showAdminTab('adminMembers',this)">Membres</button>
+<button onclick="showAdminTab('adminWallets',this)">Portefeuilles</button>
+<button onclick="showAdminTab('adminProducts',this)">Produits</button>
+<button onclick="showAdminTab('adminPurchases',this)">Achats</button>
+<button onclick="showAdminTab('adminTransactions',this)">Transactions</button>
+</div>
+
+<div id="adminOverview" class="admin-section active">
+<div class="admin-card">
+<h3>Gestion de la plateforme</h3>
+<p class="admin-note">Consultez les différents espaces de gestion. Les opérations financières doivent être confirmées uniquement après vérification des paiements réels.</p>
 </div>
 <div class="admin-card">
-<h3>Messages du service client</h3>
-<p style="color:#777;margin:7px 0">Les messages des membres apparaissent dans la conversation une fois la table de discussion configurée.</p>
+<h3>Créditer un portefeuille</h3>
+<p class="admin-note">Utilisez cette fonction uniquement après réception et vérification effective du paiement.</p>
+<div class="field">
+<label>Identifiant UUID du membre</label>
+<input id="adminCreditUser" placeholder="Identifiant du membre">
+</div>
+<div class="field">
+<label>Montant en FC</label>
+<input id="adminCreditAmount" type="number" min="1" step="1" placeholder="Montant à créditer">
+</div>
+<div class="field">
+<label>Motif du crédit</label>
+<input id="adminCreditDescription" value="Recharge vérifiée par administration">
+</div>
+<button class="main-button" onclick="adminCreditWallet()">Confirmer le crédit</button>
+</div>
+</div>
+
+<div id="adminMembers" class="admin-section">
+<div class="admin-card">
+<h3>Liste des membres</h3>
+<input id="adminMemberSearch" placeholder="Rechercher nom, téléphone ou code..." oninput="renderAdminMembers()">
+<div class="admin-table-wrap">
+<table class="admin-table">
+<thead><tr><th>Nom</th><th>Téléphone</th><th>Code</th><th>Rôle</th><th>ID</th></tr></thead>
+<tbody id="adminMembersTable"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div id="adminWallets" class="admin-section">
+<div class="admin-card">
+<h3>Portefeuilles des membres</h3>
+<div class="admin-table-wrap">
+<table class="admin-table">
+<thead><tr><th>Membre</th><th>Téléphone</th><th>Solde</th><th>ID membre</th></tr></thead>
+<tbody id="adminWalletsTable"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div id="adminProducts" class="admin-section">
+<div class="admin-card">
+<h3>Produits enregistrés</h3>
+<div class="admin-table-wrap">
+<table class="admin-table">
+<thead><tr><th>Code</th><th>Produit</th><th>Prix</th><th>Montant quotidien annoncé</th><th>Durée</th></tr></thead>
+<tbody id="adminProductsTable"></tbody>
+</table>
+</div>
+<p class="admin-note">Les données affichées proviennent de la base de données si la fonction administrative est installée.</p>
+</div>
+</div>
+
+<div id="adminPurchases" class="admin-section">
+<div class="admin-card">
+<h3>Achats des membres</h3>
+<div class="admin-table-wrap">
+<table class="admin-table">
+<thead><tr><th>Membre</th><th>Téléphone</th><th>Produit</th><th>Prix</th><th>Statut</th><th>Date</th></tr></thead>
+<tbody id="adminPurchasesTable"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div id="adminTransactions" class="admin-section">
+<div class="admin-card">
+<h3>Historique des transactions</h3>
+<div class="admin-table-wrap">
+<table class="admin-table">
+<thead><tr><th>Membre</th><th>Téléphone</th><th>Type</th><th>Montant</th><th>Description</th><th>Date</th></tr></thead>
+<tbody id="adminTransactionsTable"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="admin-card">
+<h3>Service client et paiements</h3>
+<p class="admin-note">Les coordonnées de paiement, les conversations, les demandes de retrait et les liens d'assistance nécessitent leurs tables et règles de sécurité spécifiques dans Supabase. Ils ne sont pas modifiés par ce tableau de bord.</p>
 <button class="copy-button" onclick="navigate('servicePage',document.querySelectorAll('.nav-item')[2])">Ouvrir le service client</button>
-</div>
-<div class="admin-card">
-<h3>Liens d'assistance</h3>
-<p style="color:#777;margin:7px 0">Les liens WhatsApp et Telegram seront configurés dans l'espace d'administration.</p>
 </div>
 </section>
 
@@ -408,7 +530,7 @@ auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
 
 let currentUser=null,currentProfile=null,currentReferralLink='';
 let currentSlide=0,previousPage='mePage',currentPaymentMode='mobile',currentPaymentMethod='';
-let chatTimer=null;
+let adminData={members:[],wallets:[],products:[],purchases:[],transactions:[]};
 
 const products=[
 {code:'M1-1',name:'Mangoustan-1',price:15500,daily:1000,limit:1,days:30,total:30000},
@@ -571,10 +693,15 @@ document.getElementById('loading').style.display='none';
 document.getElementById('auth').style.display='none';
 document.getElementById('app').style.display='block';
 document.getElementById('memberPhone').textContent=session.user.phone||'Mon compte';
+document.getElementById('adminMenu').style.display='none';
+document.getElementById('homeAdminButton').style.display='none';
 try{
 await loadMyProfile();
 displayReferralLink();
-if(currentProfile.role==='admin')document.getElementById('adminMenu').style.display='flex';
+if(currentProfile.role==='admin'){
+document.getElementById('adminMenu').style.display='flex';
+document.getElementById('homeAdminButton').style.display='block';
+}
 }catch(error){console.error(error)}
 renderProducts();
 await loadWallet();
@@ -585,6 +712,8 @@ currentUser=null;currentProfile=null;currentReferralLink='';
 document.getElementById('loading').style.display='none';
 document.getElementById('app').style.display='none';
 document.getElementById('auth').style.display='block';
+document.getElementById('adminMenu').style.display='none';
+document.getElementById('homeAdminButton').style.display='none';
 initializeReferralCode();
 }
 function navigate(page,element){
@@ -735,7 +864,7 @@ if(!box||!currentUser)return;
 box.innerHTML='<div class="team-message">Chargement des messages...</div>';
 try{
 const {data,error}=await supabaseClient.from('aigolci_chat_messages')
-.select('id,user_id,message,created_at').eq('user_id',currentUser.id)
+.select('id,user_id,message,sender_role,created_at').eq('user_id',currentUser.id)
 .order('created_at',{ascending:true});
 if(error)throw error;
 box.innerHTML='';
@@ -766,10 +895,160 @@ input.value='';await loadChat();
 }catch(error){alert('Le chat doit être configuré dans Supabase avant l’envoi des messages.')}
 }
 
+/* ADMINISTRATION */
 function openAdmin(){
-if(currentProfile?.role!=='admin'){alert('Accès réservé à l’administration.');return}
-previousPage='mePage';navigate('adminPage',null);
+if(!currentUser||currentProfile?.role!=='admin'){
+alert('Accès réservé à l’administration.');
+return;
 }
+previousPage='mePage';
+navigate('adminPage',null);
+loadAdminDashboard();
+}
+
+function showAdminTab(id,button){
+document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.admin-tabs button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+}
+
+async function loadAdminDashboard(){
+if(!currentUser||currentProfile?.role!=='admin'){
+alert('Accès administrateur refusé.');
+return;
+}
+const status=document.getElementById('adminStatus');
+status.textContent='Chargement des données administratives...';
+
+try{
+const {data,error}=await supabaseClient.rpc('aigolci_admin_dashboard');
+if(error)throw error;
+if(!data||typeof data!=='object')throw new Error('Réponse administrative invalide.');
+
+adminData={
+members:Array.isArray(data.members)?data.members:[],
+wallets:Array.isArray(data.wallets)?data.wallets:[],
+products:Array.isArray(data.products)?data.products:[],
+purchases:Array.isArray(data.purchases)?data.purchases:[],
+transactions:Array.isArray(data.transactions)?data.transactions:[]
+};
+
+document.getElementById('adminMemberCount').textContent=adminData.members.length;
+document.getElementById('adminWalletCount').textContent=adminData.wallets.length;
+document.getElementById('adminPurchaseCount').textContent=adminData.purchases.length;
+document.getElementById('adminTransactionCount').textContent=adminData.transactions.length;
+
+renderAdminMembers();
+renderAdminWallets();
+renderAdminProducts();
+renderAdminPurchases();
+renderAdminTransactions();
+
+status.textContent='Données administratives chargées.';
+}catch(error){
+console.error('Administration:',error);
+status.textContent='Chargement impossible : '+error.message+'. Vérifiez que la fonction SQL aigolci_admin_dashboard existe et que les tables utilisées sont installées.';
+}
+}
+
+function renderAdminMembers(){
+const search=(document.getElementById('adminMemberSearch')?.value||'').toLowerCase();
+const rows=adminData.members.filter(m=>
+String(m.full_name||'').toLowerCase().includes(search)||
+String(m.phone||'').includes(search)||
+String(m.member_code||'').toLowerCase().includes(search)
+);
+document.getElementById('adminMembersTable').innerHTML=rows.map(m=>`
+<tr>
+<td>${escapeHTML(m.full_name)}</td>
+<td>${escapeHTML(m.phone)}</td>
+<td>${escapeHTML(m.member_code)}</td>
+<td>${escapeHTML(m.role)}</td>
+<td>${escapeHTML(m.id)}</td>
+</tr>`).join('')||'<tr><td colspan="5">Aucun membre trouvé.</td></tr>';
+}
+
+function renderAdminWallets(){
+document.getElementById('adminWalletsTable').innerHTML=adminData.wallets.map(w=>`
+<tr>
+<td>${escapeHTML(w.full_name)}</td>
+<td>${escapeHTML(w.phone)}</td>
+<td><strong>${money(w.balance_cdf)}</strong></td>
+<td>${escapeHTML(w.user_id)}</td>
+</tr>`).join('')||'<tr><td colspan="4">Aucun portefeuille trouvé.</td></tr>';
+}
+
+function renderAdminProducts(){
+document.getElementById('adminProductsTable').innerHTML=adminData.products.map(p=>`
+<tr>
+<td>${escapeHTML(p.product_code)}</td>
+<td>${escapeHTML(p.product_name)}</td>
+<td>${money(p.price_cdf)}</td>
+<td>${money(p.daily_income_cdf)}</td>
+<td>${escapeHTML(p.duration_days)} jours</td>
+</tr>`).join('')||'<tr><td colspan="5">Aucun produit trouvé ou table non configurée.</td></tr>';
+}
+
+function renderAdminPurchases(){
+document.getElementById('adminPurchasesTable').innerHTML=adminData.purchases.map(p=>`
+<tr>
+<td>${escapeHTML(p.full_name)}</td>
+<td>${escapeHTML(p.phone)}</td>
+<td>${escapeHTML(p.product_name)}</td>
+<td>${money(p.price_paid_cdf)}</td>
+<td>${escapeHTML(p.status)}</td>
+<td>${escapeHTML(p.created_at)}</td>
+</tr>`).join('')||'<tr><td colspan="6">Aucun achat trouvé.</td></tr>';
+}
+
+function renderAdminTransactions(){
+document.getElementById('adminTransactionsTable').innerHTML=adminData.transactions.map(t=>`
+<tr>
+<td>${escapeHTML(t.full_name)}</td>
+<td>${escapeHTML(t.phone)}</td>
+<td>${escapeHTML(t.transaction_type)}</td>
+<td>${money(t.amount_cdf)}</td>
+<td>${escapeHTML(t.description)}</td>
+<td>${escapeHTML(t.created_at)}</td>
+</tr>`).join('')||'<tr><td colspan="6">Aucune transaction trouvée.</td></tr>';
+}
+
+async function adminCreditWallet(){
+if(!currentUser||currentProfile?.role!=='admin'){
+alert('Accès administrateur refusé.');
+return;
+}
+const userId=document.getElementById('adminCreditUser').value.trim();
+const amount=Number(document.getElementById('adminCreditAmount').value);
+const description=document.getElementById('adminCreditDescription').value.trim();
+
+if(!userId){
+alert('Entrez l’identifiant UUID du membre.');
+return;
+}
+if(!Number.isSafeInteger(amount)||amount<=0){
+alert('Entrez un montant entier positif.');
+return;
+}
+if(!confirm('Confirmer le crédit de '+money(amount)+' pour ce membre ? Vérifiez que le paiement a réellement été reçu.'))return;
+
+try{
+const {error}=await supabaseClient.rpc('aigolci_admin_credit_wallet',{
+p_user_id:userId,
+p_amount:amount,
+p_description:description||'Crédit vérifié par administration'
+});
+if(error)throw error;
+alert('Crédit enregistré.');
+document.getElementById('adminCreditAmount').value='';
+document.getElementById('adminCreditUser').value='';
+await loadAdminDashboard();
+}catch(error){
+alert('Crédit impossible : '+error.message);
+}
+}
+
 async function logout(){
 if(!confirm('Voulez-vous vous déconnecter ?'))return;
 const {error}=await supabaseClient.auth.signOut();
