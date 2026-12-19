@@ -3,42 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#20B342">
-<meta name="description" content="AIGOLCI - Votre plateforme digitale.">
-<title>AIGOLCI - Plateforme</title>
+<meta name="theme-color" content="#0756B8">
+<meta name="description" content="GOLDCI - Votre plateforme digitale.">
+<title>GOLDCI - Plateforme</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#edf2f5;color:#222;padding-bottom:90px;font-size:14px}
-header{height:65px;background:linear-gradient(120deg,#59d532,#12a938);display:flex;align-items:center;justify-content:center;color:white;font-size:21px;font-weight:bold;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px #0002}
-.logo{letter-spacing:3px}
+header{height:65px;background:linear-gradient(120deg,#1685ef,#06469e);display:flex;align-items:center;justify-content:center;color:white;font-size:22px;font-weight:bold;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px #0002}
+.logo{letter-spacing:4px}
 .page{display:none;padding:14px}
 .page.active{display:block}
 button{cursor:pointer}
-#loading{text-align:center;padding:35px;color:#159d38}
+#loading{text-align:center;padding:35px;color:#0756b8}
 .auth-container{max-width:440px;margin:30px auto;background:white;padding:24px 18px;border-radius:16px;box-shadow:0 5px 20px #0001}
-.auth-title{text-align:center;color:#159d38;font-size:21px;margin-bottom:9px}
+.auth-title{text-align:center;color:#0756b8;font-size:21px;margin-bottom:9px}
 .auth-description{text-align:center;color:#777;margin-bottom:20px;line-height:1.5}
-.auth-tabs{display:flex;margin-bottom:20px;background:#edf5ef;border-radius:9px;padding:4px}
+.auth-tabs{display:flex;margin-bottom:20px;background:#edf5ff;border-radius:9px;padding:4px}
 .auth-tabs button{flex:1;border:0;padding:11px 5px;border-radius:7px;background:transparent;font-size:14px;font-weight:bold;color:#555}
-.auth-tabs button.selected{background:#20b342;color:white}
+.auth-tabs button.selected{background:#0756b8;color:white}
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:bold;margin-bottom:7px;font-size:13px}
 .field input,.field select,.field textarea{width:100%;min-height:43px;border:1px solid #ddd;border-radius:9px;padding:10px;font-size:14px;outline:none;background:white}
 .field textarea{min-height:85px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#20b342}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#0756b8}
 .phone-box{display:flex;gap:7px}
-.phone-prefix{display:flex;align-items:center;justify-content:center;background:#eaf7ed;color:#159d38;font-weight:bold;padding:0 10px;border-radius:9px;border:1px solid #ccebd3;white-space:nowrap}
+.phone-prefix{display:flex;align-items:center;justify-content:center;background:#eaf3ff;color:#0756b8;font-weight:bold;padding:0 10px;border-radius:9px;border:1px solid #c9ddf7;white-space:nowrap}
 .phone-box input{flex:1;min-width:0}
-.main-button,.copy-button{width:100%;min-height:43px;border:0;border-radius:9px;background:linear-gradient(120deg,#59d532,#12a938);color:white;font-size:14px;font-weight:bold;margin-top:7px}
+.main-button,.copy-button{width:100%;min-height:43px;border:0;border-radius:9px;background:linear-gradient(120deg,#1685ef,#06469e);color:white;font-size:14px;font-weight:bold;margin-top:7px}
 .main-button:disabled{opacity:.6}
 .auth-message{text-align:center;margin-top:13px;font-size:13px;line-height:1.5}
-.error{color:#d32f2f}.success{color:#159d38}
+.error{color:#d32f2f}.success{color:#0756b8}
 #connectionScreen{display:none;position:fixed;inset:0;background:#fffffff5;z-index:1000;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
-.loader{width:50px;height:50px;border:5px solid #dff3e4;border-top:5px solid #20b342;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:20px}
+.loader{width:50px;height:50px;border:5px solid #dceaff;border-top:5px solid #0756b8;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:20px}
 @keyframes spin{to{transform:rotate(360deg)}}
-#successToast{display:none;position:fixed;top:75px;left:5%;width:90%;padding:13px;background:#159d38;color:white;text-align:center;border-radius:10px;z-index:900;font-weight:bold}
+#successToast{display:none;position:fixed;top:75px;left:5%;width:90%;padding:13px;background:#0756b8;color:white;text-align:center;border-radius:10px;z-index:900;font-weight:bold}
 .carousel{position:relative;width:100%;height:230px;overflow:hidden;margin:0 auto 15px;border-radius:0 0 16px 16px}
 .carousel-track{display:flex;height:100%;transition:transform .7s ease}
 .slide{min-width:100%;height:100%;padding:0 4px}
@@ -51,9 +51,9 @@ button{cursor:pointer}
 .notification-text{white-space:nowrap;color:#555;font-size:12px;animation:scrollText 18s linear infinite}
 @keyframes scrollText{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
 .action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
-.action-card{background:white;min-height:105px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;box-shadow:0 4px 12px #0001;cursor:pointer;border-top:4px solid #d35c70}
+.action-card{background:white;min-height:105px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;box-shadow:0 4px 12px #0001;cursor:pointer;border-top:4px solid #0756b8}
 .action-card.withdraw{border-top-color:#f4a400}
-.action-icon{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:27px;color:white;background:linear-gradient(140deg,#d84b9d,#8d20d9)}
+.action-icon{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:27px;color:white;background:linear-gradient(140deg,#1685ef,#06469e)}
 .withdraw .action-icon{background:linear-gradient(140deg,#ffbf00,#f07800)}
 .action-card strong{font-size:14px}
 .section-title{font-size:17px;margin:19px 0 12px;color:#151b23}
@@ -63,102 +63,114 @@ button{cursor:pointer}
 .service-card strong{font-size:12px}
 .home-information{background:white;padding:15px;border-radius:14px;margin-bottom:14px;box-shadow:0 3px 12px #0001}
 .home-information img{width:100%;height:140px;object-fit:cover;border-radius:9px;margin-bottom:12px}
-.home-information h2{color:#bd2424;margin-bottom:9px;font-size:17px}
+.home-information h2{color:#0756b8;margin-bottom:9px;font-size:17px}
 .home-information p{font-size:13px;line-height:1.6;color:#444}
 .invest-intro{background:white;padding:15px;border-radius:12px;margin-bottom:14px;box-shadow:0 3px 10px #0001}
-.invest-intro h2{color:#159d38;font-size:18px;margin-bottom:7px}
+.invest-intro h2{color:#0756b8;font-size:18px;margin-bottom:7px}
 .invest-intro p{color:#666;line-height:1.5;font-size:13px}
 .product-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
 .product-tab{border:0;border-radius:8px;background:white;color:#555;padding:10px 4px;font-size:13px;font-weight:bold;box-shadow:0 2px 7px #0001}
-.product-tab.active{background:#20b342;color:white}
+.product-tab.active{background:#0756b8;color:white}
 .product-list{display:flex;flex-direction:column;gap:13px}
 .product-card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 4px 13px #0001;border:1px solid #e8e8e8}
-.product-photo{width:100%;height:145px;object-fit:cover;display:block;background:#eaf7ed}
+.product-photo{width:100%;height:145px;object-fit:cover;display:block;background:#eaf3ff}
 .product-content{padding:13px}
-.product-name{font-size:16px;font-weight:bold;color:#159d38;margin-bottom:9px}
+.product-name{font-size:16px;font-weight:bold;color:#0756b8;margin-bottom:9px}
 .product-price{font-size:18px;font-weight:bold;color:#e32626;margin-bottom:12px}
 .product-details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.product-detail{background:#f7f9f7;padding:10px 8px;border-radius:8px;min-height:53px}
+.product-detail{background:#f7f9fc;padding:10px 8px;border-radius:8px;min-height:53px}
 .product-detail span{display:block;color:#666;font-size:11px;margin-bottom:5px}
 .product-detail strong{display:block;color:#222;font-size:12px}
-.product-total{margin-top:9px;background:#f0f8f1;padding:10px;border-radius:8px;display:flex;justify-content:space-between;gap:8px}
+.product-total{margin-top:9px;background:#edf5ff;padding:10px;border-radius:8px;display:flex;justify-content:space-between;gap:8px}
 .product-total span{font-size:12px;color:#444}
-.product-total strong{font-size:13px;color:#159d38;text-align:right}
-.buy-button{width:100%;height:41px;margin-top:12px;border:0;border-radius:8px;background:linear-gradient(120deg,#59d532,#12a938);color:white;font-size:13px;font-weight:bold}
+.product-total strong{font-size:13px;color:#0756b8;text-align:right}
+.buy-button{width:100%;height:41px;margin-top:12px;border:0;border-radius:8px;background:linear-gradient(120deg,#1685ef,#06469e);color:white;font-size:13px;font-weight:bold}
 .product-coming{display:none;background:white;border-radius:12px;padding:25px 15px;text-align:center;color:#777;line-height:1.7}
-.product-coming strong{display:block;color:#159d38;font-size:16px;margin-bottom:8px}
+.product-coming strong{display:block;color:#0756b8;font-size:16px;margin-bottom:8px}
 .profile-top{background:white;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:11px;margin-bottom:15px;font-weight:bold}
 .vip{color:#d6a000}
 .wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wallet-card{min-height:105px;border-radius:15px;padding:15px 11px;background:linear-gradient(130deg,#65d843,#16ae39);color:white;box-shadow:0 5px 12px #0002}
+.wallet-card{min-height:105px;border-radius:15px;padding:15px 11px;background:linear-gradient(130deg,#1685ef,#06469e);color:white;box-shadow:0 5px 12px #0002}
 .wallet-card h3{font-size:13px;font-weight:normal;line-height:1.5;margin-bottom:10px}
 .wallet-card strong{font-size:18px}
 .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat-card{background:white;padding:14px 11px;border-radius:13px;box-shadow:0 4px 10px #0001;border-top:4px solid #20b342}
+.stat-card{background:white;padding:14px 11px;border-radius:13px;box-shadow:0 4px 10px #0001;border-top:4px solid #0756b8}
 .stat-card p{color:#777;line-height:1.5;margin-bottom:6px;font-size:12px}
 .stat-card strong{font-size:16px}
 .menu-item{background:white;border-radius:10px;padding:11px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:bold;cursor:pointer}
 .menu-left{display:flex;align-items:center;gap:11px}
-.menu-icon{width:39px;height:39px;border-radius:11px;background:linear-gradient(130deg,#61d83d,#13b03c);display:flex;align-items:center;justify-content:center;color:white;font-size:19px}
+.menu-icon{width:39px;height:39px;border-radius:11px;background:linear-gradient(130deg,#1685ef,#06469e);display:flex;align-items:center;justify-content:center;color:white;font-size:19px}
 .arrow{color:#8a805f;font-size:21px}
 .empty-card{background:white;padding:20px 15px;text-align:center;border-radius:12px;line-height:1.6;color:#666}
-.back-button{background:#20b342;color:white;border:0;padding:10px 15px;border-radius:8px;margin-bottom:13px;font-weight:bold}
+.back-button{background:#0756b8;color:white;border:0;padding:10px 15px;border-radius:8px;margin-bottom:13px;font-weight:bold}
 .referral-box{background:white;padding:15px;border-radius:13px;box-shadow:0 3px 12px #0001;margin-bottom:15px}
-.referral-box h3{color:#159d38;margin-bottom:9px;font-size:15px}
+.referral-box h3{color:#0756b8;margin-bottom:9px;font-size:15px}
 .referral-box p{color:#666;line-height:1.5;margin-bottom:10px;font-size:13px}
-.referral-link{width:100%;min-height:42px;border:1px solid #ccebd3;background:#f2faf4;border-radius:8px;padding:10px;color:#176b30;font-size:12px;overflow-wrap:anywhere;margin-bottom:9px}
+.referral-link{width:100%;min-height:42px;border:1px solid #c9ddf7;background:#f2f7ff;border-radius:8px;padding:10px;color:#0756b8;font-size:12px;overflow-wrap:anywhere;margin-bottom:9px}
 .copy-button{min-height:40px;font-size:13px;margin-top:5px}
 .level-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
-.level-card{background:white;border-radius:11px;padding:13px 9px;text-align:center;box-shadow:0 3px 10px #0001;border-top:4px solid #20b342}
-.level-card strong{display:block;font-size:19px;color:#159d38;margin-bottom:5px}
+.level-card{background:white;border-radius:11px;padding:13px 9px;text-align:center;box-shadow:0 3px 10px #0001;border-top:4px solid #0756b8}
+.level-card strong{display:block;font-size:19px;color:#0756b8;margin-bottom:5px}
 .level-card span{display:block;color:#666;font-size:12px}
 .team-list{display:flex;flex-direction:column;gap:9px}
 .team-member{background:white;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .team-member strong{display:block;margin-bottom:5px}
 .team-member small{color:#888}
-.team-level{background:#eaf7ed;color:#159d38;padding:6px 8px;border-radius:15px;font-size:11px;font-weight:bold}
+.team-level{background:#edf5ff;color:#0756b8;padding:6px 8px;border-radius:15px;font-size:11px;font-weight:bold}
 .team-message{background:white;border-radius:10px;padding:17px;text-align:center;color:#777;line-height:1.6}
 .bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:68px;background:white;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -3px 12px #0001;z-index:30}
 .nav-item{flex:1;text-align:center;color:#aaa;font-size:11px;cursor:pointer;padding:6px 0}
 .nav-icon{display:block;font-size:22px;margin-bottom:3px}
-.nav-item.active{color:#16b77b;font-weight:bold}
+.nav-item.active{color:#0756b8;font-weight:bold}
 .sub-box{background:white;padding:15px;border-radius:12px;line-height:1.6}
 .payment-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .payment-option{border:1px solid #dce9df;background:white;border-radius:11px;padding:13px 8px;text-align:center;font-weight:bold;line-height:1.5}
-.payment-option.active{border:2px solid #20b342;background:#f0faf2;color:#159d38}
+.payment-option.active{border:2px solid #0756b8;background:#edf5ff;color:#0756b8}
 .payment-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .payment-method{border:1px solid #ddd;border-radius:8px;padding:12px 5px;background:white;font-size:12px}
-.payment-method.active{border:2px solid #20b342;color:#159d38;background:#f0faf2}
-.info-box{background:#f1f8f2;border:1px solid #d8eddb;padding:12px;border-radius:9px;margin:12px 0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.payment-method.active{border:2px solid #0756b8;color:#0756b8;background:#edf5ff}
+.info-box{background:#edf5ff;border:1px solid #d2e3fa;padding:12px;border-radius:9px;margin:12px 0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .chat-box{background:white;border-radius:12px;padding:12px;min-height:300px;display:flex;flex-direction:column}
 .chat-messages{height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:5px 0}
 .chat-bubble{max-width:85%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.chat-bubble.mine{align-self:flex-end;background:#dcf5e2;color:#205c2c}
+.chat-bubble.mine{align-self:flex-end;background:#dceaff;color:#174a82}
 .chat-bubble.theirs{align-self:flex-start;background:#f0f2f3;color:#333}
 .chat-time{font-size:10px;color:#888;margin-top:4px}
 .chat-compose{display:flex;gap:7px;margin-top:10px}
 .chat-compose input{flex:1;min-width:0;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:13px}
-.chat-compose button{border:0;border-radius:8px;background:#20b342;color:white;padding:0 14px;font-weight:bold}
+.chat-compose button{border:0;border-radius:8px;background:#0756b8;color:white;padding:0 14px;font-weight:bold}
 .quick-replies{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
-.quick-replies button{white-space:nowrap;border:1px solid #cde8d2;background:#f3faf4;color:#28743a;border-radius:20px;padding:7px 10px;font-size:11px}
-.support-link{display:block;background:white;padding:13px;border-radius:9px;margin:8px 0;color:#159d38;text-decoration:none;font-weight:bold;border:1px solid #e5eee7}
+.quick-replies button{white-space:nowrap;border:1px solid #c9ddf7;background:#f3f7ff;color:#0756b8;border-radius:20px;padding:7px 10px;font-size:11px}
+.support-link{display:block;background:white;padding:13px;border-radius:9px;margin:8px 0;color:#0756b8;text-decoration:none;font-weight:bold;border:1px solid #e5eee7}
 .admin-card{background:white;padding:14px;border-radius:11px;margin:10px 0;box-shadow:0 2px 8px #0001}
-.admin-card h3{font-size:15px;color:#159d38;margin-bottom:10px}
+.admin-card h3{font-size:15px;color:#0756b8;margin-bottom:10px}
 .admin-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.admin-stat{background:#f3faf4;padding:12px;border-radius:9px}
+.admin-stat{background:#edf5ff;padding:12px;border-radius:9px}
 .admin-stat span{display:block;color:#777;font-size:11px;margin-bottom:6px}
-.admin-stat strong{font-size:18px;color:#159d38}
+.admin-stat strong{font-size:18px;color:#0756b8}
 .admin-tabs{display:flex;gap:7px;overflow-x:auto;margin:12px 0}
 .admin-tabs button{white-space:nowrap;border:0;background:white;border-radius:8px;padding:10px 12px;color:#444;font-size:12px}
-.admin-tabs button.active{background:#159d38;color:white}
+.admin-tabs button.active{background:#0756b8;color:white}
 .admin-section{display:none}
 .admin-section.active{display:block}
 .admin-table-wrap{overflow-x:auto}
 .admin-table{width:100%;border-collapse:collapse;min-width:570px}
-.admin-table th,.admin-table td{padding:10px 8px;border-bottom:1px solid #eee;text-align:left;font-size:11px}
-.admin-table th{background:#f2f8f3;color:#28743a}
-.admin-action{border:0;border-radius:6px;background:#159d38;color:white;padding:8px 10px;font-size:11px}
+.admin-table th,.admin-table td{padding:10px 8px;border-bottom:1px solid #eee;text-align:left;font-size:11px;vertical-align:top}
+.admin-table th{background:#edf5ff;color:#0756b8}
+.admin-action{border:0;border-radius:6px;background:#0756b8;color:white;padding:8px 10px;font-size:11px;margin:2px}
+.admin-action.danger{background:#c62828}
+.admin-action.gray{background:#64748b}
 .admin-note{font-size:12px;color:#777;line-height:1.6}
+.admin-member-card{background:#f8faff;border:1px solid #e0eafa;border-radius:10px;padding:12px;margin:10px 0}
+.admin-member-card h4{color:#0756b8;margin-bottom:8px}
+.admin-member-card p{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.admin-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.admin-actions-grid button{padding:10px 5px;border:0;border-radius:7px;background:#0756b8;color:white;font-size:11px;font-weight:bold}
+.admin-actions-grid button.danger{background:#c62828}
+.admin-actions-grid button.gray{background:#64748b}
+.status-badge{display:inline-block;padding:5px 8px;border-radius:12px;font-size:10px;font-weight:bold;background:#edf5ff;color:#0756b8}
+.status-badge.bad{background:#ffebee;color:#b71c1c}
+.status-badge.good{background:#e8f5e9;color:#176b30}
 @media(max-width:380px){
 .carousel{height:200px}
 .action-icon{width:45px;height:45px;font-size:24px}
@@ -173,8 +185,8 @@ button{cursor:pointer}
 
 <body>
 
-<header><div class="logo">AIGOLCI</div></header>
-<div id="loading">Chargement d'AIGOLCI...</div>
+<header><div class="logo">GOLDCI</div></header>
+<div id="loading">Chargement de GOLDCI...</div>
 
 <div id="connectionScreen">
 <div class="loader" id="connectionLoader"></div>
@@ -185,7 +197,7 @@ button{cursor:pointer}
 
 <div id="auth" style="display:none">
 <div class="auth-container">
-<h1 class="auth-title">Bienvenue sur AIGOLCI</h1>
+<h1 class="auth-title">Bienvenue sur GOLDCI</h1>
 <p class="auth-description">Votre espace digital, simple et accessible.</p>
 <div class="auth-tabs">
 <button id="tabLogin" class="selected" onclick="showAuth('login')">Connexion</button>
@@ -250,12 +262,11 @@ button{cursor:pointer}
 
 <div class="notification">
 <span class="bell">🔔</span>
-<div class="notification-text">Bienvenue sur AIGOLCI ! Découvrez nos services et votre espace personnel.</div>
+<div class="notification-text">Bienvenue sur GOLDCI ! Découvrez nos services et votre espace personnel.</div>
 </div>
 
-<!-- Bouton administrateur visible uniquement pour le compte admin -->
-<div id="homeAdminButton" class="admin-card" style="display:none;border-left:4px solid #159d38;cursor:pointer" onclick="openAdmin()">
-<strong style="color:#159d38">⚙ ADMINISTRATION AIGOLCI</strong>
+<div id="homeAdminButton" class="admin-card" style="display:none;border-left:4px solid #0756b8;cursor:pointer" onclick="openAdmin()">
+<strong style="color:#0756b8">⚙ ADMINISTRATION GOLDCI</strong>
 <p class="admin-note" style="margin-top:5px">Accéder à votre espace de gestion.</p>
 </div>
 
@@ -277,13 +288,13 @@ button{cursor:pointer}
 
 <div class="home-information">
 <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Produits alimentaires">
-<h2>Bienvenue chez AIGOLCI</h2>
+<h2>Bienvenue chez GOLDCI</h2>
 <p>Découvrez un espace digital moderne, simple et accessible. Retrouvez nos services et informations depuis votre téléphone.</p>
 </div>
 <div class="home-information">
 <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85" alt="Agriculture">
 <h2>Nos activités</h2>
-<p>AIGOLCI souhaite développer une plateforme favorisant les échanges et les services numériques.</p>
+<p>GOLDCI souhaite développer une plateforme favorisant les échanges et les services numériques.</p>
 </div>
 </section>
 
@@ -308,7 +319,7 @@ Les produits seront ajoutés prochainement.
 <section id="servicePage" class="page">
 <h2 class="section-title">Service client</h2>
 <div class="chat-box">
-<div style="font-weight:bold;color:#159d38">Assistance AIGOLCI</div>
+<div style="font-weight:bold;color:#0756b8">Assistance GOLDCI</div>
 <div style="font-size:12px;color:#777;margin-top:4px">Écrivez directement à notre équipe.</div>
 <div class="quick-replies">
 <button onclick="useQuickMessage('Bonjour, j’ai besoin d’aide.')">Besoin d'aide</button>
@@ -389,81 +400,113 @@ Les produits seront ajoutés prochainement.
 <div class="sub-box" id="subContent"></div>
 </section>
 
-<!-- ESPACE ADMINISTRATEUR INTEGRE DANS LE MEME INDEX.HTML -->
 <section id="adminPage" class="page">
 <button class="back-button" onclick="goBack()">← Retour</button>
-<h2 class="section-title">⚙ Administration AIGOLCI</h2>
+<h2 class="section-title">⚙ Administration GOLDCI</h2>
 
 <div class="admin-card">
-<strong style="color:#159d38">Espace administrateur</strong>
-<p class="admin-note" style="margin-top:6px">Connecté avec un compte autorisé par le rôle administrateur Supabase.</p>
+<strong style="color:#0756b8">Tableau de bord administrateur</strong>
+<p class="admin-note" style="margin-top:6px">Les données affichées sont récupérées depuis Supabase. Les opérations sensibles sont contrôlées côté serveur.</p>
 </div>
 
 <div class="admin-stats">
-<div class="admin-stat"><span>Membres chargés</span><strong id="adminMemberCount">0</strong></div>
-<div class="admin-stat"><span>Portefeuilles chargés</span><strong id="adminWalletCount">0</strong></div>
-<div class="admin-stat"><span>Achats enregistrés</span><strong id="adminPurchaseCount">0</strong></div>
-<div class="admin-stat"><span>Transactions chargées</span><strong id="adminTransactionCount">0</strong></div>
+<div class="admin-stat"><span>Total membres</span><strong id="dashMembers">0</strong></div>
+<div class="admin-stat"><span>Dépôts en attente</span><strong id="dashDeposits">0</strong></div>
+<div class="admin-stat"><span>Retraits en attente</span><strong id="dashWithdrawals">0</strong></div>
+<div class="admin-stat"><span>Activations VIP</span><strong id="dashVip">0</strong></div>
+<div class="admin-stat"><span>Total déposé validé</span><strong id="dashDeposited">0 FC</strong></div>
+<div class="admin-stat"><span>Total retiré payé</span><strong id="dashWithdrawn">0 FC</strong></div>
+<div class="admin-stat"><span>Dépôts validés aujourd'hui</span><strong id="dashDepositedToday">0 FC</strong></div>
+<div class="admin-stat"><span>Retraits payés aujourd'hui</span><strong id="dashWithdrawnToday">0 FC</strong></div>
+<div class="admin-stat"><span>Solde total des portefeuilles</span><strong id="dashWallets">0 FC</strong></div>
 </div>
 
 <button class="main-button" onclick="loadAdminDashboard()">Actualiser le tableau de bord</button>
 <div id="adminStatus" class="info-box">Chargement des données administratives...</div>
 
 <div class="admin-tabs">
-<button class="active" onclick="showAdminTab('adminOverview',this)">Vue générale</button>
+<button class="active" onclick="showAdminTab('adminOverview',this)">Tableau</button>
 <button onclick="showAdminTab('adminMembers',this)">Membres</button>
-<button onclick="showAdminTab('adminWallets',this)">Portefeuilles</button>
+<button onclick="showAdminTab('adminDeposits',this)">Dépôts</button>
+<button onclick="showAdminTab('adminWithdrawals',this)">Retraits</button>
+<button onclick="showAdminTab('adminVip',this)">VIP</button>
 <button onclick="showAdminTab('adminProducts',this)">Produits</button>
-<button onclick="showAdminTab('adminPurchases',this)">Achats</button>
 <button onclick="showAdminTab('adminTransactions',this)">Transactions</button>
+<button onclick="showAdminTab('adminSettings',this)">Paramètres</button>
+<button onclick="showAdminTab('adminOther',this)">Autres</button>
 </div>
 
 <div id="adminOverview" class="admin-section active">
 <div class="admin-card">
-<h3>Gestion de la plateforme</h3>
-<p class="admin-note">Consultez les différents espaces de gestion. Les opérations financières doivent être confirmées uniquement après vérification des paiements réels.</p>
+<h3>Résumé financier</h3>
+<p class="admin-note">Les dépôts et retraits en attente ne sont pas comptés dans les montants validés. Vérifiez toujours le paiement réel avant de confirmer une opération.</p>
 </div>
 <div class="admin-card">
-<h3>Créditer un portefeuille</h3>
-<p class="admin-note">Utilisez cette fonction uniquement après réception et vérification effective du paiement.</p>
+<h3>Créditer ou débiter un portefeuille</h3>
 <div class="field">
 <label>Identifiant UUID du membre</label>
 <input id="adminCreditUser" placeholder="Identifiant du membre">
 </div>
 <div class="field">
 <label>Montant en FC</label>
-<input id="adminCreditAmount" type="number" min="1" step="1" placeholder="Montant à créditer">
+<input id="adminCreditAmount" type="number" min="1" step="1" placeholder="Montant">
 </div>
 <div class="field">
-<label>Motif du crédit</label>
-<input id="adminCreditDescription" value="Recharge vérifiée par administration">
+<label>Opération</label>
+<select id="adminCreditOperation">
+<option value="credit">Ajouter au solde</option>
+<option value="debit">Réduire le solde</option>
+</select>
 </div>
-<button class="main-button" onclick="adminCreditWallet()">Confirmer le crédit</button>
+<div class="field">
+<label>Motif obligatoire</label>
+<input id="adminCreditDescription" placeholder="Justification de l'opération">
+</div>
+<button class="main-button" onclick="adminAdjustWallet()">Confirmer l'opération</button>
 </div>
 </div>
 
 <div id="adminMembers" class="admin-section">
 <div class="admin-card">
-<h3>Liste des membres</h3>
+<h3>Gestion des membres</h3>
 <input id="adminMemberSearch" placeholder="Rechercher nom, téléphone ou code..." oninput="renderAdminMembers()">
+<div id="adminMembersList"></div>
+</div>
+</div>
+
+<div id="adminDeposits" class="admin-section">
+<div class="admin-card">
+<h3>Demandes de dépôt</h3>
+<p class="admin-note">Consultation des demandes. La validation et le refus nécessitent des fonctions SQL sécurisées qui ne sont pas encore installées.</p>
+<button class="main-button" onclick="loadAdminRequests()">Actualiser les dépôts et retraits</button>
 <div class="admin-table-wrap">
 <table class="admin-table">
-<thead><tr><th>Nom</th><th>Téléphone</th><th>Code</th><th>Rôle</th><th>ID</th></tr></thead>
-<tbody id="adminMembersTable"></tbody>
+<thead><tr><th>Membre</th><th>Montant</th><th>Méthode</th><th>Référence</th><th>Statut</th><th>Date</th></tr></thead>
+<tbody id="adminDepositsTable"></tbody>
 </table>
 </div>
 </div>
 </div>
 
-<div id="adminWallets" class="admin-section">
+<div id="adminWithdrawals" class="admin-section">
 <div class="admin-card">
-<h3>Portefeuilles des membres</h3>
+<h3>Demandes de retrait</h3>
+<p class="admin-note">Ne marquez jamais un retrait comme payé avant d'avoir réellement effectué le paiement.</p>
+<button class="main-button" onclick="loadAdminRequests()">Actualiser les demandes</button>
 <div class="admin-table-wrap">
 <table class="admin-table">
-<thead><tr><th>Membre</th><th>Téléphone</th><th>Solde</th><th>ID membre</th></tr></thead>
-<tbody id="adminWalletsTable"></tbody>
+<thead><tr><th>Membre</th><th>Montant</th><th>Méthode</th><th>Compte</th><th>Statut</th><th>Date</th></tr></thead>
+<tbody id="adminWithdrawalsTable"></tbody>
 </table>
 </div>
+</div>
+</div>
+
+<div id="adminVip" class="admin-section">
+<div class="admin-card">
+<h3>Gestion VIP des membres</h3>
+<p class="admin-note">Recherchez un membre dans l'onglet Membres pour attribuer ou retirer son niveau VIP.</p>
+<button class="main-button" onclick="showAdminTab('adminMembers',document.querySelectorAll('.admin-tabs button')[1])">Ouvrir la liste des membres</button>
 </div>
 </div>
 
@@ -472,21 +515,8 @@ Les produits seront ajoutés prochainement.
 <h3>Produits enregistrés</h3>
 <div class="admin-table-wrap">
 <table class="admin-table">
-<thead><tr><th>Code</th><th>Produit</th><th>Prix</th><th>Montant quotidien annoncé</th><th>Durée</th></tr></thead>
+<thead><tr><th>Code</th><th>Produit</th><th>Prix</th><th>Revenu quotidien annoncé</th><th>Durée</th><th>Actif</th></tr></thead>
 <tbody id="adminProductsTable"></tbody>
-</table>
-</div>
-<p class="admin-note">Les données affichées proviennent de la base de données si la fonction administrative est installée.</p>
-</div>
-</div>
-
-<div id="adminPurchases" class="admin-section">
-<div class="admin-card">
-<h3>Achats des membres</h3>
-<div class="admin-table-wrap">
-<table class="admin-table">
-<thead><tr><th>Membre</th><th>Téléphone</th><th>Produit</th><th>Prix</th><th>Statut</th><th>Date</th></tr></thead>
-<tbody id="adminPurchasesTable"></tbody>
 </table>
 </div>
 </div>
@@ -504,10 +534,18 @@ Les produits seront ajoutés prochainement.
 </div>
 </div>
 
+<div id="adminSettings" class="admin-section">
 <div class="admin-card">
-<h3>Service client et paiements</h3>
-<p class="admin-note">Les coordonnées de paiement, les conversations, les demandes de retrait et les liens d'assistance nécessitent leurs tables et règles de sécurité spécifiques dans Supabase. Ils ne sont pas modifiés par ce tableau de bord.</p>
-<button class="copy-button" onclick="navigate('servicePage',document.querySelectorAll('.nav-item')[2])">Ouvrir le service client</button>
+<h3>Paramètres de paiement</h3>
+<p class="admin-note">Les coordonnées Airtel Money, Orange Money, M-Pesa, Afrimoney, USDT et TRX ne sont pas encore reliées à une table de configuration. Ne communiquez pas de coordonnées fictives.</p>
+</div>
+</div>
+
+<div id="adminOther" class="admin-section">
+<div class="admin-card">
+<h3>Autres fonctions</h3>
+<p class="admin-note">Les codes cadeaux, coupons, commissions, annonces, assistance et historique détaillé seront ajoutés après création de leurs tables et fonctions sécurisées dans Supabase.</p>
+</div>
 </div>
 </section>
 
@@ -530,7 +568,7 @@ auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
 
 let currentUser=null,currentProfile=null,currentReferralLink='';
 let currentSlide=0,previousPage='mePage',currentPaymentMode='mobile',currentPaymentMethod='';
-let adminData={members:[],wallets:[],products:[],purchases:[],transactions:[]};
+let adminData={members:[],products:[],transactions:[]};
 
 const products=[
 {code:'M1-1',name:'Mangoustan-1',price:15500,daily:1000,limit:1,days:30,total:30000},
@@ -627,10 +665,10 @@ finally{setLoading(button,false)}
 async function loadMyProfile(){
 if(!currentUser)return null;
 const {data,error}=await supabaseClient.from('profiles')
-.select('id,full_name,phone,member_code,referral_code,referred_by,role,created_at')
+.select('id,full_name,phone,member_code,referral_code,referred_by,role,created_at,is_blocked,vip_level,vip_until')
 .eq('id',currentUser.id).maybeSingle();
 if(error)throw error;
-if(!data)throw new Error('Profil AIGOLCI introuvable.');
+if(!data)throw new Error('Profil GOLDCI introuvable.');
 currentProfile=data;
 return data;
 }
@@ -647,7 +685,7 @@ const message=document.getElementById('copyMessage');
 if(!currentReferralLink){message.textContent='Lien indisponible.';return}
 try{
 await navigator.clipboard.writeText(currentReferralLink);
-message.textContent='Lien copié !';message.style.color='#159d38';
+message.textContent='Lien copié !';message.style.color='#0756b8';
 }catch(e){message.textContent='Copiez le lien affiché.';message.style.color='#d32f2f'}
 }
 
@@ -698,7 +736,7 @@ document.getElementById('homeAdminButton').style.display='none';
 try{
 await loadMyProfile();
 displayReferralLink();
-if(currentProfile.role==='admin'){
+if(String(currentProfile.role||'').toLowerCase()==='admin'){
 document.getElementById('adminMenu').style.display='flex';
 document.getElementById('homeAdminButton').style.display='block';
 }
@@ -763,10 +801,8 @@ try{
 const {data,error}=await supabaseClient.rpc('aigolci_buy_product',{p_product_code:code});
 if(error)throw error;
 await loadWallet();
-alert('Achat enregistré avec succès. Référence : '+data);
-}catch(error){
-alert(error.message||'Achat impossible. Vérifiez votre solde.');
-}
+alert('Achat enregistré. Référence : '+data);
+}catch(error){alert(error.message||'Achat impossible. Vérifiez votre solde.')}
 }
 
 const menuNames={
@@ -781,7 +817,7 @@ function openMenu(name){
 if(name==='products'){navigate('investPage',document.querySelectorAll('.nav-item')[1]);return}
 if(name==='support'){previousPage=document.querySelector('.page.active')?.id||'mePage';navigate('subPage',null);renderSupport();return}
 previousPage=document.querySelector('.page.active')?.id||'mePage';
-document.getElementById('subTitle').textContent=menuNames[name]||'AIGOLCI';
+document.getElementById('subTitle').textContent=menuNames[name]||'GOLDCI';
 const content=document.getElementById('subContent');
 content.innerHTML='<p>Cette rubrique sera configurée dans une prochaine étape.</p>';
 if(name==='recharge')renderRecharge();
@@ -805,8 +841,8 @@ const content=document.getElementById('subContent');
 content.innerHTML=`
 <h3>Choisissez votre mode de paiement</h3>
 <div class="payment-choice">
-<button class="payment-option active" id="mobileOption" onclick="selectPaymentMode('mobile')">AIGOLCI-1<br>MOBILE MONEY</button>
-<button class="payment-option" id="cryptoOption" onclick="selectPaymentMode('crypto')">AIGOLCI-2<br>CRYPTO-MONNAIE</button>
+<button class="payment-option active" id="mobileOption" onclick="selectPaymentMode('mobile')">GOLDCI-1<br>MOBILE MONEY</button>
+<button class="payment-option" id="cryptoOption" onclick="selectPaymentMode('crypto')">GOLDCI-2<br>CRYPTO-MONNAIE</button>
 </div>
 <div id="paymentMethods" class="payment-list"></div>
 <div id="paymentInstructions" class="info-box">Sélectionnez un moyen de paiement.</div>
@@ -843,17 +879,15 @@ const reference=document.getElementById('rechargeReference').value.trim();
 if(!currentPaymentMethod){msg.textContent='Sélectionnez un moyen de paiement.';msg.className='auth-message error';return}
 if(!Number.isFinite(amount)||amount<=0){msg.textContent='Entrez un montant valide.';msg.className='auth-message error';return}
 if(!reference){msg.textContent='Entrez la référence de transaction.';msg.className='auth-message error';return}
-msg.textContent='La table des demandes de recharge doit être configurée dans Supabase avant l’envoi.';msg.className='auth-message error';
+msg.textContent='Les demandes de recharge doivent être reliées à la fonction SQL sécurisée avant envoi.';msg.className='auth-message error';
 }
 
 function renderSupport(){
 const content=document.getElementById('subContent');
 content.innerHTML=`
-<h3>Assistance AIGOLCI</h3>
+<h3>Assistance GOLDCI</h3>
 <p style="margin:8px 0;color:#666">Retrouvez les contacts officiels de notre service client.</p>
-<div id="supportLinks">
-<div class="info-box">Les liens WhatsApp, Telegram et assistance seront ajoutés par l’administration.</div>
-</div>
+<div id="supportLinks"><div class="info-box">Les liens WhatsApp, Telegram et assistance seront ajoutés par l’administration.</div></div>
 <button class="main-button" onclick="navigate('servicePage',document.querySelectorAll('.nav-item')[2]);loadChat()">Ouvrir le chat direct</button>`;
 }
 
@@ -878,26 +912,22 @@ time.textContent=new Date(m.created_at).toLocaleString('fr-FR');
 bubble.appendChild(time);box.appendChild(bubble);
 });
 box.scrollTop=box.scrollHeight;
-}catch(error){
-box.innerHTML='<div class="team-message">Le chat sera disponible après installation de son espace de discussion dans Supabase.</div>';
-}
+}catch(error){box.innerHTML='<div class="team-message">Le chat sera disponible après installation de son espace de discussion dans Supabase.</div>'}
 }
 async function sendChatMessage(){
 const input=document.getElementById('chatInput');
 const message=input.value.trim();
 if(!message||!currentUser)return;
 try{
-const {error}=await supabaseClient.from('aigolci_chat_messages').insert({
-user_id:currentUser.id,message,sender_role:'member'
-});
+const {error}=await supabaseClient.from('aigolci_chat_messages').insert({user_id:currentUser.id,message,sender_role:'member'});
 if(error)throw error;
 input.value='';await loadChat();
 }catch(error){alert('Le chat doit être configuré dans Supabase avant l’envoi des messages.')}
 }
 
-/* ADMINISTRATION */
+/* ADMINISTRATION GOLDCI */
 function openAdmin(){
-if(!currentUser||currentProfile?.role!=='admin'){
+if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin'){
 alert('Accès réservé à l’administration.');
 return;
 }
@@ -911,44 +941,49 @@ document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('activ
 document.getElementById(id).classList.add('active');
 document.querySelectorAll('.admin-tabs button').forEach(b=>b.classList.remove('active'));
 button.classList.add('active');
+if(id==='adminDeposits'||id==='adminWithdrawals')loadAdminRequests();
+if(id==='adminProducts')loadAdminProducts();
+if(id==='adminTransactions')loadAdminTransactions();
 }
 
 async function loadAdminDashboard(){
-if(!currentUser||currentProfile?.role!=='admin'){
+if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin'){
 alert('Accès administrateur refusé.');
 return;
 }
 const status=document.getElementById('adminStatus');
-status.textContent='Chargement des données administratives...';
-
+status.textContent='Chargement des statistiques...';
 try{
 const {data,error}=await supabaseClient.rpc('aigolci_admin_dashboard');
 if(error)throw error;
-if(!data||typeof data!=='object')throw new Error('Réponse administrative invalide.');
-
-adminData={
-members:Array.isArray(data.members)?data.members:[],
-wallets:Array.isArray(data.wallets)?data.wallets:[],
-products:Array.isArray(data.products)?data.products:[],
-purchases:Array.isArray(data.purchases)?data.purchases:[],
-transactions:Array.isArray(data.transactions)?data.transactions:[]
-};
-
-document.getElementById('adminMemberCount').textContent=adminData.members.length;
-document.getElementById('adminWalletCount').textContent=adminData.wallets.length;
-document.getElementById('adminPurchaseCount').textContent=adminData.purchases.length;
-document.getElementById('adminTransactionCount').textContent=adminData.transactions.length;
-
-renderAdminMembers();
-renderAdminWallets();
-renderAdminProducts();
-renderAdminPurchases();
-renderAdminTransactions();
-
-status.textContent='Données administratives chargées.';
+const d=data||{};
+document.getElementById('dashMembers').textContent=d.total_members??0;
+document.getElementById('dashDeposits').textContent=d.pending_deposits??0;
+document.getElementById('dashWithdrawals').textContent=d.pending_withdrawals??0;
+document.getElementById('dashVip').textContent=d.active_vip??0;
+document.getElementById('dashDeposited').textContent=money(d.total_deposited);
+document.getElementById('dashWithdrawn').textContent=money(d.total_withdrawn);
+document.getElementById('dashDepositedToday').textContent=money(d.deposited_today);
+document.getElementById('dashWithdrawnToday').textContent=money(d.withdrawn_today);
+document.getElementById('dashWallets').textContent=money(d.total_wallet_balance);
+status.textContent='Statistiques chargées depuis Supabase.';
+await loadAdminMembers();
 }catch(error){
-console.error('Administration:',error);
-status.textContent='Chargement impossible : '+error.message+'. Vérifiez que la fonction SQL aigolci_admin_dashboard existe et que les tables utilisées sont installées.';
+console.error(error);
+status.textContent='Erreur de chargement : '+error.message;
+}
+}
+
+async function loadAdminMembers(){
+const box=document.getElementById('adminMembersList');
+box.innerHTML='<div class="team-message">Chargement des membres...</div>';
+try{
+const {data,error}=await supabaseClient.rpc('aigolci_admin_members');
+if(error)throw error;
+adminData.members=Array.isArray(data)?data:[];
+renderAdminMembers();
+}catch(error){
+box.innerHTML='<div class="team-message">Impossible de charger les membres : '+escapeHTML(error.message)+'</div>';
 }
 }
 
@@ -956,97 +991,191 @@ function renderAdminMembers(){
 const search=(document.getElementById('adminMemberSearch')?.value||'').toLowerCase();
 const rows=adminData.members.filter(m=>
 String(m.full_name||'').toLowerCase().includes(search)||
-String(m.phone||'').includes(search)||
+String(m.phone||'').toLowerCase().includes(search)||
 String(m.member_code||'').toLowerCase().includes(search)
 );
-document.getElementById('adminMembersTable').innerHTML=rows.map(m=>`
-<tr>
-<td>${escapeHTML(m.full_name)}</td>
-<td>${escapeHTML(m.phone)}</td>
-<td>${escapeHTML(m.member_code)}</td>
-<td>${escapeHTML(m.role)}</td>
-<td>${escapeHTML(m.id)}</td>
-</tr>`).join('')||'<tr><td colspan="5">Aucun membre trouvé.</td></tr>';
+const box=document.getElementById('adminMembersList');
+if(!box)return;
+if(!rows.length){box.innerHTML='<div class="team-message">Aucun membre trouvé.</div>';return}
+box.innerHTML=rows.map(m=>{
+const blocked=!!m.is_blocked;
+const vipActive=Number(m.vip_level||0)>0&&(!m.vip_until||new Date(m.vip_until)>new Date());
+return `
+<div class="admin-member-card">
+<h4>${escapeHTML(m.full_name||'Membre')} <span class="status-badge ${blocked?'bad':'good'}">${blocked?'Bloqué':'Actif'}</span></h4>
+<p><b>Téléphone :</b> ${escapeHTML(m.phone||'Non renseigné')}</p>
+<p><b>Code membre :</b> ${escapeHTML(m.member_code||'Non renseigné')}</p>
+<p><b>Identifiant :</b> ${escapeHTML(m.member_id)}</p>
+<p><b>Rôle :</b> ${escapeHTML(m.role)}</p>
+<p><b>Solde :</b> <b>${money(m.balance_cdf)}</b></p>
+<p><b>VIP :</b> ${vipActive?'VIP '+escapeHTML(m.vip_level):'Aucun VIP'}</p>
+<p><b>Parrain :</b> ${escapeHTML(m.sponsor_name||'Aucun')} ${m.sponsor_phone?'('+escapeHTML(m.sponsor_phone)+')':''}</p>
+<p><b>Filleuls directs :</b> ${escapeHTML(m.team_count||0)}</p>
+<p><b>Code de parrainage :</b> ${escapeHTML(m.referral_code||'Non renseigné')}</p>
+<p><b>Inscription :</b> ${m.created_at?escapeHTML(new Date(m.created_at).toLocaleString('fr-FR')):'-'}</p>
+<div class="admin-actions-grid">
+<button class="${blocked?'':'danger'}" onclick="adminBlockMember('${m.member_id}',${!blocked})">${blocked?'Débloquer':'Bloquer'}</button>
+<button onclick="adminSetVip('${m.member_id}',${Number(m.vip_level||0)})">Modifier VIP</button>
+<button onclick="adminAdjustMember('${m.member_id}','credit')">Ajouter solde</button>
+<button class="danger" onclick="adminAdjustMember('${m.member_id}','debit')">Réduire solde</button>
+</div>
+</div>`;
+}).join('');
 }
 
-function renderAdminWallets(){
-document.getElementById('adminWalletsTable').innerHTML=adminData.wallets.map(w=>`
-<tr>
-<td>${escapeHTML(w.full_name)}</td>
-<td>${escapeHTML(w.phone)}</td>
-<td><strong>${money(w.balance_cdf)}</strong></td>
-<td>${escapeHTML(w.user_id)}</td>
-</tr>`).join('')||'<tr><td colspan="4">Aucun portefeuille trouvé.</td></tr>';
+async function adminBlockMember(memberId,block){
+const action=block?'bloquer':'débloquer';
+if(!confirm('Voulez-vous '+action+' ce membre ?'))return;
+try{
+const {error}=await supabaseClient.rpc('aigolci_admin_block_member',{p_member_id:memberId,p_block:block});
+if(error)throw error;
+alert('Opération effectuée.');
+await loadAdminMembers();
+}catch(error){alert('Opération impossible : '+error.message)}
 }
 
-function renderAdminProducts(){
-document.getElementById('adminProductsTable').innerHTML=adminData.products.map(p=>`
+async function adminSetVip(memberId,currentLevel){
+const levelText=prompt('Nouveau niveau VIP (0 pour retirer le VIP) :',String(currentLevel));
+if(levelText===null)return;
+const level=Number(levelText);
+if(!Number.isInteger(level)||level<0||level>100){alert('Niveau VIP invalide.');return}
+let duration=null;
+if(level>0){
+const d=prompt('Durée en jours. Laisser vide pour une durée sans expiration :','30');
+if(d===null)return;
+if(d.trim()!==''){
+duration=Number(d);
+if(!Number.isInteger(duration)||duration<=0){alert('Durée invalide.');return}
+}
+}
+if(!confirm('Confirmer le niveau VIP '+level+' ?'))return;
+try{
+const {error}=await supabaseClient.rpc('aigolci_admin_set_vip',{
+p_member_id:memberId,p_vip_level:level,p_duration_days:duration
+});
+if(error)throw error;
+alert('Niveau VIP mis à jour.');
+await loadAdminMembers();
+await loadAdminDashboard();
+}catch(error){alert('Modification VIP impossible : '+error.message)}
+}
+
+async function adminAdjustMember(memberId,operation){
+const amountText=prompt(operation==='credit'?'Montant à ajouter en FC :':'Montant à réduire en FC :');
+if(amountText===null)return;
+const amount=Number(amountText);
+if(!Number.isSafeInteger(amount)||amount<=0){alert('Montant invalide.');return}
+const reason=prompt('Motif obligatoire de cette opération :');
+if(!reason||reason.trim().length<3){alert('Veuillez saisir un motif.');return}
+if(!confirm('Confirmer '+(operation==='credit'?'l’ajout':'la réduction')+' de '+money(amount)+' ?'))return;
+try{
+const {data,error}=await supabaseClient.rpc('aigolci_admin_adjust_wallet',{
+p_member_id:memberId,p_amount:amount,p_operation:operation,p_reason:reason.trim()
+});
+if(error)throw error;
+alert('Opération effectuée. Nouveau solde : '+money(data));
+await loadAdminMembers();
+await loadAdminDashboard();
+}catch(error){alert('Modification du solde impossible : '+error.message)}
+}
+
+async function adminAdjustWallet(){
+const userId=document.getElementById('adminCreditUser').value.trim();
+const amount=Number(document.getElementById('adminCreditAmount').value);
+const operation=document.getElementById('adminCreditOperation').value;
+const reason=document.getElementById('adminCreditDescription').value.trim();
+if(!userId){alert('Entrez l’identifiant UUID du membre.');return}
+if(!Number.isSafeInteger(amount)||amount<=0){alert('Entrez un montant entier positif.');return}
+if(reason.length<3){alert('Entrez un motif détaillé.');return}
+if(!confirm('Confirmer cette opération de '+money(amount)+' ?'))return;
+try{
+const {data,error}=await supabaseClient.rpc('aigolci_admin_adjust_wallet',{
+p_member_id:userId,p_amount:amount,p_operation:operation,p_reason:reason
+});
+if(error)throw error;
+alert('Opération enregistrée. Nouveau solde : '+money(data));
+document.getElementById('adminCreditAmount').value='';
+document.getElementById('adminCreditUser').value='';
+await loadAdminDashboard();
+await loadAdminMembers();
+}catch(error){alert('Opération impossible : '+error.message)}
+}
+
+async function loadAdminRequests(){
+if(!currentUser||currentProfile?.role!=='admin')return;
+const dep=document.getElementById('adminDepositsTable');
+const wit=document.getElementById('adminWithdrawalsTable');
+dep.innerHTML='<tr><td colspan="6">Chargement...</td></tr>';
+wit.innerHTML='<tr><td colspan="6">Chargement...</td></tr>';
+try{
+const [d,w]=await Promise.all([
+supabaseClient.from('deposits').select('id,user_id,amount,payment_method,reference,status,created_at').order('created_at',{ascending:false}).limit(200),
+supabaseClient.from('withdrawals').select('id,user_id,amount,payment_method,account_number,account_name,status,created_at').order('created_at',{ascending:false}).limit(200)
+]);
+if(d.error)throw new Error('Dépôts : '+d.error.message);
+if(w.error)throw new Error('Retraits : '+w.error.message);
+const ids=[...new Set([...(d.data||[]).map(x=>x.user_id),...(w.data||[]).map(x=>x.user_id)])];
+let profiles={};
+if(ids.length){
+const {data,error}=await supabaseClient.from('profiles').select('id,full_name,phone').in('id',ids);
+if(error)throw error;
+(data||[]).forEach(p=>profiles[p.id]=p);
+}
+dep.innerHTML=(d.data||[]).map(x=>{
+const p=profiles[x.user_id]||{};
+return `<tr><td>${escapeHTML(p.full_name||'Membre')}<br>${escapeHTML(p.phone||'')}</td><td>${money(x.amount)}</td><td>${escapeHTML(x.payment_method)}</td><td>${escapeHTML(x.reference)}</td><td>${escapeHTML(x.status)}</td><td>${escapeHTML(x.created_at)}</td></tr>`;
+}).join('')||'<tr><td colspan="6">Aucun dépôt visible.</td></tr>';
+wit.innerHTML=(w.data||[]).map(x=>{
+const p=profiles[x.user_id]||{};
+return `<tr><td>${escapeHTML(p.full_name||'Membre')}<br>${escapeHTML(p.phone||'')}</td><td>${money(x.amount)}</td><td>${escapeHTML(x.payment_method)}</td><td>${escapeHTML(x.account_number||'')}<br>${escapeHTML(x.account_name||'')}</td><td>${escapeHTML(x.status)}</td><td>${escapeHTML(x.created_at)}</td></tr>`;
+}).join('')||'<tr><td colspan="6">Aucun retrait visible.</td></tr>';
+}catch(error){
+dep.innerHTML='<tr><td colspan="6">'+escapeHTML(error.message)+'</td></tr>';
+wit.innerHTML='<tr><td colspan="6">'+escapeHTML(error.message)+'</td></tr>';
+}
+}
+
+async function loadAdminProducts(){
+const box=document.getElementById('adminProductsTable');
+box.innerHTML='<tr><td colspan="6">Chargement...</td></tr>';
+try{
+const {data,error}=await supabaseClient.from('aigolci_products')
+.select('product_code,product_name,price_cdf,daily_income_cdf,duration_days,is_active')
+.order('id');
+if(error)throw error;
+adminData.products=data||[];
+box.innerHTML=adminData.products.map(p=>`
 <tr>
 <td>${escapeHTML(p.product_code)}</td>
 <td>${escapeHTML(p.product_name)}</td>
 <td>${money(p.price_cdf)}</td>
 <td>${money(p.daily_income_cdf)}</td>
 <td>${escapeHTML(p.duration_days)} jours</td>
-</tr>`).join('')||'<tr><td colspan="5">Aucun produit trouvé ou table non configurée.</td></tr>';
+<td>${p.is_active?'Actif':'Inactif'}</td>
+</tr>`).join('')||'<tr><td colspan="6">Aucun produit trouvé.</td></tr>';
+}catch(error){box.innerHTML='<tr><td colspan="6">'+escapeHTML(error.message)+'</td></tr>'}
 }
 
-function renderAdminPurchases(){
-document.getElementById('adminPurchasesTable').innerHTML=adminData.purchases.map(p=>`
-<tr>
-<td>${escapeHTML(p.full_name)}</td>
-<td>${escapeHTML(p.phone)}</td>
-<td>${escapeHTML(p.product_name)}</td>
-<td>${money(p.price_paid_cdf)}</td>
-<td>${escapeHTML(p.status)}</td>
-<td>${escapeHTML(p.created_at)}</td>
-</tr>`).join('')||'<tr><td colspan="6">Aucun achat trouvé.</td></tr>';
-}
-
-function renderAdminTransactions(){
-document.getElementById('adminTransactionsTable').innerHTML=adminData.transactions.map(t=>`
-<tr>
-<td>${escapeHTML(t.full_name)}</td>
-<td>${escapeHTML(t.phone)}</td>
-<td>${escapeHTML(t.transaction_type)}</td>
-<td>${money(t.amount_cdf)}</td>
-<td>${escapeHTML(t.description)}</td>
-<td>${escapeHTML(t.created_at)}</td>
-</tr>`).join('')||'<tr><td colspan="6">Aucune transaction trouvée.</td></tr>';
-}
-
-async function adminCreditWallet(){
-if(!currentUser||currentProfile?.role!=='admin'){
-alert('Accès administrateur refusé.');
-return;
-}
-const userId=document.getElementById('adminCreditUser').value.trim();
-const amount=Number(document.getElementById('adminCreditAmount').value);
-const description=document.getElementById('adminCreditDescription').value.trim();
-
-if(!userId){
-alert('Entrez l’identifiant UUID du membre.');
-return;
-}
-if(!Number.isSafeInteger(amount)||amount<=0){
-alert('Entrez un montant entier positif.');
-return;
-}
-if(!confirm('Confirmer le crédit de '+money(amount)+' pour ce membre ? Vérifiez que le paiement a réellement été reçu.'))return;
-
+async function loadAdminTransactions(){
+const box=document.getElementById('adminTransactionsTable');
+box.innerHTML='<tr><td colspan="6">Chargement...</td></tr>';
 try{
-const {error}=await supabaseClient.rpc('aigolci_admin_credit_wallet',{
-p_user_id:userId,
-p_amount:amount,
-p_description:description||'Crédit vérifié par administration'
-});
+const {data,error}=await supabaseClient.from('aigolci_wallet_transactions')
+.select('user_id,transaction_type,amount_cdf,description,created_at')
+.order('created_at',{ascending:false}).limit(200);
 if(error)throw error;
-alert('Crédit enregistré.');
-document.getElementById('adminCreditAmount').value='';
-document.getElementById('adminCreditUser').value='';
-await loadAdminDashboard();
-}catch(error){
-alert('Crédit impossible : '+error.message);
+const ids=[...new Set((data||[]).map(x=>x.user_id))];
+let profiles={};
+if(ids.length){
+const result=await supabaseClient.from('profiles').select('id,full_name,phone').in('id',ids);
+if(result.error)throw result.error;
+(result.data||[]).forEach(p=>profiles[p.id]=p);
 }
+box.innerHTML=(data||[]).map(t=>{
+const p=profiles[t.user_id]||{};
+return `<tr><td>${escapeHTML(p.full_name||'Membre')}</td><td>${escapeHTML(p.phone||'')}</td><td>${escapeHTML(t.transaction_type)}</td><td>${money(t.amount_cdf)}</td><td>${escapeHTML(t.description)}</td><td>${escapeHTML(t.created_at)}</td></tr>`;
+}).join('')||'<tr><td colspan="6">Aucune transaction trouvée.</td></tr>';
+}catch(error){box.innerHTML='<tr><td colspan="6">'+escapeHTML(error.message)+'</td></tr>'}
 }
 
 async function logout(){
