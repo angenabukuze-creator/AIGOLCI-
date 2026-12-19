@@ -362,7 +362,7 @@ box-shadow:var(--shadow)
 .invest-intro p{color:#666;line-height:1.5;font-size:13px}
 .product-tabs{
 display:grid;
-grid-template-columns:repeat(3,1fr);
+grid-template-columns:repeat(4,1fr);
 gap:7px;
 margin-bottom:14px
 }
@@ -372,7 +372,7 @@ border-radius:8px;
 background:white;
 color:#555;
 padding:11px 4px;
-font-size:12px;
+font-size:13px;
 font-weight:bold;
 box-shadow:var(--shadow)
 }
@@ -757,6 +757,92 @@ color:var(--navy)
 .status-text.good{color:#176b30}
 .status-text.bad{color:#b71c1c}
 .status-text.pending{color:#805b00}
+
+/* HISTORIQUE FINANCIER */
+.finance-filters{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:7px;
+margin:14px 0
+}
+.finance-filter{
+border:1px solid #e5e3dc;
+background:#fff;
+color:var(--navy);
+border-radius:8px;
+padding:10px 5px;
+font-size:12px;
+font-weight:bold
+}
+.finance-filter.active{
+background:var(--navy);
+color:var(--gold);
+border-color:var(--navy)
+}
+.finance-entry{
+background:white;
+border:1px solid var(--border);
+border-left:4px solid var(--gold);
+border-radius:10px;
+padding:12px;
+margin-bottom:9px;
+box-shadow:var(--shadow)
+}
+.finance-entry.deposit{border-left-color:#1769aa}
+.finance-entry.withdrawal{border-left-color:#8B1538}
+.finance-entry.bonus{border-left-color:#d4af37}
+.finance-entry.commission{border-left-color:#6a36aa}
+.finance-entry.income{border-left-color:#176b35}
+.finance-entry-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+margin-bottom:8px
+}
+.finance-entry-type{
+font-size:13px;
+font-weight:bold;
+color:var(--navy)
+}
+.finance-entry-amount{
+font-size:16px;
+font-weight:bold;
+color:var(--navy);
+margin:7px 0
+}
+.finance-entry-description{
+font-size:12px;
+color:#666;
+line-height:1.5;
+overflow-wrap:anywhere
+}
+.finance-entry-date{
+font-size:11px;
+color:#888;
+margin-top:7px
+}
+.finance-status{
+display:inline-block;
+padding:5px 9px;
+border-radius:20px;
+font-size:11px;
+font-weight:bold;
+white-space:nowrap
+}
+.finance-status.pending{background:#fff4d6;color:#805b00}
+.finance-status.good{background:#e8f5e9;color:#075b25}
+.finance-status.bad{background:#ffebee;color:#b71c1c}
+.active-product-note{
+background:#f5f0df;
+border:1px solid #e6d69b;
+border-radius:9px;
+padding:12px;
+margin-bottom:12px;
+font-size:12px;
+line-height:1.6
+}
+
 .wheel-area{text-align:center;padding:15px 5px}
 .wheel{
 width:220px;
@@ -977,12 +1063,10 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 </div>
 
 <div class="product-tabs">
-<button class="product-tab active" onclick="showProductCategory('GO',this)">GO — G1 à G7</button>
-<button class="product-tab" onclick="showProductCategory('CU',this)">Cuivre</button>
-<button class="product-tab" onclick="showProductCategory('CO',this)">Cobalt</button>
-<button class="product-tab" onclick="showProductCategory('CT',this)">Coltan</button>
-<button class="product-tab" onclick="showProductCategory('DI',this)">Diamant</button>
-<button class="product-tab" onclick="showProductCategory('EQ',this)">Équipements</button>
+<button class="product-tab active" onclick="showProductCategory('GO',this)">GO</button>
+<button class="product-tab" onclick="showProductCategory('CU',this)">CU</button>
+<button class="product-tab" onclick="showProductCategory('COB',this)">COB</button>
+<button class="product-tab" onclick="showProductCategory('DIA',this)">DIA</button>
 </div>
 
 <div id="GOProducts" class="product-list"></div>
@@ -1066,7 +1150,7 @@ Les commissions sont calculées par le système sécurisé uniquement après val
 </div>
 
 <h2 class="section-title">Mon espace personnel</h2>
-<div class="menu-item" onclick="navigate('investPage',document.querySelectorAll('.nav-item')[1])"><div class="menu-left"><div class="menu-icon">▣</div>Mes produits</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('activeProducts')"><div class="menu-left"><div class="menu-icon">▣</div>Mes produits actifs</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('finance')"><div class="menu-left"><div class="menu-icon">⇄</div>Détails du financement</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('password')"><div class="menu-left"><div class="menu-icon">🔒</div>Mot de passe de connexion</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('wallet')"><div class="menu-left"><div class="menu-icon">📱</div>Lier un numéro de retrait</div><span class="arrow">›</span></div>
@@ -1289,6 +1373,8 @@ let currentPaymentMethod='';
 let paymentCoordinatesCopied=false;
 let withdrawalAccounts=[];
 let adminData={members:[],products:[],transactions:[]};
+let financeEntries=[];
+let financeCurrentFilter='all';
 
 const DEFAULT_SETTINGS={
 announcement:"Bienvenue sur GOLD'S ! Découvrez nos informations, produits et services liés aux matières premières en RDC.",
@@ -2003,6 +2089,7 @@ alert(error.message||'Commande impossible. Vérifiez votre solde et la configura
 
 const menuNames={
 finance:'Détails du financement',
+activeProducts:'Mes produits actifs',
 withdraw:'Demande de retrait',
 password:'Mot de passe de connexion',
 wallet:'Lier un numéro de retrait',
@@ -2040,6 +2127,8 @@ renderLinkedWithdrawalAccount();
 renderLottery();
 }else if(name==='finance'){
 renderFinance();
+}else if(name==='activeProducts'){
+renderActiveProducts();
 }else if(name==='coupons'){
 renderCoupons();
 }else if(name==='agent'){
@@ -2152,8 +2241,9 @@ content.innerHTML=`
 
 <div id="paymentMethods" class="payment-list"></div>
 
+<h3 style="margin-top:14px">Coordonnées de paiement</h3>
 <div id="paymentInstructions" class="info-box">
-Sélectionnez un moyen de paiement pour afficher les coordonnées.
+Sélectionnez un opérateur pour afficher immédiatement son numéro ou son adresse.
 </div>
 
 <div id="paymentCopyMessage" class="auth-message"></div>
@@ -2208,7 +2298,8 @@ button.onclick=()=>selectPaymentMethod(method,button);
 box.appendChild(button);
 });
 
-document.getElementById('paymentInstructions').textContent='Sélectionnez un moyen de paiement pour afficher les coordonnées.';
+document.getElementById('paymentInstructions').innerHTML=
+'<strong>Coordonnées officielles</strong><br>Sélectionnez un opérateur ci-dessus pour afficher son numéro ou son adresse. Cette zone restera affichée pendant votre recharge.';
 document.getElementById('paymentCopyMessage').textContent='';
 document.getElementById('rechargeFields').style.display='none';
 }
@@ -2225,7 +2316,20 @@ getPaymentInformation(method)+
 '<button type="button" class="copy-button" onclick="copyPaymentCoordinates()">Copier le numéro / l’adresse de paiement</button>';
 
 document.getElementById('paymentCopyMessage').textContent='';
-document.getElementById('rechargeFields').style.display='none';
+
+const item=paymentMethods[method];
+const senderLabel=document.getElementById('senderNumberLabel');
+const senderInput=document.getElementById('senderNumber');
+
+if(item.type==='crypto'){
+senderLabel.textContent='Adresse du portefeuille qui va envoyer les fonds';
+senderInput.placeholder='Adresse du portefeuille expéditeur';
+}else{
+senderLabel.textContent="Numéro qui va envoyer l'argent";
+senderInput.placeholder='Numéro mobile utilisé pour l’envoi';
+}
+
+document.getElementById('rechargeFields').style.display='block';
 }
 
 async function copyPaymentCoordinates(){
@@ -2276,34 +2380,21 @@ console.warn('Copie des coordonnées impossible :',error);
 }
 
 if(!copied){
-message.textContent='Copie impossible sur cet appareil. Autorisez le presse-papiers puis réessayez.';
+message.textContent='Copie impossible sur cet appareil. Vous pouvez sélectionner le numéro affiché.';
 message.className='auth-message error';
 return;
 }
 
 paymentCoordinatesCopied=true;
-
-const senderLabel=document.getElementById('senderNumberLabel');
-const senderInput=document.getElementById('senderNumber');
-
-if(item.type==='crypto'){
-senderLabel.textContent='Adresse du portefeuille qui va envoyer les fonds';
-senderInput.placeholder='Adresse du portefeuille expéditeur';
-}else{
-senderLabel.textContent="Numéro qui va envoyer l'argent";
-senderInput.placeholder='Numéro mobile utilisé pour l’envoi';
-}
-
-document.getElementById('rechargeFields').style.display='block';
-message.textContent='Coordonnées copiées. Vous pouvez maintenant remplir les informations de votre transfert.';
+message.textContent='Coordonnées copiées. Le numéro et les informations restent affichés ci-dessus.';
 message.className='auth-message success';
 }
 
 async function submitRecharge(){
 const msg=document.getElementById('rechargeMessage');
 
-if(!paymentCoordinatesCopied||!currentPaymentMethod){
-msg.textContent='Sélectionnez votre moyen de paiement et copiez ses coordonnées avant de continuer.';
+if(!currentPaymentMethod){
+msg.textContent='Sélectionnez d’abord un opérateur de paiement.';
 msg.className='auth-message error';
 return;
 }
@@ -2313,7 +2404,7 @@ const sender=document.getElementById('senderNumber').value.trim();
 const transactionReference=document.getElementById('rechargeReference').value.trim();
 
 if(!Number.isSafeInteger(amount)||amount<15500){
-msg.textContent='Montant invalide.';
+msg.textContent='Montant invalide. Le minimum est de 15 500 FC.';
 msg.className='auth-message error';
 return;
 }
@@ -2354,7 +2445,7 @@ document.getElementById('rechargeReference').value='';
 
 paymentCoordinatesCopied=false;
 document.getElementById('rechargeFields').style.display='none';
-document.getElementById('paymentCopyMessage').textContent='Votre demande a été envoyée.';
+document.getElementById('paymentCopyMessage').textContent='Votre demande a été envoyée. Les coordonnées de paiement restent affichées.';
 
 }catch(error){
 console.error(error);
@@ -2765,48 +2856,307 @@ status.textContent='Création impossible : '+error.message+'. La fonction SQL s�
 }
 }
 
+/* DÉTAILS FINANCIERS : DÉPÔTS, RETRAITS, BONUS, COMMISSIONS ET REVENUS */
+
+function financeStatus(status){
+const value=String(status||'pending').toLowerCase();
+
+if(['approved','accepted','success','paid','completed','validated','successful'].includes(value)){
+return '<span class="finance-status good">Succès</span>';
+}
+
+if(['rejected','refused','failed','cancelled','canceled','declined'].includes(value)){
+return '<span class="finance-status bad">Rejeté</span>';
+}
+
+return '<span class="finance-status pending">En cours</span>';
+}
+
+function formatFinanceDate(value){
+if(!value)return 'Date non disponible';
+const date=new Date(value);
+if(Number.isNaN(date.getTime()))return 'Date non disponible';
+return date.toLocaleString('fr-FR');
+}
+
+function getWalletTransactionCategory(type){
+const value=String(type||'').toLowerCase();
+
+if(value.includes('deposit')||value.includes('recharge')||value.includes('depot')){
+return null;
+}
+
+if(value.includes('withdraw')||value.includes('retrait')){
+return null;
+}
+
+if(value.includes('bonus')||value.includes('gift')||value.includes('signup')){
+return {key:'bonus',label:'Bonus'};
+}
+
+if(value.includes('commission')||value.includes('referral')||value.includes('team')){
+return {key:'commission',label:'Commission'};
+}
+
+if(value.includes('income')||value.includes('revenue')||value.includes('profit')||value.includes('earning')||value.includes('daily')){
+return {key:'income',label:'Revenu gagné'};
+}
+
+return {key:'other',label:'Autre transaction'};
+}
+
 async function renderFinance(){
 const content=document.getElementById('subContent');
 
 content.innerHTML=`
 <h3>Détails du financement</h3>
-<p>Historique des opérations enregistrées dans votre portefeuille.</p>
+<p style="color:#666;margin-top:6px">Consultez séparément vos dépôts, retraits, bonus, commissions et revenus gagnés.</p>
+
+<div class="finance-filters">
+<button class="finance-filter active" data-filter="all" onclick="filterFinance('all',this)">Tout</button>
+<button class="finance-filter" data-filter="deposit" onclick="filterFinance('deposit',this)">Dépôts</button>
+<button class="finance-filter" data-filter="withdrawal" onclick="filterFinance('withdrawal',this)">Retraits</button>
+<button class="finance-filter" data-filter="bonus" onclick="filterFinance('bonus',this)">Bonus</button>
+<button class="finance-filter" data-filter="commission" onclick="filterFinance('commission',this)">Commissions</button>
+<button class="finance-filter" data-filter="income" onclick="filterFinance('income',this)">Revenus gagnés</button>
+</div>
+
 <button class="secondary-button" onclick="loadFinanceHistory()">Actualiser l'historique</button>
 <div id="financeHistory" style="margin-top:12px"><div class="team-message">Chargement...</div></div>`;
 
 await loadFinanceHistory();
 }
 
+function filterFinance(filter,button){
+financeCurrentFilter=filter;
+
+document.querySelectorAll('.finance-filter').forEach(item=>item.classList.remove('active'));
+if(button)button.classList.add('active');
+
+renderFinanceEntries();
+}
+
+function renderFinanceEntries(){
+const box=document.getElementById('financeHistory');
+if(!box)return;
+
+const filtered=financeCurrentFilter==='all'
+?financeEntries
+:financeEntries.filter(entry=>entry.category===financeCurrentFilter);
+
+if(!filtered.length){
+box.innerHTML='<div class="team-message">Aucune transaction dans cette catégorie.</div>';
+return;
+}
+
+box.innerHTML=filtered.map(entry=>`
+<div class="finance-entry ${escapeHTML(entry.category)}">
+<div class="finance-entry-top">
+<span class="finance-entry-type">${escapeHTML(entry.label)}</span>
+${financeStatus(entry.status)}
+</div>
+<div class="finance-entry-amount">${money(entry.amount)}</div>
+${entry.method?`<p class="finance-entry-description"><strong>Moyen :</strong> ${escapeHTML(entry.method)}</p>`:''}
+${entry.description?`<p class="finance-entry-description">${escapeHTML(entry.description)}</p>`:''}
+<div class="finance-entry-date">${escapeHTML(formatFinanceDate(entry.date))}</div>
+</div>
+`).join('');
+}
+
 async function loadFinanceHistory(){
 const box=document.getElementById('financeHistory');
 if(!box||!currentUser)return;
 
-box.innerHTML='<div class="team-message">Chargement...</div>';
+box.innerHTML='<div class="team-message">Chargement des opérations...</div>';
+financeEntries=[];
 
 try{
-const {data,error}=await supabaseClient.from('aigolci_wallet_transactions')
-.select('transaction_type,amount_cdf,description,created_at')
+const [depositsResult,withdrawalsResult,transactionsResult]=await Promise.all([
+supabaseClient.from('deposits')
+.select('id,amount,payment_method,reference,status,created_at')
 .eq('user_id',currentUser.id)
 .order('created_at',{ascending:false})
-.limit(100);
+.limit(200),
+
+supabaseClient.from('withdrawals')
+.select('id,amount,payment_method,status,created_at')
+.eq('user_id',currentUser.id)
+.order('created_at',{ascending:false})
+.limit(200),
+
+supabaseClient.from('aigolci_wallet_transactions')
+.select('id,transaction_type,amount_cdf,description,created_at')
+.eq('user_id',currentUser.id)
+.order('created_at',{ascending:false})
+.limit(300)
+]);
+
+if(depositsResult.error)throw new Error('Dépôts : '+depositsResult.error.message);
+if(withdrawalsResult.error)throw new Error('Retraits : '+withdrawalsResult.error.message);
+if(transactionsResult.error)throw new Error('Portefeuille : '+transactionsResult.error.message);
+
+const entries=[];
+
+(depositsResult.data||[]).forEach(item=>{
+entries.push({
+id:'deposit-'+item.id,
+category:'deposit',
+label:'Dépôt',
+amount:item.amount,
+method:item.payment_method,
+description:item.reference||'Demande de recharge',
+status:item.status||'pending',
+date:item.created_at
+});
+});
+
+(withdrawalsResult.data||[]).forEach(item=>{
+entries.push({
+id:'withdrawal-'+item.id,
+category:'withdrawal',
+label:'Retrait',
+amount:item.amount,
+method:item.payment_method,
+description:'Demande de retrait',
+status:item.status||'pending',
+date:item.created_at
+});
+});
+
+(transactionsResult.data||[]).forEach(item=>{
+const category=getWalletTransactionCategory(item.transaction_type);
+if(!category)return;
+
+entries.push({
+id:'wallet-'+item.id,
+category:category.key,
+label:category.label,
+amount:item.amount_cdf,
+method:'',
+description:item.description||item.transaction_type||'Opération du portefeuille',
+status:'approved',
+date:item.created_at
+});
+});
+
+entries.sort((a,b)=>{
+return new Date(b.date||0).getTime()-new Date(a.date||0).getTime();
+});
+
+financeEntries=entries;
+financeCurrentFilter='all';
+
+document.querySelectorAll('.finance-filter').forEach(button=>{
+button.classList.toggle('active',button.dataset.filter==='all');
+});
+
+renderFinanceEntries();
+
+}catch(error){
+console.error('Historique financier :',error);
+box.innerHTML='<div class="team-message">Historique indisponible : '+escapeHTML(error.message)+'</div>';
+}
+}
+
+/* MES PRODUITS ACTIFS */
+
+async function renderActiveProducts(){
+const content=document.getElementById('subContent');
+
+content.innerHTML=`
+<h3>Mes produits actifs</h3>
+<div class="active-product-note">
+Cette rubrique affiche uniquement les produits achetés et encore actifs dans votre compte.
+</div>
+<button class="secondary-button" onclick="loadMyActiveProducts()">Actualiser mes produits</button>
+<div id="activeProductsList" style="margin-top:12px">
+<div class="team-message">Chargement de vos produits actifs...</div>
+</div>`;
+
+await loadMyActiveProducts();
+}
+
+async function loadMyActiveProducts(){
+const box=document.getElementById('activeProductsList');
+if(!box||!currentUser)return;
+
+box.innerHTML='<div class="team-message">Chargement de vos produits actifs...</div>';
+
+try{
+const {data,error}=await supabaseClient.rpc('gold_get_my_active_products');
 
 if(error)throw error;
 
-if(!data?.length){
-box.innerHTML='<div class="team-message">Aucune opération disponible.</div>';
+let rows=[];
+
+if(Array.isArray(data)){
+rows=data;
+}else if(data&&Array.isArray(data.products)){
+rows=data.products;
+}else if(data&&Array.isArray(data.data)){
+rows=data.data;
+}
+
+const now=new Date();
+
+rows=rows.filter(item=>{
+const status=String(item.status||item.product_status||'').toLowerCase();
+const hasStatus=Boolean(status);
+
+if(item.is_active===false||item.active===false)return false;
+
+if(hasStatus&&!['active','approved','approved_active','running','en_cours','success'].includes(status)){
+return false;
+}
+
+const expiry=item.expires_at||item.expiration_date||item.valid_until;
+if(expiry){
+const expiryDate=new Date(expiry);
+if(!Number.isNaN(expiryDate.getTime())&&expiryDate<now)return false;
+}
+
+return true;
+});
+
+if(!rows.length){
+box.innerHTML='<div class="empty-card">Vous n’avez aucun produit actif pour le moment.<br>Les produits achetés et encore actifs apparaîtront ici.</div>';
 return;
 }
 
-box.innerHTML=data.map(t=>`
-<div class="admin-member-card">
-<p><strong>${escapeHTML(displayProductCodes(t.transaction_type))}</strong></p>
-<p>Montant : <strong>${money(t.amount_cdf)}</strong></p>
-<p>${escapeHTML(displayProductCodes(t.description||''))}</p>
-<p><small>${escapeHTML(new Date(t.created_at).toLocaleString('fr-FR'))}</small></p>
-</div>`).join('');
+box.innerHTML=rows.map((item,index)=>{
+const code=item.product_code||item.code||item.product_code_ref||'';
+const level=getVisibleProductName(code,index);
+const presentation=getProductPresentation(code,index);
+const name=item.product_name||item.name||presentation.name;
+const price=item.price_cdf??item.purchase_price??item.amount_cdf??item.price;
+const daily=item.daily_income_cdf??item.daily_income;
+const total=item.advertised_total_cdf??item.total_income_cdf??item.total_income;
+const duration=item.duration_days??item.duration;
+const start=item.purchased_at||item.created_at||item.activated_at;
+const expiry=item.expires_at||item.expiration_date||item.valid_until;
+
+return `
+<div class="product-card">
+<img class="product-photo" src="${escapeHTML(item.image_url||item.image||presentation.image)}" alt="${escapeHTML(name)}" loading="lazy">
+<div class="product-content">
+<span class="product-category-badge">ACTIF • ${escapeHTML(level)}</span>
+<h3 class="product-name">${escapeHTML(name)}</h3>
+${price!==undefined&&price!==null?`<div class="product-price">Prix d'achat : ${money(price)}</div>`:''}
+<div class="product-details">
+${daily!==undefined&&daily!==null?`<div class="product-detail"><span>Revenu journalier</span><strong>${money(daily)}</strong></div>`:''}
+${total!==undefined&&total!==null?`<div class="product-detail"><span>Revenu total annoncé</span><strong>${money(total)}</strong></div>`:''}
+${duration!==undefined&&duration!==null?`<div class="product-detail"><span>Durée</span><strong>${escapeHTML(duration)} jours</strong></div>`:''}
+${start?`<div class="product-detail"><span>Date d'achat</span><strong>${escapeHTML(formatFinanceDate(start))}</strong></div>`:''}
+${expiry?`<div class="product-detail"><span>Fin de validité</span><strong>${escapeHTML(formatFinanceDate(expiry))}</strong></div>`:''}
+</div>
+<div style="margin-top:12px"><span class="finance-status good">Produit actif</span></div>
+</div>
+</div>`;
+}).join('');
 
 }catch(error){
-box.innerHTML='<div class="team-message">Historique indisponible : '+escapeHTML(error.message)+'</div>';
+console.error('Produits actifs :',error);
+box.innerHTML='<div class="team-message">Impossible de charger vos produits actifs : '+escapeHTML(error.message)+'. La fonction SQL gold_get_my_active_products doit être disponible pour récupérer les achats réels de votre compte.</div>';
 }
 }
 
