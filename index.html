@@ -1,169 +1,159 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#20B342">
 <meta name="description" content="AIGOLCI - Votre plateforme digitale.">
 <title>AIGOLCI - Plateforme</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#edf2f5;color:#222;padding-bottom:100px}
-header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:flex;align-items:center;justify-content:center;color:white;font-size:30px;font-weight:bold;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px #0002}
+body{background:#edf2f5;color:#222;padding-bottom:90px;font-size:14px}
+header{height:70px;background:linear-gradient(120deg,#59d532,#12a938);display:flex;align-items:center;justify-content:center;color:white;font-size:23px;font-weight:bold;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px #0002}
 .logo{letter-spacing:3px}
-.page{display:none;padding:15px}
+.page{display:none;padding:14px}
 .page.active{display:block}
-
-/* AUTHENTIFICATION */
-.auth-container{max-width:440px;margin:35px auto;background:white;padding:28px 22px;border-radius:18px;box-shadow:0 5px 20px #0001}
-.auth-title{text-align:center;color:#159d38;font-size:27px;margin-bottom:10px}
-.auth-description{text-align:center;color:#777;margin-bottom:25px;line-height:1.5}
-.auth-tabs{display:flex;margin-bottom:25px;background:#edf5ef;border-radius:10px;padding:5px}
-.auth-tabs button{flex:1;border:0;padding:13px 5px;border-radius:8px;background:transparent;font-size:15px;font-weight:bold;color:#555}
+button{cursor:pointer}
+#loading{text-align:center;padding:35px;color:#159d38}
+.auth-container{max-width:440px;margin:30px auto;background:white;padding:24px 18px;border-radius:16px;box-shadow:0 5px 20px #0001}
+.auth-title{text-align:center;color:#159d38;font-size:23px;margin-bottom:9px}
+.auth-description{text-align:center;color:#777;margin-bottom:20px;line-height:1.5}
+.auth-tabs{display:flex;margin-bottom:20px;background:#edf5ef;border-radius:9px;padding:4px}
+.auth-tabs button{flex:1;border:0;padding:11px 5px;border-radius:7px;background:transparent;font-size:14px;font-weight:bold;color:#555}
 .auth-tabs button.selected{background:#20b342;color:white}
-.field{margin-bottom:17px}
-.field label{display:block;font-weight:bold;margin-bottom:8px}
-.field input{width:100%;height:52px;border:1px solid #ddd;border-radius:10px;padding:0 14px;font-size:16px;outline:none}
-.field input:focus{border-color:#20b342}
-.phone-box{display:flex;gap:8px}
-.phone-prefix{display:flex;align-items:center;justify-content:center;background:#eaf7ed;color:#159d38;font-weight:bold;padding:0 12px;border-radius:10px;border:1px solid #ccebd3;white-space:nowrap}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:bold;margin-bottom:7px;font-size:13px}
+.field input,.field select,.field textarea{width:100%;min-height:45px;border:1px solid #ddd;border-radius:9px;padding:10px;font-size:14px;outline:none;background:white}
+.field textarea{min-height:85px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#20b342}
+.phone-box{display:flex;gap:7px}
+.phone-prefix{display:flex;align-items:center;justify-content:center;background:#eaf7ed;color:#159d38;font-weight:bold;padding:0 10px;border-radius:9px;border:1px solid #ccebd3;white-space:nowrap}
 .phone-box input{flex:1;min-width:0}
-.main-button{width:100%;min-height:53px;border:0;border-radius:12px;background:linear-gradient(120deg,#59d532,#12a938);color:white;font-size:17px;font-weight:bold;margin-top:8px;cursor:pointer}
+.main-button,.copy-button{width:100%;min-height:45px;border:0;border-radius:9px;background:linear-gradient(120deg,#59d532,#12a938);color:white;font-size:15px;font-weight:bold;margin-top:7px}
 .main-button:disabled{opacity:.6}
-.auth-message{margin-top:15px;text-align:center;font-size:14px;line-height:1.5}
-.error{color:#d32f2f}
-.success{color:#159d38}
-
-/* CHARGEMENT */
-#connectionScreen{display:none;position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:1000;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:25px}
-.loader{width:65px;height:65px;border:6px solid #dff3e4;border-top:6px solid #20b342;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:25px}
+.auth-message{text-align:center;margin-top:13px;font-size:13px;line-height:1.5}
+.error{color:#d32f2f}.success{color:#159d38}
+#connectionScreen{display:none;position:fixed;inset:0;background:#fffffff5;z-index:1000;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+.loader{width:50px;height:50px;border:5px solid #dff3e4;border-top:5px solid #20b342;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:20px}
 @keyframes spin{to{transform:rotate(360deg)}}
-#connectionTitle{color:#159d38;font-size:23px;margin-bottom:12px}
-#connectionDescription{color:#666;font-size:15px;line-height:1.6}
-#successToast{display:none;position:fixed;top:105px;left:5%;width:90%;padding:17px;background:#159d38;color:white;text-align:center;border-radius:12px;z-index:900;font-weight:bold;box-shadow:0 4px 15px #0002}
-
-/* ACCUEIL */
-.home-page{padding-top:0}
-.carousel{position:relative;width:100%;height:310px;overflow:hidden;margin:0 auto 20px;border-radius:0 0 20px 20px}
-.carousel-track{display:flex;height:100%;transition:transform .7s ease-in-out}
-.slide{min-width:100%;height:100%;padding:0 8px}
-.slide img{width:100%;height:100%;object-fit:cover;border-radius:20px;box-shadow:0 5px 15px #0002}
-.carousel-dots{position:absolute;bottom:12px;left:0;width:100%;display:flex;justify-content:center;gap:8px}
-.carousel-dots span{width:9px;height:9px;border-radius:50%;background:#ffffff88;cursor:pointer}
-.carousel-dots span.active{width:24px;border-radius:10px;background:white}
-.notification{background:white;border-radius:15px;height:58px;display:flex;align-items:center;padding:0 15px;margin-bottom:18px;overflow:hidden;box-shadow:0 3px 10px #0001}
-.bell{font-size:27px;margin-right:12px;flex-shrink:0}
-.notification-text{white-space:nowrap;color:#555;font-size:14px;animation:scrollText 16s linear infinite}
+#successToast{display:none;position:fixed;top:80px;left:5%;width:90%;padding:13px;background:#159d38;color:white;text-align:center;border-radius:10px;z-index:900;font-weight:bold}
+.carousel{position:relative;width:100%;height:245px;overflow:hidden;margin:0 auto 15px;border-radius:0 0 16px 16px}
+.carousel-track{display:flex;height:100%;transition:transform .7s ease}
+.slide{min-width:100%;height:100%;padding:0 4px}
+.slide img{width:100%;height:100%;object-fit:cover;border-radius:15px}
+.carousel-dots{position:absolute;bottom:10px;left:0;width:100%;display:flex;justify-content:center;gap:7px}
+.carousel-dots span{width:8px;height:8px;border-radius:50%;background:#ffffff88}
+.carousel-dots span.active{width:20px;border-radius:8px;background:white}
+.notification{background:white;border-radius:12px;min-height:48px;display:flex;align-items:center;padding:0 12px;margin-bottom:14px;overflow:hidden;box-shadow:0 3px 10px #0001}
+.bell{font-size:21px;margin-right:10px}
+.notification-text{white-space:nowrap;color:#555;font-size:12px;animation:scrollText 18s linear infinite}
 @keyframes scrollText{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
-.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:35px}
-.action-card{background:white;min-height:165px;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;box-shadow:0 4px 12px #0001;cursor:pointer;border-top:6px solid #d35c70}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:25px}
+.action-card{background:white;min-height:115px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;box-shadow:0 4px 12px #0001;cursor:pointer;border-top:4px solid #d35c70}
 .action-card.withdraw{border-top-color:#f4a400}
-.action-icon{width:95px;height:95px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:47px;color:white;background:linear-gradient(140deg,#d84b9d,#8d20d9);box-shadow:0 5px 15px #b42dc444;flex-shrink:0}
-.withdraw .action-icon{background:linear-gradient(140deg,#ffbf00,#f07800);box-shadow:0 5px 15px #f5a00044}
-.action-card strong{font-size:19px;color:#111}
-.section-title{font-size:24px;margin:25px 0 17px;color:#151b23}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:25px}
-.service-card{background:white;min-height:150px;border-radius:17px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:15px;padding:12px 5px;box-shadow:0 4px 12px #0002;cursor:pointer;text-align:center}
-.service-card .icon{font-size:53px}
-.service-card strong{font-size:16px;color:#171717}
-.home-information{background:white;padding:20px;border-radius:17px;margin-bottom:18px;box-shadow:0 3px 12px #0001}
-.home-information img{width:100%;height:200px;object-fit:cover;border-radius:10px;margin-bottom:20px}
-.home-information h2{color:#bd2424;margin-bottom:15px;font-size:24px}
-.home-information p{font-size:17px;line-height:1.7;color:#444;font-weight:500}
-
-/* INVESTIR - PRODUITS MANGOUSTAN */
-.invest-intro{background:white;padding:18px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 10px #0001}
-.invest-intro h2{color:#159d38;font-size:23px;margin-bottom:8px}
-.invest-intro p{color:#666;line-height:1.5;font-size:14px}
-.product-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
-.product-tab{border:0;border-radius:10px;background:white;color:#555;padding:14px 5px;font-size:16px;font-weight:bold;box-shadow:0 2px 7px #0001;cursor:pointer}
+.action-icon{width:55px;height:55px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:30px;color:white;background:linear-gradient(140deg,#d84b9d,#8d20d9)}
+.withdraw .action-icon{background:linear-gradient(140deg,#ffbf00,#f07800)}
+.action-card strong{font-size:15px}
+.section-title{font-size:18px;margin:20px 0 13px;color:#151b23}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:20px}
+.service-card{background:white;min-height:105px;border-radius:13px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:10px 4px;box-shadow:0 4px 12px #0001;cursor:pointer;text-align:center}
+.service-card .icon{font-size:32px}
+.service-card strong{font-size:12px}
+.home-information{background:white;padding:15px;border-radius:14px;margin-bottom:14px;box-shadow:0 3px 12px #0001}
+.home-information img{width:100%;height:145px;object-fit:cover;border-radius:9px;margin-bottom:13px}
+.home-information h2{color:#bd2424;margin-bottom:9px;font-size:18px}
+.home-information p{font-size:14px;line-height:1.6;color:#444}
+.invest-intro{background:white;padding:15px;border-radius:12px;margin-bottom:14px;box-shadow:0 3px 10px #0001}
+.invest-intro h2{color:#159d38;font-size:19px;margin-bottom:7px}
+.invest-intro p{color:#666;line-height:1.5;font-size:13px}
+.product-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
+.product-tab{border:0;border-radius:8px;background:white;color:#555;padding:11px 4px;font-size:14px;font-weight:bold;box-shadow:0 2px 7px #0001}
 .product-tab.active{background:#20b342;color:white}
-.product-list{display:flex;flex-direction:column;gap:17px}
-.product-card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 4px 13px #0001;border:1px solid #e8e8e8}
-.product-photo{width:100%;height:190px;object-fit:cover;display:block;background:#eaf7ed}
-.product-content{padding:16px}
-.product-name{font-size:22px;font-weight:bold;color:#159d38;margin-bottom:12px}
-.product-price{font-size:24px;font-weight:bold;color:#e32626;margin-bottom:15px}
-.product-details{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.product-detail{background:#f7f9f7;padding:12px 10px;border-radius:9px;min-height:67px}
-.product-detail span{display:block;color:#666;font-size:12px;margin-bottom:7px}
-.product-detail strong{display:block;color:#222;font-size:15px;line-height:1.3}
-.product-total{margin-top:12px;background:#f0f8f1;padding:13px;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.product-total span{font-size:13px;color:#444}
-.product-total strong{font-size:17px;color:#159d38;text-align:right}
-.buy-button{width:100%;height:49px;margin-top:15px;border:0;border-radius:10px;background:linear-gradient(120deg,#59d532,#12a938);color:white;font-size:17px;font-weight:bold;cursor:pointer}
-.buy-button:active{transform:scale(.98)}
-.product-coming{display:none;background:white;border-radius:14px;padding:35px 20px;text-align:center;color:#777;line-height:1.7}
-.product-coming strong{display:block;color:#159d38;font-size:22px;margin-bottom:10px}
-
-/* PROFIL */
-.profile-top{background:white;padding:22px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-radius:12px;margin-bottom:22px;font-weight:bold}
+.product-list{display:flex;flex-direction:column;gap:13px}
+.product-card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 4px 13px #0001;border:1px solid #e8e8e8}
+.product-photo{width:100%;height:155px;object-fit:cover;display:block;background:#eaf7ed}
+.product-content{padding:13px}
+.product-name{font-size:18px;font-weight:bold;color:#159d38;margin-bottom:9px}
+.product-price{font-size:20px;font-weight:bold;color:#e32626;margin-bottom:12px}
+.product-details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.product-detail{background:#f7f9f7;padding:10px 8px;border-radius:8px;min-height:55px}
+.product-detail span{display:block;color:#666;font-size:11px;margin-bottom:5px}
+.product-detail strong{display:block;color:#222;font-size:13px}
+.product-total{margin-top:9px;background:#f0f8f1;padding:10px;border-radius:8px;display:flex;justify-content:space-between;gap:8px}
+.product-total span{font-size:12px;color:#444}
+.product-total strong{font-size:14px;color:#159d38;text-align:right}
+.buy-button{width:100%;height:43px;margin-top:12px;border:0;border-radius:8px;background:linear-gradient(120deg,#59d532,#12a938);color:white;font-size:14px;font-weight:bold}
+.product-coming{display:none;background:white;border-radius:12px;padding:28px 15px;text-align:center;color:#777;line-height:1.7}
+.product-coming strong{display:block;color:#159d38;font-size:18px;margin-bottom:8px}
+.profile-top{background:white;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:11px;margin-bottom:15px;font-weight:bold}
 .vip{color:#d6a000}
-.wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.wallet-card{min-height:155px;border-radius:25px;padding:25px 18px;background:linear-gradient(130deg,#65d843,#16ae39);color:white;box-shadow:0 5px 12px #0002}
-.wallet-card h3{font-size:19px;font-weight:normal;line-height:1.6;margin-bottom:15px}
-.wallet-card strong{font-size:27px}
-.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stat-card{background:white;padding:22px 17px;border-radius:17px;box-shadow:0 4px 10px #0001;border-top:6px solid #20b342}
-.stat-card:nth-child(1){border-color:#e69b70}
-.stat-card:nth-child(2){border-color:#55b8aa}
-.stat-card:nth-child(3){border-color:#c56bdc}
-.stat-card:nth-child(4){border-color:#65e8a0}
-.stat-card:nth-child(5){border-color:#d6c83c}
-.stat-card:nth-child(6){border-color:#f07824}
-.stat-card p{color:#777;line-height:1.5;margin-bottom:8px;font-size:17px}
-.stat-card strong{font-size:24px}
-
-/* MENUS */
-.menu-item{background:white;border-radius:10px;padding:18px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:bold;cursor:pointer}
-.menu-left{display:flex;align-items:center;gap:15px}
-.menu-icon{width:55px;height:55px;border-radius:16px;background:linear-gradient(130deg,#61d83d,#13b03c);display:flex;align-items:center;justify-content:center;color:white;font-size:27px}
-.arrow{color:#8a805f;font-size:27px}
-.empty-card{background:white;padding:30px 20px;text-align:center;border-radius:15px;line-height:1.7;color:#666}
-.back-button{background:#20b342;color:white;border:0;padding:12px 20px;border-radius:10px;margin-bottom:20px;font-weight:bold;cursor:pointer}
-
-/* EQUIPE */
-.referral-box{background:white;padding:20px;border-radius:16px;box-shadow:0 3px 12px #0001;margin-bottom:18px}
-.referral-box h3{color:#159d38;margin-bottom:12px;font-size:19px}
-.referral-box p{color:#666;line-height:1.6;margin-bottom:12px}
-.referral-link{width:100%;min-height:48px;border:1px solid #ccebd3;background:#f2faf4;border-radius:9px;padding:12px;color:#176b30;font-size:14px;overflow-wrap:anywhere;margin-bottom:12px}
-.copy-button{width:100%;min-height:48px;background:#20b342;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
-.level-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
-.level-card{background:white;border-radius:14px;padding:17px 12px;text-align:center;box-shadow:0 3px 10px #0001;border-top:5px solid #20b342}
-.level-card strong{display:block;font-size:24px;color:#159d38;margin-bottom:6px}
-.level-card span{display:block;color:#666;font-size:14px}
-.team-list{display:flex;flex-direction:column;gap:12px}
-.team-member{background:white;border-radius:12px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 8px #0001}
-.team-member strong{display:block;margin-bottom:6px;color:#222}
+.wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wallet-card{min-height:115px;border-radius:17px;padding:17px 12px;background:linear-gradient(130deg,#65d843,#16ae39);color:white;box-shadow:0 5px 12px #0002}
+.wallet-card h3{font-size:14px;font-weight:normal;line-height:1.5;margin-bottom:10px}
+.wallet-card strong{font-size:20px}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-card{background:white;padding:15px 12px;border-radius:13px;box-shadow:0 4px 10px #0001;border-top:4px solid #20b342}
+.stat-card p{color:#777;line-height:1.5;margin-bottom:6px;font-size:13px}
+.stat-card strong{font-size:18px}
+.menu-item{background:white;border-radius:10px;padding:12px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:bold;cursor:pointer}
+.menu-left{display:flex;align-items:center;gap:11px}
+.menu-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(130deg,#61d83d,#13b03c);display:flex;align-items:center;justify-content:center;color:white;font-size:21px}
+.arrow{color:#8a805f;font-size:22px}
+.empty-card{background:white;padding:20px 15px;text-align:center;border-radius:12px;line-height:1.6;color:#666}
+.back-button{background:#20b342;color:white;border:0;padding:10px 16px;border-radius:8px;margin-bottom:13px;font-weight:bold}
+.referral-box{background:white;padding:15px;border-radius:13px;box-shadow:0 3px 12px #0001;margin-bottom:15px}
+.referral-box h3{color:#159d38;margin-bottom:9px;font-size:16px}
+.referral-box p{color:#666;line-height:1.5;margin-bottom:10px;font-size:13px}
+.referral-link{width:100%;min-height:42px;border:1px solid #ccebd3;background:#f2faf4;border-radius:8px;padding:10px;color:#176b30;font-size:12px;overflow-wrap:anywhere;margin-bottom:9px}
+.copy-button{min-height:42px;font-size:13px;margin-top:5px}
+.level-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
+.level-card{background:white;border-radius:11px;padding:13px 9px;text-align:center;box-shadow:0 3px 10px #0001;border-top:4px solid #20b342}
+.level-card strong{display:block;font-size:20px;color:#159d38;margin-bottom:5px}
+.level-card span{display:block;color:#666;font-size:12px}
+.team-list{display:flex;flex-direction:column;gap:9px}
+.team-member{background:white;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.team-member strong{display:block;margin-bottom:5px}
 .team-member small{color:#888}
-.team-level{background:#eaf7ed;color:#159d38;padding:7px 10px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
-.team-message{background:white;border-radius:12px;padding:20px;text-align:center;color:#777;line-height:1.6}
-
-/* NAVIGATION */
-.bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:85px;background:white;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -3px 12px #0001;z-index:30}
-.nav-item{flex:1;text-align:center;color:#aaa;font-size:14px;cursor:pointer;padding:8px 0}
-.nav-icon{display:block;font-size:29px;margin-bottom:5px}
+.team-level{background:#eaf7ed;color:#159d38;padding:6px 8px;border-radius:15px;font-size:11px;font-weight:bold}
+.team-message{background:white;border-radius:10px;padding:17px;text-align:center;color:#777;line-height:1.6}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:70px;background:white;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -3px 12px #0001;z-index:30}
+.nav-item{flex:1;text-align:center;color:#aaa;font-size:11px;cursor:pointer;padding:6px 0}
+.nav-icon{display:block;font-size:23px;margin-bottom:3px}
 .nav-item.active{color:#16b77b;font-weight:bold}
-#app{display:none}
-#loading{text-align:center;padding:40px;color:#159d38}
-
+.sub-box{background:white;padding:15px;border-radius:12px;line-height:1.6}
+.payment-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.payment-option{border:1px solid #dce9df;background:white;border-radius:11px;padding:15px 8px;text-align:center;font-weight:bold;line-height:1.5}
+.payment-option.active{border:2px solid #20b342;background:#f0faf2;color:#159d38}
+.payment-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.payment-method{border:1px solid #ddd;border-radius:8px;padding:12px 5px;background:white;font-size:13px}
+.payment-method.active{border:2px solid #20b342;color:#159d38;background:#f0faf2}
+.info-box{background:#f1f8f2;border:1px solid #d8eddb;padding:12px;border-radius:9px;margin:12px 0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.chat-box{background:white;border-radius:12px;padding:12px;min-height:300px;display:flex;flex-direction:column}
+.chat-messages{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:5px 0}
+.chat-bubble{max-width:85%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.chat-bubble.mine{align-self:flex-end;background:#dcf5e2;color:#205c2c}
+.chat-bubble.theirs{align-self:flex-start;background:#f0f2f3;color:#333}
+.chat-time{font-size:10px;color:#888;margin-top:4px}
+.chat-compose{display:flex;gap:7px;margin-top:10px}
+.chat-compose input{flex:1;min-width:0;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:13px}
+.chat-compose button{border:0;border-radius:8px;background:#20b342;color:white;padding:0 15px;font-weight:bold}
+.quick-replies{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
+.quick-replies button{white-space:nowrap;border:1px solid #cde8d2;background:#f3faf4;color:#28743a;border-radius:20px;padding:7px 10px;font-size:11px}
+.support-link{display:block;background:white;padding:13px;border-radius:9px;margin:8px 0;color:#159d38;text-decoration:none;font-weight:bold;border:1px solid #e5eee7}
+#adminPanel{display:none}
+.admin-card{background:white;padding:13px;border-radius:11px;margin:10px 0}
 @media(max-width:380px){
-.action-icon{width:70px;height:70px;font-size:37px}
-.action-card strong{font-size:16px}
-.carousel{height:260px}
-.wallet-card{padding:18px 12px}
-.wallet-card h3{font-size:16px}
-.service-card strong{font-size:14px}
-.product-photo{height:160px}
-.product-content{padding:12px}
-.product-detail{padding:10px 8px}
-.product-detail strong{font-size:13px}
-.product-name{font-size:20px}
-.product-price{font-size:22px}
+.carousel{height:205px}
+.action-icon{width:47px;height:47px;font-size:25px}
+.action-card strong{font-size:13px}
+.wallet-card{padding:14px 9px}
+.wallet-card h3{font-size:12px}
+.product-photo{height:135px}
+.product-content{padding:10px}
+.product-name{font-size:16px}
+.product-price{font-size:18px}
 }
 </style>
 </head>
@@ -171,28 +161,23 @@ header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:fl
 <body>
 
 <header><div class="logo">AIGOLCI</div></header>
-
 <div id="loading">Chargement d'AIGOLCI...</div>
 
 <div id="connectionScreen">
 <div class="loader" id="connectionLoader"></div>
-<h2 id="connectionTitle">Connexion en cours...</h2>
-<p id="connectionDescription">Nous préparons votre espace AIGOLCI. Veuillez patienter.</p>
+<h3 id="connectionTitle">Connexion en cours...</h3>
+<p id="connectionDescription">Préparation de votre espace.</p>
 </div>
+<div id="successToast">✓ Connexion réussie !</div>
 
-<div id="successToast">✓ Connecté avec succès ! Bienvenue sur AIGOLCI.</div>
-
-<!-- AUTHENTIFICATION -->
 <div id="auth" style="display:none">
 <div class="auth-container">
 <h1 class="auth-title">Bienvenue sur AIGOLCI</h1>
 <p class="auth-description">Votre espace digital, simple et accessible.</p>
-
 <div class="auth-tabs">
 <button id="tabLogin" class="selected" onclick="showAuth('login')">Connexion</button>
 <button id="tabRegister" onclick="showAuth('register')">Inscription</button>
 </div>
-
 <form id="loginForm">
 <div class="field">
 <label>Numéro de téléphone</label>
@@ -207,7 +192,6 @@ header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:fl
 </div>
 <button class="main-button" type="submit">Se connecter</button>
 </form>
-
 <form id="registerForm" style="display:none">
 <div class="field">
 <label>Numéro de téléphone</label>
@@ -230,24 +214,21 @@ header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:fl
 </div>
 <button class="main-button" type="submit">Créer mon compte</button>
 </form>
-
 <div id="authMessage" class="auth-message"></div>
 </div>
 </div>
 
-<!-- APPLICATION -->
-<div id="app">
+<div id="app" style="display:none">
 
-<section id="homePage" class="page active home-page">
-
+<section id="homePage" class="page active">
 <div class="carousel">
 <div class="carousel-track" id="carouselTrack">
-<div class="slide"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Supermarché et produits alimentaires"></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1542838132-32c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Marché de fruits et légumes"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Produits alimentaires"></div>
 <div class="slide"><img src="https://images.unsplash.com/photo-1579113800032-c38bd7635818?auto=format&fit=crop&w=1100&q=85" alt="Produits frais"></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1100&q=85" alt="Alimentation saine"></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85" alt="Agriculture et champs"></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Distribution alimentaire"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1100&q=85" alt="Alimentation"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85" alt="Agriculture"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1542838132-32c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Marché"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1100&q=85" alt="Fruits"></div>
 </div>
 <div class="carousel-dots" id="carouselDots">
 <span class="active"></span><span></span><span></span><span></span><span></span><span></span>
@@ -256,21 +237,21 @@ header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:fl
 
 <div class="notification">
 <span class="bell">🔔</span>
-<div class="notification-text">Bienvenue sur AIGOLCI ! Découvrez nos services et profitez de votre espace personnel.</div>
+<div class="notification-text">Bienvenue sur AIGOLCI ! Découvrez nos services et votre espace personnel.</div>
 </div>
 
 <div class="action-grid">
 <div class="action-card" onclick="openMenu('recharge')">
-<div class="action-icon">▤＋</div><strong>Recharge</strong>
+<div class="action-icon">＋</div><strong>Recharge</strong>
 </div>
 <div class="action-card withdraw" onclick="openMenu('withdraw')">
-<div class="action-icon">▣↧</div><strong>Retrait</strong>
+<div class="action-icon">↧</div><strong>Retrait</strong>
 </div>
 </div>
 
-<h2 class="section-title">Service</h2>
+<h2 class="section-title">Nos services</h2>
 <div class="service-grid">
-<div class="service-card" onclick="openMenu('referral')"><span class="icon">👥</span><strong>Référez-vous</strong></div>
+<div class="service-card" onclick="openMenu('referral')"><span class="icon">👥</span><strong>Parrainage</strong></div>
 <div class="service-card" onclick="openMenu('coupons')"><span class="icon">🎁</span><strong>Cadeau</strong></div>
 <div class="service-card" onclick="openMenu('agent')"><span class="icon">🤝</span><strong>Agent VIP</strong></div>
 </div>
@@ -278,178 +259,69 @@ header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:fl
 <div class="home-information">
 <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Produits alimentaires">
 <h2>Bienvenue chez AIGOLCI</h2>
-<p>AIGOLCI vous accueille dans un espace digital moderne, simple et accessible. Découvrez nos différentes rubriques et profitez d'une expérience agréable sur votre téléphone.</p>
+<p>Découvrez un espace digital moderne, simple et accessible. Retrouvez nos services et informations depuis votre téléphone.</p>
 </div>
-
 <div class="home-information">
 <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85" alt="Agriculture">
-<h2>Développer</h2>
-<p>Nous souhaitons construire une plateforme moderne, favorisant les échanges, les services et le développement des activités commerciales en République démocratique du Congo.</p>
+<h2>Nos activités</h2>
+<p>AIGOLCI souhaite développer une plateforme favorisant les échanges et les services numériques.</p>
 </div>
 </section>
 
-<!-- INVESTIR -->
 <section id="investPage" class="page">
-
 <div class="invest-intro">
-<h2>Nos produits d'investissement</h2>
-<p>Découvrez les produits disponibles dans la catégorie M1. Les autres catégories seront ajoutées prochainement.</p>
+<h2>Nos produits</h2>
+<p>Consultez les informations de chaque produit avant de faire votre choix.</p>
 </div>
-
 <div class="product-tabs">
 <button class="product-tab active" onclick="showProductCategory('M1',this)">M1</button>
 <button class="product-tab" onclick="showProductCategory('O',this)">O</button>
 <button class="product-tab" onclick="showProductCategory('P',this)">P</button>
 <button class="product-tab" onclick="showProductCategory('A2',this)">A2</button>
 </div>
-
-<div id="M1Products" class="product-list">
-
-<div class="product-card">
-<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 1 - fruits tropicaux">
-<div class="product-content">
-<h3 class="product-name">Mangoustan-1</h3>
-<div class="product-price">15 500 CDF</div>
-<div class="product-details">
-<div class="product-detail"><span>Revenu quotidien</span><strong>1 000 CDF</strong></div>
-<div class="product-detail"><span>Produit limité</span><strong>1 fois</strong></div>
-<div class="product-detail"><span>Période de revenu</span><strong>30 jours</strong></div>
-<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
-</div>
-<div class="product-total"><span>Total des revenus</span><strong>30 000 CDF</strong></div>
-<button class="buy-button" onclick="buyProduct('Mangoustan-1','15 500 CDF')">Acheter</button>
-</div>
-</div>
-
-<div class="product-card">
-<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 2 - fruits tropicaux">
-<div class="product-content">
-<h3 class="product-name">Mangoustan-2</h3>
-<div class="product-price">61 000 CDF</div>
-<div class="product-details">
-<div class="product-detail"><span>Revenu quotidien</span><strong>3 100 CDF</strong></div>
-<div class="product-detail"><span>Produit limité</span><strong>2 fois</strong></div>
-<div class="product-detail"><span>Période de revenu</span><strong>42 jours</strong></div>
-<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
-</div>
-<div class="product-total"><span>Total des revenus</span><strong>130 200 CDF</strong></div>
-<button class="buy-button" onclick="buyProduct('Mangoustan-2','61 000 CDF')">Acheter</button>
-</div>
-</div>
-
-<div class="product-card">
-<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 3 - fruits tropicaux">
-<div class="product-content">
-<h3 class="product-name">Mangoustan-3</h3>
-<div class="product-price">120 000 CDF</div>
-<div class="product-details">
-<div class="product-detail"><span>Revenu quotidien</span><strong>6 300 CDF</strong></div>
-<div class="product-detail"><span>Produit limité</span><strong>3 fois</strong></div>
-<div class="product-detail"><span>Période de revenu</span><strong>42 jours</strong></div>
-<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
-</div>
-<div class="product-total"><span>Total des revenus</span><strong>264 600 CDF</strong></div>
-<button class="buy-button" onclick="buyProduct('Mangoustan-3','120 000 CDF')">Acheter</button>
-</div>
-</div>
-
-<div class="product-card">
-<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 4 - fruits tropicaux">
-<div class="product-content">
-<h3 class="product-name">Mangoustan-4</h3>
-<div class="product-price">250 000 CDF</div>
-<div class="product-details">
-<div class="product-detail"><span>Revenu quotidien</span><strong>14 000 CDF</strong></div>
-<div class="product-detail"><span>Produit limité</span><strong>3 fois</strong></div>
-<div class="product-detail"><span>Période de revenu</span><strong>43 jours</strong></div>
-<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
-</div>
-<div class="product-total"><span>Total des revenus</span><strong>602 000 CDF</strong></div>
-<button class="buy-button" onclick="buyProduct('Mangoustan-4','250 000 CDF')">Acheter</button>
-</div>
-</div>
-
-<div class="product-card">
-<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 5 - fruits tropicaux">
-<div class="product-content">
-<h3 class="product-name">Mangoustan-5</h3>
-<div class="product-price">500 000 CDF</div>
-<div class="product-details">
-<div class="product-detail"><span>Revenu quotidien</span><strong>28 700 CDF</strong></div>
-<div class="product-detail"><span>Produit limité</span><strong>4 fois</strong></div>
-<div class="product-detail"><span>Période de revenu</span><strong>45 jours</strong></div>
-<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
-</div>
-<div class="product-total"><span>Total des revenus</span><strong>1 291 500 CDF</strong></div>
-<button class="buy-button" onclick="buyProduct('Mangoustan-5','500 000 CDF')">Acheter</button>
-</div>
-</div>
-
-<div class="product-card">
-<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 6 - fruits tropicaux">
-<div class="product-content">
-<h3 class="product-name">Mangoustan-6</h3>
-<div class="product-price">1 000 000 CDF</div>
-<div class="product-details">
-<div class="product-detail"><span>Revenu quotidien</span><strong>57 000 CDF</strong></div>
-<div class="product-detail"><span>Produit limité</span><strong>4 fois</strong></div>
-<div class="product-detail"><span>Période de revenu</span><strong>50 jours</strong></div>
-<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
-</div>
-<div class="product-total"><span>Total des revenus</span><strong>2 850 000 CDF</strong></div>
-<button class="buy-button" onclick="buyProduct('Mangoustan-6','1 000 000 CDF')">Acheter</button>
-</div>
-</div>
-
-<div class="product-card">
-<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 7 - fruits tropicaux">
-<div class="product-content">
-<h3 class="product-name">Mangoustan-7</h3>
-<div class="product-price">2 500 000 CDF</div>
-<div class="product-details">
-<div class="product-detail"><span>Revenu quotidien</span><strong>86 000 CDF</strong></div>
-<div class="product-detail"><span>Produit limité</span><strong>4 fois</strong></div>
-<div class="product-detail"><span>Période de revenu</span><strong>50 jours</strong></div>
-<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
-</div>
-<div class="product-total"><span>Total des revenus</span><strong>4 300 000 CDF</strong></div>
-<button class="buy-button" onclick="buyProduct('Mangoustan-7','2 500 000 CDF')">Acheter</button>
-</div>
-</div>
-
-</div>
-
+<div id="M1Products" class="product-list"></div>
 <div id="otherProducts" class="product-coming">
 <strong>Catégorie en préparation</strong>
-Les produits de cette catégorie seront ajoutés prochainement.
+Les produits seront ajoutés prochainement.
 </div>
-
 </section>
 
 <section id="servicePage" class="page">
 <h2 class="section-title">Service client</h2>
-<div class="empty-card"><h3>Assistance AIGOLCI</h3><p>Bienvenue dans notre espace de service client.</p></div>
+<div class="chat-box">
+<div style="font-weight:bold;color:#159d38">Assistance AIGOLCI</div>
+<div style="font-size:12px;color:#777;margin-top:4px">Écrivez directement à notre équipe.</div>
+<div class="quick-replies">
+<button onclick="useQuickMessage('Bonjour, j’ai besoin d’aide.')">Besoin d'aide</button>
+<button onclick="useQuickMessage('Je souhaite vérifier ma recharge.')">Recharge</button>
+<button onclick="useQuickMessage('Je souhaite obtenir des informations sur mon compte.')">Mon compte</button>
+</div>
+<div id="chatMessages" class="chat-messages">
+<div class="team-message">Chargement de la conversation...</div>
+</div>
+<div class="chat-compose">
+<input id="chatInput" type="text" maxlength="1000" placeholder="Écrire un message..." onkeydown="if(event.key==='Enter')sendChatMessage()">
+<button onclick="sendChatMessage()">Envoyer</button>
+</div>
+</div>
 </section>
 
 <section id="teamPage" class="page">
 <h2 class="section-title">Mon équipe</h2>
-
 <div class="referral-box">
 <h3>👥 Mon lien de parrainage</h3>
-<p>Partagez votre lien personnel. Les personnes qui s'inscrivent avec ce lien seront rattachées à votre équipe.</p>
-<div id="myReferralLink" class="referral-link">Chargement de votre lien...</div>
-<button class="copy-button" onclick="copyReferralLink()">📋 Copier mon lien de parrainage</button>
-<p id="copyMessage" style="margin-top:12px;text-align:center;"></p>
+<p>Partagez votre lien personnel pour inviter vos amis.</p>
+<div id="myReferralLink" class="referral-link">Chargement...</div>
+<button class="copy-button" onclick="copyReferralLink()">Copier mon lien</button>
+<p id="copyMessage" style="margin-top:9px;text-align:center"></p>
 </div>
-
-<h2 class="section-title">Mes commissions par niveau</h2>
+<h2 class="section-title">Commissions par niveau</h2>
 <div class="level-grid">
 <div class="level-card"><strong>10 %</strong><span>Niveau A</span></div>
 <div class="level-card"><strong>3 %</strong><span>Niveau B</span></div>
 <div class="level-card"><strong>1 %</strong><span>Niveau C</span></div>
 <div class="level-card"><strong>1 %</strong><span>Niveau D</span></div>
 </div>
-
 <h2 class="section-title">Membres de mon équipe</h2>
 <div class="level-grid">
 <div class="level-card"><strong id="teamCountA">0</strong><span>Niveau A</span></div>
@@ -457,688 +329,478 @@ Les produits de cette catégorie seront ajoutés prochainement.
 <div class="level-card"><strong id="teamCountC">0</strong><span>Niveau C</span></div>
 <div class="level-card"><strong id="teamCountD">0</strong><span>Niveau D</span></div>
 </div>
-
-<div id="teamList" class="team-list">
-<div class="team-message">Chargement de votre équipe...</div>
-</div>
-<button class="copy-button" style="margin-top:18px;" onclick="loadTeam()">Actualiser mon équipe</button>
+<div id="teamList" class="team-list"></div>
+<button class="copy-button" onclick="loadTeam()">Actualiser mon équipe</button>
 </section>
 
 <section id="mePage" class="page">
-
 <div class="profile-top">
 <div>👤 <span id="memberPhone">Mon compte</span></div>
 <div class="vip">💎 Membre</div>
 </div>
-
 <div class="wallet-grid">
-<div class="wallet-card"><h3>Balance portefeuille</h3><strong>0 FC</strong></div>
-<div class="wallet-card"><h3>Portefeuille de recharge</h3><strong>0 FC</strong></div>
+<div class="wallet-card"><h3>Balance portefeuille</h3><strong id="walletBalance">0 FC</strong></div>
+<div class="wallet-card"><h3>Portefeuille de recharge</h3><strong id="rechargeBalance">0 FC</strong></div>
 </div>
-
 <h2 class="section-title">Panneau de données</h2>
 <div class="stats-grid">
-<div class="stat-card"><p>Recharge totale</p><strong>0 FC</strong></div>
-<div class="stat-card"><p>Retrait total</p><strong>0 FC</strong></div>
+<div class="stat-card"><p>Recharge totale</p><strong id="totalRecharge">0 FC</strong></div>
+<div class="stat-card"><p>Retrait total</p><strong id="totalWithdraw">0 FC</strong></div>
 <div class="stat-card"><p>Revenu total</p><strong>0 FC</strong></div>
-<div class="stat-card"><p>Total des actifs</p><strong>0</strong></div>
+<div class="stat-card"><p>Total des actifs</p><strong id="totalAssets">0</strong></div>
 <div class="stat-card"><p>Revenu d'aujourd'hui</p><strong>0 FC</strong></div>
 <div class="stat-card"><p>Revenu de l'équipe</p><strong>0 FC</strong></div>
 </div>
-
 <h2 class="section-title">Mon espace personnel</h2>
-
 <div class="menu-item" onclick="navigate('investPage',document.querySelectorAll('.nav-item')[1])"><div class="menu-left"><div class="menu-icon">▣</div>Mes produits</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('coupons')"><div class="menu-left"><div class="menu-icon">🎁</div>Mes coupons</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('finance')"><div class="menu-left"><div class="menu-icon">⇄</div>Détails du financement</div><span class="arrow">›</span></div>
-<div class="menu-item" onclick="navigate('teamPage',document.querySelectorAll('.nav-item')[3]);loadTeam();"><div class="menu-left"><div class="menu-icon">👥</div>Mon équipe</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('lottery')"><div class="menu-left"><div class="menu-icon">🎟</div>Tirage au sort</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('withdraw')"><div class="menu-left"><div class="menu-icon">⇆</div>Enregistrement de retrait</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('password')"><div class="menu-left"><div class="menu-icon">🔒</div>Mot de passe de connexion</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('wallet')"><div class="menu-left"><div class="menu-icon">💳</div>Mon compte portefeuille</div><span class="arrow">›</span></div>
-<div class="menu-item" onclick="openMenu('support')"><div class="menu-left"><div class="menu-icon">🎧</div>Service en ligne</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('support')"><div class="menu-left"><div class="menu-icon">🎧</div>Service client</div><span class="arrow">›</span></div>
+<div class="menu-item" id="adminMenu" style="display:none" onclick="openAdmin()"><div class="menu-left"><div class="menu-icon">⚙</div>Administration</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="logout()"><div class="menu-left"><div class="menu-icon">⇥</div>Se déconnecter</div><span class="arrow">›</span></div>
-
 </section>
 
 <section id="subPage" class="page">
 <button class="back-button" onclick="goBack()">← Retour</button>
 <h2 id="subTitle" class="section-title"></h2>
-<div class="empty-card" id="subContent">Cette fonctionnalité sera configurée dans la prochaine étape.</div>
+<div class="sub-box" id="subContent"></div>
+</section>
+
+<section id="adminPage" class="page">
+<button class="back-button" onclick="goBack()">← Retour</button>
+<h2 class="section-title">Administration AIGOLCI</h2>
+<div class="admin-card">
+<h3>Configuration des paiements</h3>
+<p style="color:#777;margin:7px 0">La configuration des coordonnées sera reliée à la base de données d'administration.</p>
+<div class="info-box">Les numéros Mobile Money et adresses crypto doivent être enregistrés et vérifiés par l'administrateur avant leur affichage aux membres.</div>
+</div>
+<div class="admin-card">
+<h3>Messages du service client</h3>
+<p style="color:#777;margin:7px 0">Les messages des membres apparaissent dans la conversation une fois la table de discussion configurée.</p>
+<button class="copy-button" onclick="navigate('servicePage',document.querySelectorAll('.nav-item')[2])">Ouvrir le service client</button>
+</div>
+<div class="admin-card">
+<h3>Liens d'assistance</h3>
+<p style="color:#777;margin:7px 0">Les liens WhatsApp et Telegram seront configurés dans l'espace d'administration.</p>
+</div>
 </section>
 
 <nav class="bottom-nav">
 <div class="nav-item active" onclick="navigate('homePage',this)"><span class="nav-icon">⌂</span>Accueil</div>
 <div class="nav-item" onclick="navigate('investPage',this)"><span class="nav-icon">🚀</span>Investir</div>
-<div class="nav-item" onclick="navigate('servicePage',this)"><span class="nav-icon">🎧</span>Service</div>
-<div class="nav-item" onclick="navigate('teamPage',this);loadTeam();"><span class="nav-icon">♧</span>Équipe</div>
-<div class="nav-item" onclick="navigate('mePage',this)"><span class="nav-icon">♙</span>Moi</div>
+<div class="nav-item" onclick="navigate('servicePage',this);loadChat()"><span class="nav-icon">🎧</span>Service</div>
+<div class="nav-item" onclick="navigate('teamPage',this);loadTeam()"><span class="nav-icon">♧</span>Équipe</div>
+<div class="nav-item" onclick="navigate('mePage',this);loadWallet()"><span class="nav-icon">♙</span>Moi</div>
 </nav>
-
 </div>
 
 <script>
-/* SUPABASE */
 const SUPABASE_URL="https://uvdksdenfhueljgqevpk.supabase.co";
 const SUPABASE_KEY="sb_publishable_sow04LVRvXKZkykWc1k5Cg_UzaL4kiZ";
 
-const supabaseClient=window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY,
-{
-auth:{
-persistSession:true,
-autoRefreshToken:true,
-detectSessionInUrl:true
-}
-}
-);
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+});
 
-let currentUser=null;
-let currentProfile=null;
-let currentReferralLink='';
-let currentSlide=0;
-let previousPage='mePage';
-let isLoadingApplication=false;
+let currentUser=null,currentProfile=null,currentReferralLink='';
+let currentSlide=0,previousPage='mePage',currentPaymentMode='mobile',currentPaymentMethod='';
+let chatTimer=null;
 
-/* PARRAINAGE */
-function getReferralFromURL(){
-const params=new URLSearchParams(window.location.search);
-return (params.get('ref')||'').trim().toUpperCase();
-}
+const products=[
+{code:'M1-1',name:'Mangoustan-1',price:15500,daily:1000,limit:1,days:30,total:30000},
+{code:'M1-2',name:'Mangoustan-2',price:61000,daily:3100,limit:2,days:42,total:130200},
+{code:'M1-3',name:'Mangoustan-3',price:120000,daily:6300,limit:3,days:42,total:264600},
+{code:'M1-4',name:'Mangoustan-4',price:250000,daily:14000,limit:3,days:43,total:602000},
+{code:'M1-5',name:'Mangoustan-5',price:500000,daily:28700,limit:4,days:45,total:1291500},
+{code:'M1-6',name:'Mangoustan-6',price:1000000,daily:57000,limit:4,days:50,total:2850000},
+{code:'M1-7',name:'Mangoustan-7',price:2500000,daily:86000,limit:4,days:50,total:4300000}
+];
+
+function money(value){return Number(value||0).toLocaleString('fr-FR')+' FC'}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+function getReferralFromURL(){return(new URLSearchParams(location.search).get('ref')||'').trim().toUpperCase()}
+function normalizePhone(value){let n=value.replace(/\D/g,'');if(n.startsWith('243'))n=n.slice(3);if(n.startsWith('0'))n=n.slice(1);return '+243'+n}
+function validPhone(phone){return /^\+243[0-9]{9}$/.test(phone)}
+function showMessage(message,type){const box=document.getElementById('authMessage');box.textContent=message;box.className='auth-message '+type}
+function setLoading(button,state){button.disabled=state;if(state){button.dataset.original=button.textContent;button.textContent='Patientez...'}else button.textContent=button.dataset.original||'Valider'}
+function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 
 function initializeReferralCode(){
-const referral=getReferralFromURL();
-const input=document.getElementById('referralCode');
-
-if(input&&referral){
-input.value=referral;
-input.readOnly=true;
-showAuth('register');
+const ref=getReferralFromURL(),input=document.getElementById('referralCode');
+if(input&&ref){input.value=ref;input.readOnly=true;showAuth('register')}
 }
-}
-
-/* TELEPHONE */
-function normalizePhone(value){
-let number=value.replace(/\D/g,'');
-
-if(number.startsWith('243')){
-number=number.substring(3);
-}
-
-if(number.startsWith('0')){
-number=number.substring(1);
-}
-
-return '+243'+number;
-}
-
-function validPhone(phone){
-return /^\+243[0-9]{9}$/.test(phone);
-}
-
-function showMessage(message,type){
-const box=document.getElementById('authMessage');
-box.textContent=message;
-box.className='auth-message '+type;
-}
-
-function setLoading(button,state){
-button.disabled=state;
-
-if(state){
-button.dataset.original=button.textContent;
-button.textContent='Patientez...';
-}else{
-button.textContent=button.dataset.original||'Valider';
-}
-}
-
-function sleep(ms){
-return new Promise(resolve=>setTimeout(resolve,ms));
-}
-
-/* CONNEXION */
-async function showConnectionLoading(){
-const screen=document.getElementById('connectionScreen');
-const title=document.getElementById('connectionTitle');
-const description=document.getElementById('connectionDescription');
-const loader=document.getElementById('connectionLoader');
-
-screen.style.display='flex';
-loader.style.display='block';
-title.textContent='Connexion en cours...';
-description.textContent='Nous préparons votre espace AIGOLCI. Veuillez patienter.';
-
-await sleep(3000);
-
-title.textContent='Connexion réussie !';
-description.textContent='Votre espace AIGOLCI est prêt.';
-loader.style.display='none';
-
-await sleep(500);
-screen.style.display='none';
-}
-
-function showSuccessToast(){
-const toast=document.getElementById('successToast');
-toast.style.display='block';
-
-setTimeout(()=>{
-toast.style.display='none';
-},3500);
-}
-
-/* AUTHENTIFICATION */
 function showAuth(type){
 document.getElementById('loginForm').style.display=type==='login'?'block':'none';
 document.getElementById('registerForm').style.display=type==='register'?'block':'none';
-
 document.getElementById('tabLogin').classList.toggle('selected',type==='login');
 document.getElementById('tabRegister').classList.toggle('selected',type==='register');
-
 showMessage('','');
 }
+async function showConnectionLoading(){
+const screen=document.getElementById('connectionScreen');
+screen.style.display='flex';
+await sleep(900);
+document.getElementById('connectionTitle').textContent='Connexion réussie !';
+document.getElementById('connectionDescription').textContent='Votre espace est prêt.';
+document.getElementById('connectionLoader').style.display='none';
+await sleep(350);
+screen.style.display='none';
+document.getElementById('connectionLoader').style.display='block';
+document.getElementById('connectionTitle').textContent='Connexion en cours...';
+}
+function showSuccessToast(){
+const t=document.getElementById('successToast');t.style.display='block';
+setTimeout(()=>t.style.display='none',3000);
+}
 
-/* INSCRIPTION */
 document.getElementById('registerForm').addEventListener('submit',async function(e){
 e.preventDefault();
-
 const button=this.querySelector('button');
 const phone=normalizePhone(document.getElementById('registerPhone').value);
 const password=document.getElementById('registerPassword').value;
 const confirm=document.getElementById('confirmPassword').value;
 const referral=document.getElementById('referralCode').value.trim().toUpperCase();
-
-if(!validPhone(phone)){
-showMessage('Numéro congolais invalide.','error');
-return;
-}
-
-if(!/^[0-9]{6}$/.test(password)){
-showMessage('Le code doit contenir exactement 6 chiffres.','error');
-return;
-}
-
-if(password!==confirm){
-showMessage('Les deux codes ne correspondent pas.','error');
-return;
-}
-
+if(!validPhone(phone))return showMessage('Numéro congolais invalide.','error');
+if(!/^[0-9]{6}$/.test(password))return showMessage('Le code doit contenir 6 chiffres.','error');
+if(password!==confirm)return showMessage('Les deux codes ne correspondent pas.','error');
 setLoading(button,true);
-
 try{
 const {data,error}=await supabaseClient.auth.signUp({
-phone:phone,
-password:password,
-options:{
-data:{
-full_name:'Membre',
-phone:phone,
-referral_code:referral||null
-}
-}
+phone,password,
+options:{data:{full_name:'Membre',phone,referral_code:referral||null}}
 });
-
 if(error)throw error;
-
 let session=data.session;
-
 if(!session){
-const result=await supabaseClient.auth.signInWithPassword({
-phone:phone,
-password:password
-});
-
-if(result.error){
-throw new Error('Compte créé, mais Supabase demande une confirmation téléphonique. Vérifiez les paramètres de confirmation du téléphone dans Supabase Authentication.');
-}
-
+const result=await supabaseClient.auth.signInWithPassword({phone,password});
+if(result.error)throw new Error('Compte créé. La confirmation téléphonique doit être vérifiée dans Supabase.');
 session=result.data.session;
 }
-
-if(!session){
-throw new Error('Aucune session active. Vérifiez les paramètres de confirmation Supabase.');
-}
-
-await showConnectionLoading();
-await loadApplication(session);
-showSuccessToast();
-
-}catch(error){
-console.error('Erreur inscription AIGOLCI:',error);
-showMessage(error.message||'Une erreur est survenue pendant l’inscription.','error');
-}finally{
-setLoading(button,false);
-}
+if(!session)throw new Error('Aucune session active. Vérifiez les paramètres de confirmation Supabase.');
+await showConnectionLoading();await loadApplication(session);showSuccessToast();
+}catch(error){console.error(error);showMessage(error.message||'Erreur lors de l’inscription.','error')}
+finally{setLoading(button,false)}
 });
 
-/* CONNEXION */
 document.getElementById('loginForm').addEventListener('submit',async function(e){
 e.preventDefault();
-
 const button=this.querySelector('button');
 const phone=normalizePhone(document.getElementById('loginPhone').value);
 const password=document.getElementById('loginPassword').value;
-
-if(!validPhone(phone)){
-showMessage('Numéro de téléphone invalide.','error');
-return;
-}
-
-if(!/^[0-9]{6}$/.test(password)){
-showMessage('Le code doit contenir 6 chiffres.','error');
-return;
-}
-
+if(!validPhone(phone))return showMessage('Numéro de téléphone invalide.','error');
+if(!/^[0-9]{6}$/.test(password))return showMessage('Le code doit contenir 6 chiffres.','error');
 setLoading(button,true);
-
 try{
-const {data,error}=await supabaseClient.auth.signInWithPassword({
-phone:phone,
-password:password
-});
-
+const {data,error}=await supabaseClient.auth.signInWithPassword({phone,password});
 if(error)throw error;
-
-await showConnectionLoading();
-await loadApplication(data.session);
-showSuccessToast();
-
-}catch(error){
-console.error('Erreur connexion AIGOLCI:',error);
-showMessage(error.message,'error');
-}finally{
-setLoading(button,false);
-}
+await showConnectionLoading();await loadApplication(data.session);showSuccessToast();
+}catch(error){showMessage(error.message,'error')}
+finally{setLoading(button,false)}
 });
 
-/* PROFIL */
 async function loadMyProfile(){
 if(!currentUser)return null;
-
-const {data,error}=await supabaseClient
-.from('profiles')
-.select('id,full_name,phone,member_code,referral_code,referred_by,created_at')
-.eq('id',currentUser.id)
-.maybeSingle();
-
-if(error){
-console.error('Erreur profil AIGOLCI:',error);
-throw error;
-}
-
-if(!data){
-throw new Error('Votre profil AIGOLCI est introuvable dans la table profiles.');
-}
-
+const {data,error}=await supabaseClient.from('profiles')
+.select('id,full_name,phone,member_code,referral_code,referred_by,role,created_at')
+.eq('id',currentUser.id).maybeSingle();
+if(error)throw error;
+if(!data)throw new Error('Profil AIGOLCI introuvable.');
 currentProfile=data;
 return data;
 }
 
-/* LIEN PARRAINAGE */
 function displayReferralLink(){
 const box=document.getElementById('myReferralLink');
 if(!box)return;
-
-if(!currentProfile||!currentProfile.referral_code){
-box.textContent='Votre code de parrainage est indisponible.';
-currentReferralLink='';
-return;
-}
-
-currentReferralLink=window.location.origin+'/?ref='+encodeURIComponent(currentProfile.referral_code);
+if(!currentProfile?.referral_code){box.textContent='Code de parrainage indisponible.';return}
+currentReferralLink=location.origin+'/?ref='+encodeURIComponent(currentProfile.referral_code);
 box.textContent=currentReferralLink;
 }
-
 async function copyReferralLink(){
 const message=document.getElementById('copyMessage');
-
-if(!currentReferralLink){
-message.textContent='Votre lien de parrainage est indisponible.';
-message.style.color='#d32f2f';
-return;
-}
-
+if(!currentReferralLink){message.textContent='Lien indisponible.';return}
 try{
-if(navigator.clipboard&&window.isSecureContext){
 await navigator.clipboard.writeText(currentReferralLink);
-}else{
-const textarea=document.createElement('textarea');
-textarea.value=currentReferralLink;
-textarea.style.position='fixed';
-textarea.style.opacity='0';
-document.body.appendChild(textarea);
-textarea.select();
-
-const copied=document.execCommand('copy');
-textarea.remove();
-
-if(!copied)throw new Error('Copie impossible');
-}
-
-message.textContent='Lien copié avec succès ! Partagez-le avec vos amis.';
-message.style.color='#159d38';
-
-}catch(error){
-message.textContent='Copiez manuellement le lien affiché ci-dessus.';
-message.style.color='#d32f2f';
-}
-}
-
-/* EQUIPE */
-function maskMemberCode(code){
-if(!code)return 'Membre';
-return 'Membre '+String(code).slice(-4);
-}
-
-function formatTeamDate(date){
-if(!date)return 'Date non disponible';
-
-const parsed=new Date(date);
-
-if(Number.isNaN(parsed.getTime())){
-return 'Date non disponible';
-}
-
-return parsed.toLocaleDateString('fr-FR');
+message.textContent='Lien copié !';message.style.color='#159d38';
+}catch(e){message.textContent='Copiez le lien affiché.';message.style.color='#d32f2f'}
 }
 
 async function loadTeam(){
-const list=document.getElementById('teamList');
-if(!list)return;
-
-if(!currentUser){
-list.innerHTML='<div class="team-message">Connectez-vous pour consulter votre équipe.</div>';
-return;
-}
-
-list.innerHTML='<div class="team-message">Chargement de votre équipe...</div>';
-
+const list=document.getElementById('teamList');if(!list||!currentUser)return;
+list.innerHTML='<div class="team-message">Chargement...</div>';
 try{
 const {data,error}=await supabaseClient.rpc('get_aigolci_team');
-
 if(error)throw error;
-
 const members=Array.isArray(data)?data:[];
 const counts={1:0,2:0,3:0,4:0};
-
-members.forEach(member=>{
-const level=Number(member.niveau);
-if(counts[level]!==undefined)counts[level]++;
-});
-
-document.getElementById('teamCountA').textContent=counts[1];
-document.getElementById('teamCountB').textContent=counts[2];
-document.getElementById('teamCountC').textContent=counts[3];
-document.getElementById('teamCountD').textContent=counts[4];
-
-if(members.length===0){
-list.innerHTML='<div class="team-message">Vous n’avez pas encore de membre dans votre équipe. Partagez votre lien de parrainage pour inviter vos amis.</div>';
-return;
-}
-
+members.forEach(m=>{const l=Number(m.niveau);if(counts[l]!==undefined)counts[l]++});
+['A','B','C','D'].forEach((l,i)=>document.getElementById('teamCount'+l).textContent=counts[i+1]);
+if(!members.length){list.innerHTML='<div class="team-message">Aucun membre pour le moment. Partagez votre lien de parrainage.</div>';return}
 list.innerHTML='';
-
-members.forEach(member=>{
-const level=Number(member.niveau);
-const code=member.member_code||member.code_membre||'';
-const date=member.created_at||member.date_inscription||null;
-
-const item=document.createElement('div');
-item.className='team-member';
-
+members.forEach(m=>{
+const item=document.createElement('div');item.className='team-member';
 const left=document.createElement('div');
-const name=document.createElement('strong');
-name.textContent=maskMemberCode(code);
-
-const dateText=document.createElement('small');
-dateText.textContent='Inscription : '+formatTeamDate(date);
-
-left.appendChild(name);
-left.appendChild(dateText);
-
-const badge=document.createElement('span');
-badge.className='team-level';
-
-const levelNames={1:'Niveau A',2:'Niveau B',3:'Niveau C',4:'Niveau D'};
-badge.textContent=levelNames[level]||'Équipe';
-
-item.appendChild(left);
-item.appendChild(badge);
-list.appendChild(item);
+const name=document.createElement('strong');name.textContent='Membre '+String(m.member_code||m.code_membre||'').slice(-4);
+const date=document.createElement('small');date.textContent='Inscription : '+(m.created_at?new Date(m.created_at).toLocaleDateString('fr-FR'):'Non disponible');
+left.append(name,date);
+const badge=document.createElement('span');badge.className='team-level';badge.textContent='Niveau '+({1:'A',2:'B',3:'C',4:'D'}[Number(m.niveau)]||'');
+item.append(left,badge);list.appendChild(item);
 });
-
-}catch(error){
-console.error('Erreur chargement équipe:',error);
-list.innerHTML='<div class="team-message">Impossible de charger votre équipe : '+escapeHTML(error.message)+'</div>';
-}
+}catch(error){list.innerHTML='<div class="team-message">Chargement impossible. '+escapeHTML(error.message)+'</div>'}
 }
 
-/* SECURISER AFFICHAGE */
-function escapeHTML(value){
-return String(value)
-.replace(/&/g,'&amp;')
-.replace(/</g,'&lt;')
-.replace(/>/g,'&gt;')
-.replace(/"/g,'&quot;')
-.replace(/'/g,'&#039;');
-}
-
-/* APPLICATION */
-async function loadApplication(session){
-if(!session){
-showAuthScreen();
-return;
-}
-
-if(isLoadingApplication)return;
-isLoadingApplication=true;
-
+async function loadWallet(){
+if(!currentUser)return;
 try{
-currentUser=session.user;
+const {data,error}=await supabaseClient.from('aigolci_wallets').select('balance_cdf').eq('user_id',currentUser.id).maybeSingle();
+if(error)throw error;
+const balance=Number(data?.balance_cdf||0);
+document.getElementById('walletBalance').textContent=money(balance);
+document.getElementById('rechargeBalance').textContent=money(balance);
+}catch(error){console.error('Portefeuille:',error);document.getElementById('walletBalance').textContent='Indisponible';document.getElementById('rechargeBalance').textContent='Indisponible'}
+}
 
+async function loadApplication(session){
+if(!session){showAuthScreen();return}
+currentUser=session.user;
 document.getElementById('loading').style.display='none';
 document.getElementById('auth').style.display='none';
 document.getElementById('app').style.display='block';
-
 document.getElementById('memberPhone').textContent=session.user.phone||'Mon compte';
-
 try{
 await loadMyProfile();
 displayReferralLink();
-}catch(error){
-console.error(error);
-const box=document.getElementById('myReferralLink');
-if(box)box.textContent=error.message;
-}
-
+if(currentProfile.role==='admin')document.getElementById('adminMenu').style.display='flex';
+}catch(error){console.error(error)}
+renderProducts();
+await loadWallet();
 navigate('homePage',document.querySelector('.nav-item'));
-
-}finally{
-isLoadingApplication=false;
 }
-}
-
-/* ECRAN AUTHENTIFICATION */
 function showAuthScreen(){
-currentUser=null;
-currentProfile=null;
-currentReferralLink='';
-
+currentUser=null;currentProfile=null;currentReferralLink='';
 document.getElementById('loading').style.display='none';
 document.getElementById('app').style.display='none';
 document.getElementById('auth').style.display='block';
-
 initializeReferralCode();
 }
-
-/* NAVIGATION */
 function navigate(page,element){
-document.querySelectorAll('.page').forEach(p=>{
-p.classList.remove('active');
-});
-
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(page).classList.add('active');
-
-document.querySelectorAll('.nav-item').forEach(n=>{
-n.classList.remove('active');
-});
-
+document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
 if(element)element.classList.add('active');
-
 window.scrollTo(0,0);
+if(page==='mePage')loadWallet();
+if(page==='servicePage')loadChat();
 }
-
-/* CATEGORIES DES PRODUITS */
 function showProductCategory(category,button){
-document.querySelectorAll('.product-tab').forEach(tab=>{
-tab.classList.remove('active');
-});
-
+document.querySelectorAll('.product-tab').forEach(t=>t.classList.remove('active'));
 button.classList.add('active');
+document.getElementById('M1Products').style.display=category==='M1'?'flex':'none';
+document.getElementById('otherProducts').style.display=category==='M1'?'none':'block';
+}
 
-const products=document.getElementById('M1Products');
-const coming=document.getElementById('otherProducts');
+function renderProducts(){
+const box=document.getElementById('M1Products');
+box.innerHTML='';
+products.forEach(p=>{
+const card=document.createElement('div');card.className='product-card';
+card.innerHTML=`
+<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan">
+<div class="product-content">
+<h3 class="product-name">${p.name}</h3>
+<div class="product-price">${money(p.price)}</div>
+<div class="product-details">
+<div class="product-detail"><span>Revenu quotidien annoncé</span><strong>${money(p.daily)}</strong></div>
+<div class="product-detail"><span>Limite d'achat</span><strong>${p.limit} fois</strong></div>
+<div class="product-detail"><span>Durée annoncée</span><strong>${p.days} jours</strong></div>
+<div class="product-detail"><span>Catégorie</span><strong>M1</strong></div>
+</div>
+<div class="product-total"><span>Total annoncé</span><strong>${money(p.total)}</strong></div>
+<button class="buy-button" onclick="buyProduct('${p.code}')">Acheter</button>
+</div>`;
+box.appendChild(card);
+});
+}
 
-if(category==='M1'){
-products.style.display='flex';
-coming.style.display='none';
-}else{
-products.style.display='none';
-coming.style.display='block';
+async function buyProduct(code){
+const product=products.find(p=>p.code===code);
+if(!product||!currentUser)return;
+if(!confirm('Confirmer l’achat de '+product.name+' au prix de '+money(product.price)+' ?'))return;
+try{
+const {data,error}=await supabaseClient.rpc('aigolci_buy_product',{p_product_code:code});
+if(error)throw error;
+await loadWallet();
+alert('Achat enregistré avec succès. Référence : '+data);
+}catch(error){
+alert(error.message||'Achat impossible. Vérifiez votre solde.');
 }
 }
 
-/* BOUTON ACHETER */
-function buyProduct(name,price){
-alert(
-'Produit : '+name+
-'\nPrix : '+price+
-'\n\nLe système de paiement et de validation des achats doit encore être configuré. Aucun montant ne sera débité pour le moment.'
-);
-}
-
-/* MENUS */
 const menuNames={
-products:'Mes produits',
-coupons:'Mes coupons',
-finance:'Détails du financement',
-team:'Mon équipe',
-withdraw:'Retrait',
-password:'Mot de passe de connexion',
-wallet:'Mon compte portefeuille',
-support:'Service en ligne',
-recharge:'Recharge',
-referral:'Référencement',
-agent:'Agent VIP'
+coupons:'Mes coupons',finance:'Détails du financement',
+withdraw:'Enregistrement de retrait',password:'Mot de passe de connexion',
+wallet:'Mon compte portefeuille',support:'Service client',
+recharge:'Recharge du compte',referral:'Parrainage',
+agent:'Agent VIP',lottery:'Tirage au sort'
 };
 
 function openMenu(name){
-if(name==='team'){
-navigate('teamPage',document.querySelectorAll('.nav-item')[3]);
-loadTeam();
-return;
-}
-
-if(name==='products'){
-navigate('investPage',document.querySelectorAll('.nav-item')[1]);
-return;
-}
-
+if(name==='products'){navigate('investPage',document.querySelectorAll('.nav-item')[1]);return}
+if(name==='support'){previousPage=document.querySelector('.page.active')?.id||'mePage';navigate('subPage',null);renderSupport();return}
 previousPage=document.querySelector('.page.active')?.id||'mePage';
-
 document.getElementById('subTitle').textContent=menuNames[name]||'AIGOLCI';
-
-document.getElementById('subContent').textContent='Cette fonctionnalité sera développée dans la prochaine étape de configuration AIGOLCI.';
-
-document.querySelectorAll('.page').forEach(p=>{
-p.classList.remove('active');
-});
-
-document.getElementById('subPage').classList.add('active');
-window.scrollTo(0,0);
+const content=document.getElementById('subContent');
+content.innerHTML='<p>Cette rubrique sera configurée dans une prochaine étape.</p>';
+if(name==='recharge')renderRecharge();
+if(name==='wallet'){content.innerHTML='<p>Solde disponible : <strong id="subWalletBalance">Chargement...</strong></p>';loadWallet().then(()=>{const el=document.getElementById('subWalletBalance');if(el)el.textContent=document.getElementById('walletBalance').textContent})}
+if(name==='lottery')content.innerHTML='<h3>Tirage au sort</h3><p>Les informations des prochains tirages seront publiées ici par l’administration.</p>';
+if(name==='withdraw')content.innerHTML='<h3>Demande de retrait</h3><p>Les demandes de retrait seront disponibles après configuration des règles et de la validation administrative.</p>';
+if(name==='finance')content.innerHTML='<h3>Détails du financement</h3><p>Consultez les opérations enregistrées sur votre compte.</p>';
+if(name==='coupons')content.innerHTML='<h3>Mes coupons</h3><p>Vos coupons disponibles apparaîtront ici.</p>';
+if(name==='agent')content.innerHTML='<h3>Agent VIP</h3><p>Les informations des agents seront publiées ici.</p>';
+if(name==='password')content.innerHTML='<h3>Mot de passe</h3><p>Pour modifier votre code secret, utilisez les paramètres sécurisés de votre compte.</p>';
+navigate('subPage',null);
 }
-
 function goBack(){
-document.querySelectorAll('.page').forEach(p=>{
-p.classList.remove('active');
-});
-
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(previousPage).classList.add('active');
 window.scrollTo(0,0);
 }
 
-/* DECONNEXION */
+function renderRecharge(){
+const content=document.getElementById('subContent');
+content.innerHTML=`
+<h3>Choisissez votre mode de paiement</h3>
+<div class="payment-choice">
+<button class="payment-option active" id="mobileOption" onclick="selectPaymentMode('mobile')">AIGOLCI-1<br>MOBILE MONEY</button>
+<button class="payment-option" id="cryptoOption" onclick="selectPaymentMode('crypto')">AIGOLCI-2<br>CRYPTO-MONNAIE</button>
+</div>
+<div id="paymentMethods" class="payment-list"></div>
+<div id="paymentInstructions" class="info-box">Sélectionnez un moyen de paiement.</div>
+<div class="field"><label>Montant à recharger (CDF)</label><input id="rechargeAmount" type="number" min="1" placeholder="Ex. 25000"></div>
+<div class="field"><label>Référence de transaction</label><input id="rechargeReference" type="text" placeholder="ID ou référence du paiement"></div>
+<div class="field"><label>Preuve de paiement (lien facultatif)</label><input id="rechargeProof" type="url" placeholder="Lien de votre preuve"></div>
+<button class="main-button" onclick="submitRecharge()">Soumettre la demande</button>
+<p id="rechargeMessage" class="auth-message"></p>`;
+selectPaymentMode('mobile');
+}
+function selectPaymentMode(mode){
+currentPaymentMode=mode;currentPaymentMethod='';
+document.getElementById('mobileOption').classList.toggle('active',mode==='mobile');
+document.getElementById('cryptoOption').classList.toggle('active',mode==='crypto');
+const methods=mode==='mobile'?['Airtel Money','Orange Money','M-Pesa / Vodacom','Afrimoney']:['USDT BEP20','TRX TRC20'];
+const box=document.getElementById('paymentMethods');
+box.innerHTML='';
+methods.forEach(m=>{
+const b=document.createElement('button');b.className='payment-method';b.textContent=m;
+b.onclick=()=>selectPaymentMethod(m,b);box.appendChild(b);
+});
+document.getElementById('paymentInstructions').textContent='Les coordonnées de paiement seront affichées après configuration par l’administration.';
+}
+function selectPaymentMethod(method,button){
+currentPaymentMethod=method;
+document.querySelectorAll('.payment-method').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.getElementById('paymentInstructions').textContent=method+' : les coordonnées de paiement doivent être ajoutées par l’administration avant utilisation.';
+}
+async function submitRecharge(){
+const msg=document.getElementById('rechargeMessage');
+const amount=Number(document.getElementById('rechargeAmount').value);
+const reference=document.getElementById('rechargeReference').value.trim();
+if(!currentPaymentMethod){msg.textContent='Sélectionnez un moyen de paiement.';msg.className='auth-message error';return}
+if(!Number.isFinite(amount)||amount<=0){msg.textContent='Entrez un montant valide.';msg.className='auth-message error';return}
+if(!reference){msg.textContent='Entrez la référence de transaction.';msg.className='auth-message error';return}
+msg.textContent='La table des demandes de recharge doit être configurée dans Supabase avant l’envoi.';msg.className='auth-message error';
+}
+
+function renderSupport(){
+const content=document.getElementById('subContent');
+content.innerHTML=`
+<h3>Assistance AIGOLCI</h3>
+<p style="margin:8px 0;color:#666">Retrouvez les contacts officiels de notre service client.</p>
+<div id="supportLinks">
+<div class="info-box">Les liens WhatsApp, Telegram et assistance seront ajoutés par l’administration.</div>
+</div>
+<button class="main-button" onclick="navigate('servicePage',document.querySelectorAll('.nav-item')[2]);loadChat()">Ouvrir le chat direct</button>`;
+}
+
+function useQuickMessage(message){document.getElementById('chatInput').value=message}
+async function loadChat(){
+const box=document.getElementById('chatMessages');
+if(!box||!currentUser)return;
+box.innerHTML='<div class="team-message">Chargement des messages...</div>';
+try{
+const {data,error}=await supabaseClient.from('aigolci_chat_messages')
+.select('id,user_id,message,created_at').eq('user_id',currentUser.id)
+.order('created_at',{ascending:true});
+if(error)throw error;
+box.innerHTML='';
+if(!data?.length){box.innerHTML='<div class="team-message">Bonjour ! Écrivez votre message pour contacter notre équipe.</div>';return}
+data.forEach(m=>{
+const bubble=document.createElement('div');
+bubble.className='chat-bubble '+(m.sender_role==='admin'?'theirs':'mine');
+bubble.textContent=m.message;
+const time=document.createElement('div');time.className='chat-time';
+time.textContent=new Date(m.created_at).toLocaleString('fr-FR');
+bubble.appendChild(time);box.appendChild(bubble);
+});
+box.scrollTop=box.scrollHeight;
+}catch(error){
+box.innerHTML='<div class="team-message">Le chat sera disponible après installation de son espace de discussion dans Supabase.</div>';
+}
+}
+async function sendChatMessage(){
+const input=document.getElementById('chatInput');
+const message=input.value.trim();
+if(!message||!currentUser)return;
+try{
+const {error}=await supabaseClient.from('aigolci_chat_messages').insert({
+user_id:currentUser.id,message,sender_role:'member'
+});
+if(error)throw error;
+input.value='';await loadChat();
+}catch(error){alert('Le chat doit être configuré dans Supabase avant l’envoi des messages.')}
+}
+
+function openAdmin(){
+if(currentProfile?.role!=='admin'){alert('Accès réservé à l’administration.');return}
+previousPage='mePage';navigate('adminPage',null);
+}
 async function logout(){
-if(!confirm('Voulez-vous vraiment vous déconnecter ?'))return;
-
+if(!confirm('Voulez-vous vous déconnecter ?'))return;
 const {error}=await supabaseClient.auth.signOut();
-
-if(error){
-alert(error.message);
-return;
+if(error){alert(error.message);return}
+showAuthScreen();showAuth('login');
 }
 
-showAuthScreen();
-showAuth('login');
-}
-
-/* CARROUSEL */
 const track=document.getElementById('carouselTrack');
 const dots=document.querySelectorAll('#carouselDots span');
-
 function showSlide(index){
-currentSlide=index;
-track.style.transform=`translateX(-${index*100}%)`;
-
-dots.forEach((dot,i)=>{
-dot.classList.toggle('active',i===index);
-});
+currentSlide=index;track.style.transform=`translateX(-${index*100}%)`;
+dots.forEach((dot,i)=>dot.classList.toggle('active',i===index));
 }
+setInterval(()=>showSlide((currentSlide+1)%6),4000);
+dots.forEach((dot,index)=>dot.addEventListener('click',()=>showSlide(index)));
 
-function nextSlide(){
-currentSlide=(currentSlide+1)%6;
-showSlide(currentSlide);
-}
-
-setInterval(nextSlide,3500);
-
-dots.forEach((dot,index)=>{
-dot.addEventListener('click',()=>{
-showSlide(index);
-});
-});
-
-/* SESSION AUTOMATIQUE */
 async function initializeApp(){
 initializeReferralCode();
-
 try{
 const {data,error}=await supabaseClient.auth.getSession();
-
 if(error)throw error;
-
-if(data.session){
-await loadApplication(data.session);
-}else{
-showAuthScreen();
-}
-
+if(data.session)await loadApplication(data.session);
+else showAuthScreen();
 }catch(error){
 document.getElementById('loading').textContent='Erreur de connexion : '+error.message;
 }
 }
-
-/* ECOUTE SESSION */
 supabaseClient.auth.onAuthStateChange((event,session)=>{
-if(event==='SIGNED_OUT'){
-showAuthScreen();
-}
+if(event==='SIGNED_OUT')showAuthScreen();
 });
-
-/* DEMARRAGE */
 initializeApp();
 </script>
-
 </body>
 </html>
