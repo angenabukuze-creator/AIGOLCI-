@@ -3,172 +3,368 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0756B8">
-<meta name="description" content="GOLDCI - Votre plateforme digitale.">
-<title>GOLDCI - Plateforme</title>
+<meta name="theme-color" content="#101D35">
+<meta name="description" content="GOLD'S - Plateforme dédiée aux matières premières et équipements miniers.">
+<title>GOLD'S - Plateforme</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+:root{
+--navy:#101D35;
+--navy2:#1D3152;
+--gold:#D4AF37;
+--amber:#F2A900;
+--slate:#526174;
+--ivory:#F8F7F2;
+--white:#fff;
+--blue:#1769AA;
+--red:#C62828;
+--green:#287A50;
+--border:#e5e3dc;
+--shadow:0 4px 14px #101d3512;
+}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#edf2f5;color:#222;padding-bottom:90px;font-size:14px}
-header{height:65px;background:linear-gradient(120deg,#1685ef,#06469e);display:flex;align-items:center;justify-content:center;color:white;font-size:22px;font-weight:bold;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px #0002}
-.logo{letter-spacing:4px}
+body{background:var(--ivory);color:#222;padding-bottom:90px;font-size:14px}
+header{
+height:65px;background:linear-gradient(120deg,var(--navy),var(--navy2));
+display:flex;align-items:center;justify-content:space-between;
+padding:0 16px;color:white;position:sticky;top:0;z-index:50;
+box-shadow:0 2px 8px #0002
+}
+.logo{font-size:22px;font-weight:bold;letter-spacing:4px;color:var(--gold)}
+.language-area{position:relative}
+.language-button{
+border:1px solid #d4af3780;background:#ffffff12;color:white;
+border-radius:20px;padding:8px 11px;font-size:13px;font-weight:bold
+}
+.language-menu{
+display:none;position:absolute;right:0;top:43px;width:165px;
+background:white;border-radius:10px;box-shadow:var(--shadow);
+overflow:hidden;z-index:100
+}
+.language-menu button{
+width:100%;padding:12px;border:0;background:white;text-align:left;
+font-size:13px;color:var(--navy)
+}
+.language-menu button:hover{background:#f5f0df}
 .page{display:none;padding:14px}
 .page.active{display:block}
 button{cursor:pointer}
-#loading{text-align:center;padding:35px;color:#0756b8}
-.auth-container{max-width:440px;margin:30px auto;background:white;padding:24px 18px;border-radius:16px;box-shadow:0 5px 20px #0001}
-.auth-title{text-align:center;color:#0756b8;font-size:21px;margin-bottom:9px}
+#loading{text-align:center;padding:35px;color:var(--gold)}
+.auth-container{
+max-width:440px;margin:30px auto;background:white;padding:24px 18px;
+border-radius:16px;box-shadow:var(--shadow)
+}
+.auth-title{text-align:center;color:var(--navy);font-size:21px;margin-bottom:9px}
 .auth-description{text-align:center;color:#777;margin-bottom:20px;line-height:1.5}
-.auth-tabs{display:flex;margin-bottom:20px;background:#edf5ff;border-radius:9px;padding:4px}
-.auth-tabs button{flex:1;border:0;padding:11px 5px;border-radius:7px;background:transparent;font-size:14px;font-weight:bold;color:#555}
-.auth-tabs button.selected{background:#0756b8;color:white}
+.auth-tabs{display:flex;margin-bottom:20px;background:#f2f0e8;border-radius:9px;padding:4px}
+.auth-tabs button{
+flex:1;border:0;padding:11px 5px;border-radius:7px;background:transparent;
+font-size:14px;font-weight:bold;color:#555
+}
+.auth-tabs button.selected{background:var(--navy);color:var(--gold)}
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:bold;margin-bottom:7px;font-size:13px}
-.field input,.field select,.field textarea{width:100%;min-height:43px;border:1px solid #ddd;border-radius:9px;padding:10px;font-size:14px;outline:none;background:white}
+.field input,.field select,.field textarea{
+width:100%;min-height:43px;border:1px solid #ddd;border-radius:9px;
+padding:10px;font-size:14px;outline:none;background:white
+}
 .field textarea{min-height:85px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#0756b8}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
 .phone-box{display:flex;gap:7px}
-.phone-prefix{display:flex;align-items:center;justify-content:center;background:#eaf3ff;color:#0756b8;font-weight:bold;padding:0 10px;border-radius:9px;border:1px solid #c9ddf7;white-space:nowrap}
+.phone-prefix{
+display:flex;align-items:center;justify-content:center;background:#f5f0df;
+color:var(--navy);font-weight:bold;padding:0 10px;border-radius:9px;
+border:1px solid #e6d69b;white-space:nowrap
+}
 .phone-box input{flex:1;min-width:0}
-.main-button,.copy-button{width:100%;min-height:43px;border:0;border-radius:9px;background:linear-gradient(120deg,#1685ef,#06469e);color:white;font-size:14px;font-weight:bold;margin-top:7px}
+.main-button,.copy-button{
+width:100%;min-height:43px;border:0;border-radius:9px;
+background:linear-gradient(120deg,var(--gold),var(--amber));
+color:var(--navy);font-size:14px;font-weight:bold;margin-top:7px
+}
 .main-button:disabled{opacity:.6}
 .auth-message{text-align:center;margin-top:13px;font-size:13px;line-height:1.5}
-.error{color:#d32f2f}.success{color:#0756b8}
-#connectionScreen{display:none;position:fixed;inset:0;background:#fffffff5;z-index:1000;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
-.loader{width:50px;height:50px;border:5px solid #dceaff;border-top:5px solid #0756b8;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:20px}
+.error{color:var(--red)}.success{color:var(--green)}
+#connectionScreen{
+display:none;position:fixed;inset:0;background:#fffffff5;z-index:1000;
+align-items:center;justify-content:center;flex-direction:column;
+text-align:center;padding:20px
+}
+.loader{
+width:50px;height:50px;border:5px solid #eee8d5;
+border-top:5px solid var(--gold);border-radius:50%;
+animation:spin 1s linear infinite;margin-bottom:20px
+}
 @keyframes spin{to{transform:rotate(360deg)}}
-#successToast{display:none;position:fixed;top:75px;left:5%;width:90%;padding:13px;background:#0756b8;color:white;text-align:center;border-radius:10px;z-index:900;font-weight:bold}
-.carousel{position:relative;width:100%;height:230px;overflow:hidden;margin:0 auto 15px;border-radius:0 0 16px 16px}
+#successToast{
+display:none;position:fixed;top:75px;left:5%;width:90%;padding:13px;
+background:var(--navy);color:var(--gold);text-align:center;
+border-radius:10px;z-index:900;font-weight:bold
+}
+.carousel{
+position:relative;width:100%;height:230px;overflow:hidden;
+margin:0 auto 15px;border-radius:0 0 16px 16px
+}
 .carousel-track{display:flex;height:100%;transition:transform .7s ease}
 .slide{min-width:100%;height:100%;padding:0 4px}
 .slide img{width:100%;height:100%;object-fit:cover;border-radius:15px}
-.carousel-dots{position:absolute;bottom:10px;left:0;width:100%;display:flex;justify-content:center;gap:7px}
+.carousel-dots{
+position:absolute;bottom:10px;left:0;width:100%;
+display:flex;justify-content:center;gap:7px
+}
 .carousel-dots span{width:8px;height:8px;border-radius:50%;background:#ffffff88}
-.carousel-dots span.active{width:20px;border-radius:8px;background:white}
-.notification{background:white;border-radius:12px;min-height:48px;display:flex;align-items:center;padding:0 12px;margin-bottom:14px;overflow:hidden;box-shadow:0 3px 10px #0001}
+.carousel-dots span.active{width:20px;border-radius:8px;background:var(--gold)}
+.notification{
+background:white;border-radius:12px;min-height:48px;display:flex;
+align-items:center;padding:0 12px;margin-bottom:14px;overflow:hidden;
+box-shadow:var(--shadow)
+}
 .bell{font-size:21px;margin-right:10px}
-.notification-text{white-space:nowrap;color:#555;font-size:12px;animation:scrollText 18s linear infinite}
-@keyframes scrollText{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.notification-text{
+white-space:nowrap;color:#555;font-size:12px;
+animation:scrollText 18s linear infinite
+}
+@keyframes scrollText{
+0%{transform:translateX(100%)}100%{transform:translateX(-100%)}
+}
 .action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
-.action-card{background:white;min-height:105px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;box-shadow:0 4px 12px #0001;cursor:pointer;border-top:4px solid #0756b8}
-.action-card.withdraw{border-top-color:#f4a400}
-.action-icon{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:27px;color:white;background:linear-gradient(140deg,#1685ef,#06469e)}
-.withdraw .action-icon{background:linear-gradient(140deg,#ffbf00,#f07800)}
+.action-card{
+background:white;min-height:105px;border-radius:13px;display:flex;
+align-items:center;justify-content:center;gap:10px;padding:10px;
+box-shadow:var(--shadow);cursor:pointer;border-top:4px solid var(--gold)
+}
+.action-card.withdraw{border-top-color:var(--blue)}
+.action-icon{
+width:50px;height:50px;border-radius:15px;display:flex;
+align-items:center;justify-content:center;font-size:27px;color:var(--navy);
+background:linear-gradient(140deg,#f5df91,var(--gold))
+}
+.withdraw .action-icon{background:linear-gradient(140deg,#294c78,#101D35);color:white}
 .action-card strong{font-size:14px}
-.section-title{font-size:17px;margin:19px 0 12px;color:#151b23}
+.section-title{font-size:17px;margin:19px 0 12px;color:var(--navy)}
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:20px}
-.service-card{background:white;min-height:100px;border-radius:13px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;padding:10px 4px;box-shadow:0 4px 12px #0001;cursor:pointer;text-align:center}
+.service-card{
+background:white;min-height:100px;border-radius:13px;display:flex;
+flex-direction:column;justify-content:center;align-items:center;gap:9px;
+padding:10px 4px;box-shadow:var(--shadow);cursor:pointer;text-align:center
+}
 .service-card .icon{font-size:29px}
-.service-card strong{font-size:12px}
-.home-information{background:white;padding:15px;border-radius:14px;margin-bottom:14px;box-shadow:0 3px 12px #0001}
-.home-information img{width:100%;height:140px;object-fit:cover;border-radius:9px;margin-bottom:12px}
-.home-information h2{color:#0756b8;margin-bottom:9px;font-size:17px}
+.service-card strong{font-size:12px;color:var(--navy)}
+.home-information{
+background:white;padding:15px;border-radius:14px;margin-bottom:14px;
+box-shadow:var(--shadow)
+}
+.home-information img{
+width:100%;height:150px;object-fit:cover;border-radius:9px;margin-bottom:12px
+}
+.home-information h2{color:var(--navy);margin-bottom:9px;font-size:17px}
 .home-information p{font-size:13px;line-height:1.6;color:#444}
-.invest-intro{background:white;padding:15px;border-radius:12px;margin-bottom:14px;box-shadow:0 3px 10px #0001}
-.invest-intro h2{color:#0756b8;font-size:18px;margin-bottom:7px}
+.invest-intro{
+background:white;padding:15px;border-radius:12px;margin-bottom:14px;
+box-shadow:var(--shadow)
+}
+.invest-intro h2{color:var(--navy);font-size:18px;margin-bottom:7px}
 .invest-intro p{color:#666;line-height:1.5;font-size:13px}
 .product-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
-.product-tab{border:0;border-radius:8px;background:white;color:#555;padding:10px 4px;font-size:13px;font-weight:bold;box-shadow:0 2px 7px #0001}
-.product-tab.active{background:#0756b8;color:white}
+.product-tab{
+border:0;border-radius:8px;background:white;color:#555;padding:10px 4px;
+font-size:13px;font-weight:bold;box-shadow:var(--shadow)
+}
+.product-tab.active{background:var(--navy);color:var(--gold)}
 .product-list{display:flex;flex-direction:column;gap:13px}
-.product-card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 4px 13px #0001;border:1px solid #e8e8e8}
-.product-photo{width:100%;height:145px;object-fit:cover;display:block;background:#eaf3ff}
+.product-card{
+background:white;border-radius:13px;overflow:hidden;box-shadow:var(--shadow);
+border:1px solid var(--border)
+}
+.product-photo{
+width:100%;height:160px;object-fit:cover;display:block;background:#eee
+}
 .product-content{padding:13px}
-.product-name{font-size:16px;font-weight:bold;color:#0756b8;margin-bottom:9px}
-.product-price{font-size:18px;font-weight:bold;color:#e32626;margin-bottom:12px}
+.product-name{font-size:16px;font-weight:bold;color:var(--navy);margin-bottom:9px}
+.product-price{font-size:18px;font-weight:bold;color:#b52b26;margin-bottom:12px}
 .product-details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.product-detail{background:#f7f9fc;padding:10px 8px;border-radius:8px;min-height:53px}
+.product-detail{background:#f7f6f1;padding:10px 8px;border-radius:8px;min-height:53px}
 .product-detail span{display:block;color:#666;font-size:11px;margin-bottom:5px}
 .product-detail strong{display:block;color:#222;font-size:12px}
-.product-total{margin-top:9px;background:#edf5ff;padding:10px;border-radius:8px;display:flex;justify-content:space-between;gap:8px}
+.product-total{
+margin-top:9px;background:#f5f0df;padding:10px;border-radius:8px;
+display:flex;justify-content:space-between;gap:8px
+}
 .product-total span{font-size:12px;color:#444}
-.product-total strong{font-size:13px;color:#0756b8;text-align:right}
-.buy-button{width:100%;height:41px;margin-top:12px;border:0;border-radius:8px;background:linear-gradient(120deg,#1685ef,#06469e);color:white;font-size:13px;font-weight:bold}
-.product-coming{display:none;background:white;border-radius:12px;padding:25px 15px;text-align:center;color:#777;line-height:1.7}
-.product-coming strong{display:block;color:#0756b8;font-size:16px;margin-bottom:8px}
-.profile-top{background:white;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:11px;margin-bottom:15px;font-weight:bold}
-.vip{color:#d6a000}
+.product-total strong{font-size:13px;color:var(--navy);text-align:right}
+.buy-button{
+width:100%;height:41px;margin-top:12px;border:0;border-radius:8px;
+background:linear-gradient(120deg,var(--gold),var(--amber));
+color:var(--navy);font-size:13px;font-weight:bold
+}
+.product-coming{
+display:none;background:white;border-radius:12px;padding:25px 15px;
+text-align:center;color:#777;line-height:1.7
+}
+.product-coming strong{display:block;color:var(--navy);font-size:16px;margin-bottom:8px}
+.profile-top{
+background:white;padding:15px;display:flex;align-items:center;
+justify-content:space-between;gap:8px;border-radius:11px;margin-bottom:15px;
+font-weight:bold
+}
+.vip{color:#b58b17}
 .wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wallet-card{min-height:105px;border-radius:15px;padding:15px 11px;background:linear-gradient(130deg,#1685ef,#06469e);color:white;box-shadow:0 5px 12px #0002}
+.wallet-card{
+min-height:105px;border-radius:15px;padding:15px 11px;
+background:linear-gradient(130deg,var(--navy2),var(--navy));
+color:white;box-shadow:var(--shadow);border-bottom:3px solid var(--gold)
+}
 .wallet-card h3{font-size:13px;font-weight:normal;line-height:1.5;margin-bottom:10px}
-.wallet-card strong{font-size:18px}
+.wallet-card strong{font-size:18px;color:var(--gold)}
 .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat-card{background:white;padding:14px 11px;border-radius:13px;box-shadow:0 4px 10px #0001;border-top:4px solid #0756b8}
+.stat-card{
+background:white;padding:14px 11px;border-radius:13px;box-shadow:var(--shadow);
+border-top:4px solid var(--gold)
+}
 .stat-card p{color:#777;line-height:1.5;margin-bottom:6px;font-size:12px}
 .stat-card strong{font-size:16px}
-.menu-item{background:white;border-radius:10px;padding:11px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:bold;cursor:pointer}
+.menu-item{
+background:white;border-radius:10px;padding:11px;margin-bottom:9px;
+display:flex;align-items:center;justify-content:space-between;
+font-size:13px;font-weight:bold;cursor:pointer
+}
 .menu-left{display:flex;align-items:center;gap:11px}
-.menu-icon{width:39px;height:39px;border-radius:11px;background:linear-gradient(130deg,#1685ef,#06469e);display:flex;align-items:center;justify-content:center;color:white;font-size:19px}
+.menu-icon{
+width:39px;height:39px;border-radius:11px;
+background:linear-gradient(130deg,var(--navy2),var(--navy));
+display:flex;align-items:center;justify-content:center;
+color:var(--gold);font-size:19px
+}
 .arrow{color:#8a805f;font-size:21px}
-.empty-card{background:white;padding:20px 15px;text-align:center;border-radius:12px;line-height:1.6;color:#666}
-.back-button{background:#0756b8;color:white;border:0;padding:10px 15px;border-radius:8px;margin-bottom:13px;font-weight:bold}
-.referral-box{background:white;padding:15px;border-radius:13px;box-shadow:0 3px 12px #0001;margin-bottom:15px}
-.referral-box h3{color:#0756b8;margin-bottom:9px;font-size:15px}
+.empty-card{
+background:white;padding:20px 15px;text-align:center;
+border-radius:12px;line-height:1.6;color:#666
+}
+.back-button{
+background:var(--navy);color:var(--gold);border:0;
+padding:10px 15px;border-radius:8px;margin-bottom:13px;font-weight:bold
+}
+.referral-box{
+background:white;padding:15px;border-radius:13px;
+box-shadow:var(--shadow);margin-bottom:15px
+}
+.referral-box h3{color:var(--navy);margin-bottom:9px;font-size:15px}
 .referral-box p{color:#666;line-height:1.5;margin-bottom:10px;font-size:13px}
-.referral-link{width:100%;min-height:42px;border:1px solid #c9ddf7;background:#f2f7ff;border-radius:8px;padding:10px;color:#0756b8;font-size:12px;overflow-wrap:anywhere;margin-bottom:9px}
+.referral-link{
+width:100%;min-height:42px;border:1px solid #e5d8aa;background:#faf8f0;
+border-radius:8px;padding:10px;color:var(--navy);font-size:12px;
+overflow-wrap:anywhere;margin-bottom:9px
+}
 .copy-button{min-height:40px;font-size:13px;margin-top:5px}
 .level-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
-.level-card{background:white;border-radius:11px;padding:13px 9px;text-align:center;box-shadow:0 3px 10px #0001;border-top:4px solid #0756b8}
-.level-card strong{display:block;font-size:19px;color:#0756b8;margin-bottom:5px}
+.level-card{
+background:white;border-radius:11px;padding:13px 9px;text-align:center;
+box-shadow:var(--shadow);border-top:4px solid var(--gold)
+}
+.level-card strong{display:block;font-size:19px;color:var(--navy);margin-bottom:5px}
 .level-card span{display:block;color:#666;font-size:12px}
 .team-list{display:flex;flex-direction:column;gap:9px}
-.team-member{background:white;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.team-member{
+background:white;border-radius:10px;padding:12px;display:flex;
+justify-content:space-between;align-items:center;gap:8px
+}
 .team-member strong{display:block;margin-bottom:5px}
 .team-member small{color:#888}
-.team-level{background:#edf5ff;color:#0756b8;padding:6px 8px;border-radius:15px;font-size:11px;font-weight:bold}
-.team-message{background:white;border-radius:10px;padding:17px;text-align:center;color:#777;line-height:1.6}
-.bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:68px;background:white;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -3px 12px #0001;z-index:30}
+.team-level{
+background:#f5f0df;color:var(--navy);padding:6px 8px;
+border-radius:15px;font-size:11px;font-weight:bold
+}
+.team-message{
+background:white;border-radius:10px;padding:17px;text-align:center;
+color:#777;line-height:1.6
+}
+.bottom-nav{
+position:fixed;bottom:0;left:0;width:100%;height:68px;background:white;
+display:flex;justify-content:space-around;align-items:center;
+box-shadow:0 -3px 12px #0001;z-index:30
+}
 .nav-item{flex:1;text-align:center;color:#aaa;font-size:11px;cursor:pointer;padding:6px 0}
 .nav-icon{display:block;font-size:22px;margin-bottom:3px}
-.nav-item.active{color:#0756b8;font-weight:bold}
+.nav-item.active{color:var(--navy);font-weight:bold}
 .sub-box{background:white;padding:15px;border-radius:12px;line-height:1.6}
 .payment-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.payment-option{border:1px solid #dce9df;background:white;border-radius:11px;padding:13px 8px;text-align:center;font-weight:bold;line-height:1.5}
-.payment-option.active{border:2px solid #0756b8;background:#edf5ff;color:#0756b8}
+.payment-option{
+border:1px solid #ddd;background:white;border-radius:11px;
+padding:13px 8px;text-align:center;font-weight:bold;line-height:1.5
+}
+.payment-option.active{border:2px solid var(--gold);background:#faf6e8;color:var(--navy)}
 .payment-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.payment-method{border:1px solid #ddd;border-radius:8px;padding:12px 5px;background:white;font-size:12px}
-.payment-method.active{border:2px solid #0756b8;color:#0756b8;background:#edf5ff}
-.info-box{background:#edf5ff;border:1px solid #d2e3fa;padding:12px;border-radius:9px;margin:12px 0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.payment-method{
+border:1px solid #ddd;border-radius:8px;padding:12px 5px;background:white;font-size:12px
+}
+.payment-method.active{border:2px solid var(--gold);color:var(--navy);background:#faf6e8}
+.info-box{
+background:#f5f0df;border:1px solid #e6d69b;padding:12px;border-radius:9px;
+margin:12px 0;font-size:13px;line-height:1.6;overflow-wrap:anywhere
+}
 .chat-box{background:white;border-radius:12px;padding:12px;min-height:300px;display:flex;flex-direction:column}
 .chat-messages{height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:5px 0}
 .chat-bubble{max-width:85%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.chat-bubble.mine{align-self:flex-end;background:#dceaff;color:#174a82}
+.chat-bubble.mine{align-self:flex-end;background:#f5edcf;color:var(--navy)}
 .chat-bubble.theirs{align-self:flex-start;background:#f0f2f3;color:#333}
 .chat-time{font-size:10px;color:#888;margin-top:4px}
 .chat-compose{display:flex;gap:7px;margin-top:10px}
 .chat-compose input{flex:1;min-width:0;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:13px}
-.chat-compose button{border:0;border-radius:8px;background:#0756b8;color:white;padding:0 14px;font-weight:bold}
+.chat-compose button{border:0;border-radius:8px;background:var(--navy);color:var(--gold);padding:0 14px;font-weight:bold}
 .quick-replies{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
-.quick-replies button{white-space:nowrap;border:1px solid #c9ddf7;background:#f3f7ff;color:#0756b8;border-radius:20px;padding:7px 10px;font-size:11px}
-.support-link{display:block;background:white;padding:13px;border-radius:9px;margin:8px 0;color:#0756b8;text-decoration:none;font-weight:bold;border:1px solid #e5eee7}
-.admin-card{background:white;padding:14px;border-radius:11px;margin:10px 0;box-shadow:0 2px 8px #0001}
-.admin-card h3{font-size:15px;color:#0756b8;margin-bottom:10px}
+.quick-replies button{
+white-space:nowrap;border:1px solid #e5d8aa;background:#faf8f0;
+color:var(--navy);border-radius:20px;padding:7px 10px;font-size:11px
+}
+.support-link{
+display:block;background:white;padding:13px;border-radius:9px;margin:8px 0;
+color:var(--navy);text-decoration:none;font-weight:bold;border:1px solid var(--border)
+}
+.admin-card{background:white;padding:14px;border-radius:11px;margin:10px 0;box-shadow:var(--shadow)}
+.admin-card h3{font-size:15px;color:var(--navy);margin-bottom:10px}
 .admin-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.admin-stat{background:#edf5ff;padding:12px;border-radius:9px}
+.admin-stat{background:#f5f0df;padding:12px;border-radius:9px}
 .admin-stat span{display:block;color:#777;font-size:11px;margin-bottom:6px}
-.admin-stat strong{font-size:18px;color:#0756b8}
+.admin-stat strong{font-size:18px;color:var(--navy)}
 .admin-tabs{display:flex;gap:7px;overflow-x:auto;margin:12px 0}
-.admin-tabs button{white-space:nowrap;border:0;background:white;border-radius:8px;padding:10px 12px;color:#444;font-size:12px}
-.admin-tabs button.active{background:#0756b8;color:white}
+.admin-tabs button{
+white-space:nowrap;border:0;background:white;border-radius:8px;
+padding:10px 12px;color:#444;font-size:12px
+}
+.admin-tabs button.active{background:var(--navy);color:var(--gold)}
 .admin-section{display:none}
 .admin-section.active{display:block}
 .admin-table-wrap{overflow-x:auto}
 .admin-table{width:100%;border-collapse:collapse;min-width:570px}
-.admin-table th,.admin-table td{padding:10px 8px;border-bottom:1px solid #eee;text-align:left;font-size:11px;vertical-align:top}
-.admin-table th{background:#edf5ff;color:#0756b8}
-.admin-action{border:0;border-radius:6px;background:#0756b8;color:white;padding:8px 10px;font-size:11px;margin:2px}
-.admin-action.danger{background:#c62828}
-.admin-action.gray{background:#64748b}
+.admin-table th,.admin-table td{
+padding:10px 8px;border-bottom:1px solid #eee;text-align:left;
+font-size:11px;vertical-align:top
+}
+.admin-table th{background:#f5f0df;color:var(--navy)}
+.admin-action{
+border:0;border-radius:6px;background:var(--navy);color:var(--gold);
+padding:8px 10px;font-size:11px;margin:2px
+}
+.admin-action.danger{background:var(--red);color:white}
+.admin-action.gray{background:#64748b;color:white}
 .admin-note{font-size:12px;color:#777;line-height:1.6}
-.admin-member-card{background:#f8faff;border:1px solid #e0eafa;border-radius:10px;padding:12px;margin:10px 0}
-.admin-member-card h4{color:#0756b8;margin-bottom:8px}
+.admin-member-card{
+background:#faf9f5;border:1px solid #e8e2d1;border-radius:10px;padding:12px;margin:10px 0
+}
+.admin-member-card h4{color:var(--navy);margin-bottom:8px}
 .admin-member-card p{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
 .admin-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
-.admin-actions-grid button{padding:10px 5px;border:0;border-radius:7px;background:#0756b8;color:white;font-size:11px;font-weight:bold}
-.admin-actions-grid button.danger{background:#c62828}
-.admin-actions-grid button.gray{background:#64748b}
-.status-badge{display:inline-block;padding:5px 8px;border-radius:12px;font-size:10px;font-weight:bold;background:#edf5ff;color:#0756b8}
+.admin-actions-grid button{
+padding:10px 5px;border:0;border-radius:7px;background:var(--navy);
+color:var(--gold);font-size:11px;font-weight:bold
+}
+.admin-actions-grid button.danger{background:var(--red);color:white}
+.admin-actions-grid button.gray{background:#64748b;color:white}
+.status-badge{
+display:inline-block;padding:5px 8px;border-radius:12px;
+font-size:10px;font-weight:bold;background:#f5f0df;color:var(--navy)
+}
 .status-badge.bad{background:#ffebee;color:#b71c1c}
 .status-badge.good{background:#e8f5e9;color:#176b30}
 @media(max-width:380px){
@@ -185,8 +381,19 @@ button{cursor:pointer}
 
 <body>
 
-<header><div class="logo">GOLDCI</div></header>
-<div id="loading">Chargement de GOLDCI...</div>
+<header>
+<div class="logo">GOLD'S</div>
+<div class="language-area">
+<button class="language-button" onclick="toggleLanguageMenu()">🔔 <span id="languageLabel">FR</span></button>
+<div class="language-menu" id="languageMenu">
+<button onclick="setLanguage('fr')">🇫🇷 Français</button>
+<button onclick="setLanguage('en')">🇬🇧 English</button>
+<button onclick="setLanguage('ln')">🇨🇩 Lingala</button>
+</div>
+</div>
+</header>
+
+<div id="loading">Chargement de GOLD'S...</div>
 
 <div id="connectionScreen">
 <div class="loader" id="connectionLoader"></div>
@@ -197,47 +404,47 @@ button{cursor:pointer}
 
 <div id="auth" style="display:none">
 <div class="auth-container">
-<h1 class="auth-title">Bienvenue sur GOLDCI</h1>
-<p class="auth-description">Votre espace digital, simple et accessible.</p>
+<h1 class="auth-title" data-i18n="welcome">Bienvenue sur GOLD'S</h1>
+<p class="auth-description" data-i18n="authDescription">Votre espace dédié aux matières premières et équipements miniers.</p>
 <div class="auth-tabs">
-<button id="tabLogin" class="selected" onclick="showAuth('login')">Connexion</button>
-<button id="tabRegister" onclick="showAuth('register')">Inscription</button>
+<button id="tabLogin" class="selected" onclick="showAuth('login')" data-i18n="login">Connexion</button>
+<button id="tabRegister" onclick="showAuth('register')" data-i18n="register">Inscription</button>
 </div>
 <form id="loginForm">
 <div class="field">
-<label>Numéro de téléphone</label>
+<label data-i18n="phone">Numéro de téléphone</label>
 <div class="phone-box">
 <div class="phone-prefix">🇨🇩 +243</div>
 <input id="loginPhone" type="tel" inputmode="numeric" placeholder="XXXXXXXXX" maxlength="9" required>
 </div>
 </div>
 <div class="field">
-<label>Mot de passe (6 chiffres)</label>
+<label data-i18n="password">Mot de passe (6 chiffres)</label>
 <input id="loginPassword" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Votre code secret" required>
 </div>
-<button class="main-button" type="submit">Se connecter</button>
+<button class="main-button" type="submit" data-i18n="login">Se connecter</button>
 </form>
 <form id="registerForm" style="display:none">
 <div class="field">
-<label>Numéro de téléphone</label>
+<label data-i18n="phone">Numéro de téléphone</label>
 <div class="phone-box">
 <div class="phone-prefix">🇨🇩 +243</div>
 <input id="registerPhone" type="tel" inputmode="numeric" maxlength="9" placeholder="XXXXXXXXX" required>
 </div>
 </div>
 <div class="field">
-<label>Mot de passe (6 chiffres)</label>
+<label data-i18n="password">Mot de passe (6 chiffres)</label>
 <input id="registerPassword" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Créer votre code secret" required>
 </div>
 <div class="field">
-<label>Confirmer le mot de passe</label>
+<label data-i18n="confirmPassword">Confirmer le mot de passe</label>
 <input id="confirmPassword" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Confirmer votre code secret" required>
 </div>
 <div class="field">
-<label>Code d'invitation (facultatif)</label>
+<label data-i18n="referralCode">Code d'invitation (facultatif)</label>
 <input id="referralCode" type="text" placeholder="Code de votre parrain" autocomplete="off">
 </div>
-<button class="main-button" type="submit">Créer mon compte</button>
+<button class="main-button" type="submit" data-i18n="createAccount">Créer mon compte</button>
 </form>
 <div id="authMessage" class="auth-message"></div>
 </div>
@@ -248,12 +455,12 @@ button{cursor:pointer}
 <section id="homePage" class="page active">
 <div class="carousel">
 <div class="carousel-track" id="carouselTrack">
-<div class="slide"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Produits alimentaires"></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1579113800032-c38bd7635818?auto=format&fit=crop&w=1100&q=85" alt="Produits frais"></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1100&q=85" alt="Alimentation"></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85" alt="Agriculture"></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1542838132-32c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Marché"></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1100&q=85" alt="Fruits"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1100&q=85" alt="Pépites d'or"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1610375461369-d613b564f4c4?auto=format&fit=crop&w=1100&q=85" alt="Or métallique"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1100&q=85" alt="Équipements industriels"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1100&q=85" alt="Équipement technique"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1100&q=85" alt="Travail industriel"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1100&q=85" alt="Industrie minière"></div>
 </div>
 <div class="carousel-dots" id="carouselDots">
 <span class="active"></span><span></span><span></span><span></span><span></span><span></span>
@@ -262,46 +469,46 @@ button{cursor:pointer}
 
 <div class="notification">
 <span class="bell">🔔</span>
-<div class="notification-text">Bienvenue sur GOLDCI ! Découvrez nos services et votre espace personnel.</div>
+<div class="notification-text" data-i18n="announcement">Bienvenue sur GOLD'S ! Découvrez nos matières premières et équipements miniers.</div>
 </div>
 
-<div id="homeAdminButton" class="admin-card" style="display:none;border-left:4px solid #0756b8;cursor:pointer" onclick="openAdmin()">
-<strong style="color:#0756b8">⚙ ADMINISTRATION GOLDCI</strong>
+<div id="homeAdminButton" class="admin-card" style="display:none;border-left:4px solid var(--gold);cursor:pointer" onclick="openAdmin()">
+<strong style="color:var(--navy)">⚙ ADMINISTRATION GOLD'S</strong>
 <p class="admin-note" style="margin-top:5px">Accéder à votre espace de gestion.</p>
 </div>
 
 <div class="action-grid">
 <div class="action-card" onclick="openMenu('recharge')">
-<div class="action-icon">＋</div><strong>Recharge</strong>
+<div class="action-icon">＋</div><strong data-i18n="recharge">Recharge</strong>
 </div>
 <div class="action-card withdraw" onclick="openMenu('withdraw')">
-<div class="action-icon">↧</div><strong>Retrait</strong>
+<div class="action-icon">↧</div><strong data-i18n="withdraw">Retrait</strong>
 </div>
 </div>
 
-<h2 class="section-title">Nos services</h2>
+<h2 class="section-title" data-i18n="services">Nos services</h2>
 <div class="service-grid">
-<div class="service-card" onclick="openMenu('referral')"><span class="icon">👥</span><strong>Parrainage</strong></div>
-<div class="service-card" onclick="openMenu('coupons')"><span class="icon">🎁</span><strong>Cadeau</strong></div>
-<div class="service-card" onclick="openMenu('agent')"><span class="icon">🤝</span><strong>Agent VIP</strong></div>
+<div class="service-card" onclick="openMenu('referral')"><span class="icon">👥</span><strong data-i18n="referral">Parrainage</strong></div>
+<div class="service-card" onclick="openMenu('coupons')"><span class="icon">🎁</span><strong data-i18n="gift">Cadeau</strong></div>
+<div class="service-card" onclick="openMenu('agent')"><span class="icon">🤝</span><strong data-i18n="vipAgent">Agent VIP</strong></div>
 </div>
 
 <div class="home-information">
-<img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Produits alimentaires">
-<h2>Bienvenue chez GOLDCI</h2>
-<p>Découvrez un espace digital moderne, simple et accessible. Retrouvez nos services et informations depuis votre téléphone.</p>
+<img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1100&q=85" alt="Or">
+<h2 data-i18n="welcomeGold">Bienvenue chez GOLD'S</h2>
+<p data-i18n="welcomeText">Découvrez notre univers consacré à l'or, au cuivre, au cobalt, aux minerais et aux équipements du secteur minier.</p>
 </div>
 <div class="home-information">
-<img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85" alt="Agriculture">
-<h2>Nos activités</h2>
-<p>GOLDCI souhaite développer une plateforme favorisant les échanges et les services numériques.</p>
+<img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1100&q=85" alt="Équipements miniers">
+<h2 data-i18n="ourActivities">Nos activités</h2>
+<p data-i18n="activitiesText">Une plateforme numérique pour consulter les produits, les informations et les services liés au secteur des matières premières.</p>
 </div>
 </section>
 
 <section id="investPage" class="page">
 <div class="invest-intro">
-<h2>Nos produits</h2>
-<p>Consultez les informations de chaque produit avant de faire votre choix. Les montants annoncés ne constituent pas une garantie de revenu.</p>
+<h2 data-i18n="ourProducts">Nos produits</h2>
+<p data-i18n="productsIntro">Consultez les informations de chaque produit avant de faire votre choix.</p>
 </div>
 <div class="product-tabs">
 <button class="product-tab active" onclick="showProductCategory('M1',this)">M1</button>
@@ -311,16 +518,16 @@ button{cursor:pointer}
 </div>
 <div id="M1Products" class="product-list"></div>
 <div id="otherProducts" class="product-coming">
-<strong>Catégorie en préparation</strong>
-Les produits seront ajoutés prochainement.
+<strong data-i18n="categoryComing">Catégorie en préparation</strong>
+<span data-i18n="categoryText">Les produits seront ajoutés prochainement.</span>
 </div>
 </section>
 
 <section id="servicePage" class="page">
-<h2 class="section-title">Service client</h2>
+<h2 class="section-title" data-i18n="customerService">Service client</h2>
 <div class="chat-box">
-<div style="font-weight:bold;color:#0756b8">Assistance GOLDCI</div>
-<div style="font-size:12px;color:#777;margin-top:4px">Écrivez directement à notre équipe.</div>
+<div style="font-weight:bold;color:var(--navy)">Assistance GOLD'S</div>
+<div style="font-size:12px;color:#777;margin-top:4px" data-i18n="writeTeam">Écrivez directement à notre équipe.</div>
 <div class="quick-replies">
 <button onclick="useQuickMessage('Bonjour, j’ai besoin d’aide.')">Besoin d'aide</button>
 <button onclick="useQuickMessage('Je souhaite vérifier ma recharge.')">Recharge</button>
@@ -331,28 +538,28 @@ Les produits seront ajoutés prochainement.
 </div>
 <div class="chat-compose">
 <input id="chatInput" type="text" maxlength="1000" placeholder="Écrire un message..." onkeydown="if(event.key==='Enter')sendChatMessage()">
-<button onclick="sendChatMessage()">Envoyer</button>
+<button onclick="sendChatMessage()" data-i18n="send">Envoyer</button>
 </div>
 </div>
 </section>
 
 <section id="teamPage" class="page">
-<h2 class="section-title">Mon équipe</h2>
+<h2 class="section-title" data-i18n="myTeam">Mon équipe</h2>
 <div class="referral-box">
-<h3>👥 Mon lien de parrainage</h3>
-<p>Partagez votre lien personnel pour inviter vos amis.</p>
+<h3>👥 <span data-i18n="myReferralLink">Mon lien de parrainage</span></h3>
+<p data-i18n="shareReferral">Partagez votre lien personnel pour inviter vos amis.</p>
 <div id="myReferralLink" class="referral-link">Chargement...</div>
-<button class="copy-button" onclick="copyReferralLink()">Copier mon lien</button>
+<button class="copy-button" onclick="copyReferralLink()" data-i18n="copyLink">Copier mon lien</button>
 <p id="copyMessage" style="margin-top:9px;text-align:center"></p>
 </div>
-<h2 class="section-title">Commissions par niveau</h2>
+<h2 class="section-title" data-i18n="commissionsByLevel">Commissions par niveau</h2>
 <div class="level-grid">
 <div class="level-card"><strong>10 %</strong><span>Niveau A</span></div>
 <div class="level-card"><strong>3 %</strong><span>Niveau B</span></div>
 <div class="level-card"><strong>1 %</strong><span>Niveau C</span></div>
 <div class="level-card"><strong>1 %</strong><span>Niveau D</span></div>
 </div>
-<h2 class="section-title">Membres de mon équipe</h2>
+<h2 class="section-title" data-i18n="teamMembers">Membres de mon équipe</h2>
 <div class="level-grid">
 <div class="level-card"><strong id="teamCountA">0</strong><span>Niveau A</span></div>
 <div class="level-card"><strong id="teamCountB">0</strong><span>Niveau B</span></div>
@@ -360,7 +567,7 @@ Les produits seront ajoutés prochainement.
 <div class="level-card"><strong id="teamCountD">0</strong><span>Niveau D</span></div>
 </div>
 <div id="teamList" class="team-list"></div>
-<button class="copy-button" onclick="loadTeam()">Actualiser mon équipe</button>
+<button class="copy-button" onclick="loadTeam()" data-i18n="refreshTeam">Actualiser mon équipe</button>
 </section>
 
 <section id="mePage" class="page">
@@ -369,10 +576,10 @@ Les produits seront ajoutés prochainement.
 <div class="vip">💎 Membre</div>
 </div>
 <div class="wallet-grid">
-<div class="wallet-card"><h3>Balance portefeuille</h3><strong id="walletBalance">0 FC</strong></div>
-<div class="wallet-card"><h3>Portefeuille de recharge</h3><strong id="rechargeBalance">0 FC</strong></div>
+<div class="wallet-card"><h3 data-i18n="walletBalance">Balance portefeuille</h3><strong id="walletBalance">0 FC</strong></div>
+<div class="wallet-card"><h3 data-i18n="rechargeWallet">Portefeuille de recharge</h3><strong id="rechargeBalance">0 FC</strong></div>
 </div>
-<h2 class="section-title">Panneau de données</h2>
+<h2 class="section-title" data-i18n="dataPanel">Panneau de données</h2>
 <div class="stats-grid">
 <div class="stat-card"><p>Recharge totale</p><strong id="totalRecharge">0 FC</strong></div>
 <div class="stat-card"><p>Retrait total</p><strong id="totalWithdraw">0 FC</strong></div>
@@ -381,7 +588,7 @@ Les produits seront ajoutés prochainement.
 <div class="stat-card"><p>Revenu d'aujourd'hui</p><strong>0 FC</strong></div>
 <div class="stat-card"><p>Revenu de l'équipe</p><strong>0 FC</strong></div>
 </div>
-<h2 class="section-title">Mon espace personnel</h2>
+<h2 class="section-title" data-i18n="personalSpace">Mon espace personnel</h2>
 <div class="menu-item" onclick="navigate('investPage',document.querySelectorAll('.nav-item')[1])"><div class="menu-left"><div class="menu-icon">▣</div>Mes produits</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('coupons')"><div class="menu-left"><div class="menu-icon">🎁</div>Mes coupons</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('finance')"><div class="menu-left"><div class="menu-icon">⇄</div>Détails du financement</div><span class="arrow">›</span></div>
@@ -402,11 +609,11 @@ Les produits seront ajoutés prochainement.
 
 <section id="adminPage" class="page">
 <button class="back-button" onclick="goBack()">← Retour</button>
-<h2 class="section-title">⚙ Administration GOLDCI</h2>
+<h2 class="section-title">⚙ Administration GOLD'S</h2>
 
 <div class="admin-card">
-<strong style="color:#0756b8">Tableau de bord administrateur</strong>
-<p class="admin-note" style="margin-top:6px">Les données affichées sont récupérées depuis Supabase. Les opérations sensibles sont contrôlées côté serveur.</p>
+<strong style="color:var(--navy)">Tableau de bord administrateur</strong>
+<p class="admin-note" style="margin-top:6px">Les données affichées proviennent de Supabase. Les opérations sensibles doivent être vérifiées et sécurisées côté serveur.</p>
 </div>
 
 <div class="admin-stats">
@@ -432,8 +639,8 @@ Les produits seront ajoutés prochainement.
 <button onclick="showAdminTab('adminVip',this)">VIP</button>
 <button onclick="showAdminTab('adminProducts',this)">Produits</button>
 <button onclick="showAdminTab('adminTransactions',this)">Transactions</button>
+<button onclick="showAdminTab('adminGifts',this)">Codes cadeaux</button>
 <button onclick="showAdminTab('adminSettings',this)">Paramètres</button>
-<button onclick="showAdminTab('adminOther',this)">Autres</button>
 </div>
 
 <div id="adminOverview" class="admin-section active">
@@ -443,14 +650,8 @@ Les produits seront ajoutés prochainement.
 </div>
 <div class="admin-card">
 <h3>Créditer ou débiter un portefeuille</h3>
-<div class="field">
-<label>Identifiant UUID du membre</label>
-<input id="adminCreditUser" placeholder="Identifiant du membre">
-</div>
-<div class="field">
-<label>Montant en FC</label>
-<input id="adminCreditAmount" type="number" min="1" step="1" placeholder="Montant">
-</div>
+<div class="field"><label>Identifiant UUID du membre</label><input id="adminCreditUser" placeholder="Identifiant du membre"></div>
+<div class="field"><label>Montant en FC</label><input id="adminCreditAmount" type="number" min="1" step="1" placeholder="Montant"></div>
 <div class="field">
 <label>Opération</label>
 <select id="adminCreditOperation">
@@ -458,10 +659,7 @@ Les produits seront ajoutés prochainement.
 <option value="debit">Réduire le solde</option>
 </select>
 </div>
-<div class="field">
-<label>Motif obligatoire</label>
-<input id="adminCreditDescription" placeholder="Justification de l'opération">
-</div>
+<div class="field"><label>Motif obligatoire</label><input id="adminCreditDescription" placeholder="Justification de l'opération"></div>
 <button class="main-button" onclick="adminAdjustWallet()">Confirmer l'opération</button>
 </div>
 </div>
@@ -477,7 +675,6 @@ Les produits seront ajoutés prochainement.
 <div id="adminDeposits" class="admin-section">
 <div class="admin-card">
 <h3>Demandes de dépôt</h3>
-<p class="admin-note">Consultation des demandes. La validation et le refus nécessitent des fonctions SQL sécurisées qui ne sont pas encore installées.</p>
 <button class="main-button" onclick="loadAdminRequests()">Actualiser les dépôts et retraits</button>
 <div class="admin-table-wrap">
 <table class="admin-table">
@@ -491,7 +688,7 @@ Les produits seront ajoutés prochainement.
 <div id="adminWithdrawals" class="admin-section">
 <div class="admin-card">
 <h3>Demandes de retrait</h3>
-<p class="admin-note">Ne marquez jamais un retrait comme payé avant d'avoir réellement effectué le paiement.</p>
+<p class="admin-note">Ne marquez jamais un retrait comme payé avant d'avoir réellement effectué le paiement. Le délai annoncé doit être respecté par le traitement administratif.</p>
 <button class="main-button" onclick="loadAdminRequests()">Actualiser les demandes</button>
 <div class="admin-table-wrap">
 <table class="admin-table">
@@ -534,27 +731,38 @@ Les produits seront ajoutés prochainement.
 </div>
 </div>
 
-<div id="adminSettings" class="admin-section">
+<div id="adminGifts" class="admin-section">
 <div class="admin-card">
-<h3>Paramètres de paiement</h3>
-<p class="admin-note">Les coordonnées Airtel Money, Orange Money, M-Pesa, Afrimoney, USDT et TRX ne sont pas encore reliées à une table de configuration. Ne communiquez pas de coordonnées fictives.</p>
+<h3>Gestion des codes cadeaux</h3>
+<p class="admin-note">
+L'interface de création, le compteur des codes créés, utilisés et restants, ainsi que la liste des gagnants nécessitent une table de codes cadeaux et des fonctions SQL sécurisées dans Supabase.
+Cette page ne prétend pas créer de vrais codes tant que cette partie serveur n'est pas installée.
+</p>
+<div class="info-box">
+<strong>Fonctions à installer côté serveur :</strong><br>
+Création de codes, valeur du cadeau, quantité disponible, date d'expiration, nombre d'utilisations, liste des membres gagnants et désactivation des codes.
+</div>
 </div>
 </div>
 
-<div id="adminOther" class="admin-section">
+<div id="adminSettings" class="admin-section">
 <div class="admin-card">
-<h3>Autres fonctions</h3>
-<p class="admin-note">Les codes cadeaux, coupons, commissions, annonces, assistance et historique détaillé seront ajoutés après création de leurs tables et fonctions sécurisées dans Supabase.</p>
+<h3>Paramètres de paiement</h3>
+<p class="admin-note">Les coordonnées Airtel Money, Orange Money, M-Pesa, Afrimoney, USDT et TRX doivent être enregistrées dans une table de configuration sécurisée avant affichage aux membres.</p>
+</div>
+<div class="admin-card">
+<h3>Paramètres de retrait</h3>
+<p class="admin-note">Règles souhaitées : frais de retrait de 7 % et demandes accessibles 24 h/24. Le délai maximal de traitement de 48 heures doit être appliqué par le système serveur et l'administration.</p>
 </div>
 </div>
 </section>
 
 <nav class="bottom-nav">
-<div class="nav-item active" onclick="navigate('homePage',this)"><span class="nav-icon">⌂</span>Accueil</div>
-<div class="nav-item" onclick="navigate('investPage',this)"><span class="nav-icon">🚀</span>Investir</div>
-<div class="nav-item" onclick="navigate('servicePage',this);loadChat()"><span class="nav-icon">🎧</span>Service</div>
-<div class="nav-item" onclick="navigate('teamPage',this);loadTeam()"><span class="nav-icon">♧</span>Équipe</div>
-<div class="nav-item" onclick="navigate('mePage',this);loadWallet()"><span class="nav-icon">♙</span>Moi</div>
+<div class="nav-item active" onclick="navigate('homePage',this)"><span class="nav-icon">⌂</span><span data-i18n="home">Accueil</span></div>
+<div class="nav-item" onclick="navigate('investPage',this)"><span class="nav-icon">⛏</span><span data-i18n="products">Produits</span></div>
+<div class="nav-item" onclick="navigate('servicePage',this);loadChat()"><span class="nav-icon">🎧</span><span data-i18n="service">Service</span></div>
+<div class="nav-item" onclick="navigate('teamPage',this);loadTeam()"><span class="nav-icon">♧</span><span data-i18n="team">Équipe</span></div>
+<div class="nav-item" onclick="navigate('mePage',this);loadWallet()"><span class="nav-icon">♙</span><span data-i18n="me">Moi</span></div>
 </nav>
 </div>
 
@@ -571,22 +779,120 @@ let currentSlide=0,previousPage='mePage',currentPaymentMode='mobile',currentPaym
 let adminData={members:[],products:[],transactions:[]};
 
 const products=[
-{code:'M1-1',name:'Mangoustan-1',price:15500,daily:1000,limit:1,days:30,total:30000},
-{code:'M1-2',name:'Mangoustan-2',price:61000,daily:3100,limit:2,days:42,total:130200},
-{code:'M1-3',name:'Mangoustan-3',price:120000,daily:6300,limit:3,days:42,total:264600},
-{code:'M1-4',name:'Mangoustan-4',price:250000,daily:14000,limit:3,days:43,total:602000},
-{code:'M1-5',name:'Mangoustan-5',price:500000,daily:28700,limit:4,days:45,total:1291500},
-{code:'M1-6',name:'Mangoustan-6',price:1000000,daily:57000,limit:4,days:50,total:2850000},
-{code:'M1-7',name:'Mangoustan-7',price:2500000,daily:86000,limit:4,days:50,total:4300000}
+{code:'M1-1',name:'Or - Niveau 1',price:15500,daily:1000,limit:1,days:30,total:30000,image:'https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1000&q=85'},
+{code:'M1-2',name:'Or - Niveau 2',price:61000,daily:3100,limit:2,days:42,total:130200,image:'https://images.unsplash.com/photo-1610375461369-d613b564f4c4?auto=format&fit=crop&w=1000&q=85'},
+{code:'M1-3',name:'Cuivre - Niveau 3',price:120000,daily:6300,limit:3,days:42,total:264600,image:'https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1000&q=85'},
+{code:'M1-4',name:'Cobalt - Niveau 4',price:250000,daily:14000,limit:3,days:43,total:602000,image:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85'},
+{code:'M1-5',name:'Équipement minier - Niveau 5',price:500000,daily:28700,limit:4,days:45,total:1291500,image:'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=85'},
+{code:'M1-6',name:'Prospection minière - Niveau 6',price:1000000,daily:57000,limit:4,days:50,total:2850000,image:'https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1000&q=85'},
+{code:'M1-7',name:'Matériel minier - Niveau 7',price:2500000,daily:86000,limit:4,days:50,total:4300000,image:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85'}
 ];
 
+const translations={
+fr:{
+welcome:"Bienvenue sur GOLD'S",authDescription:"Votre espace dédié aux matières premières et équipements miniers.",
+login:"Connexion",register:"Inscription",phone:"Numéro de téléphone",
+password:"Mot de passe (6 chiffres)",confirmPassword:"Confirmer le mot de passe",
+referralCode:"Code d'invitation (facultatif)",createAccount:"Créer mon compte",
+announcement:"Bienvenue sur GOLD'S ! Découvrez nos matières premières et équipements miniers.",
+recharge:"Recharge",withdraw:"Retrait",services:"Nos services",referral:"Parrainage",
+gift:"Cadeau",vipAgent:"Agent VIP",welcomeGold:"Bienvenue chez GOLD'S",
+welcomeText:"Découvrez notre univers consacré à l'or, au cuivre, au cobalt, aux minerais et aux équipements du secteur minier.",
+ourActivities:"Nos activités",activitiesText:"Une plateforme numérique pour consulter les produits, les informations et les services liés au secteur des matières premières.",
+ourProducts:"Nos produits",productsIntro:"Consultez les informations de chaque produit avant de faire votre choix.",
+categoryComing:"Catégorie en préparation",categoryText:"Les produits seront ajoutés prochainement.",
+customerService:"Service client",writeTeam:"Écrivez directement à notre équipe.",send:"Envoyer",
+myTeam:"Mon équipe",myReferralLink:"Mon lien de parrainage",shareReferral:"Partagez votre lien personnel pour inviter vos amis.",
+copyLink:"Copier mon lien",commissionsByLevel:"Commissions par niveau",teamMembers:"Membres de mon équipe",
+refreshTeam:"Actualiser mon équipe",walletBalance:"Balance portefeuille",rechargeWallet:"Portefeuille de recharge",
+dataPanel:"Panneau de données",personalSpace:"Mon espace personnel",
+home:"Accueil",products:"Produits",service:"Service",team:"Équipe",me:"Moi"
+},
+en:{
+welcome:"Welcome to GOLD'S",authDescription:"Your platform for raw materials and mining equipment.",
+login:"Login",register:"Register",phone:"Phone number",password:"Password (6 digits)",
+confirmPassword:"Confirm password",referralCode:"Invitation code (optional)",createAccount:"Create account",
+announcement:"Welcome to GOLD'S! Discover raw materials and mining equipment.",
+recharge:"Deposit",withdraw:"Withdrawal",services:"Our services",referral:"Referral",
+gift:"Gift",vipAgent:"VIP Agent",welcomeGold:"Welcome to GOLD'S",
+welcomeText:"Discover our world of gold, copper, cobalt, minerals and mining equipment.",
+ourActivities:"Our activities",activitiesText:"A digital platform for products, information and services related to raw materials.",
+ourProducts:"Our products",productsIntro:"Review each product's information before making your choice.",
+categoryComing:"Category coming soon",categoryText:"Products will be added soon.",
+customerService:"Customer service",writeTeam:"Write directly to our team.",send:"Send",
+myTeam:"My team",myReferralLink:"My referral link",shareReferral:"Share your personal link to invite friends.",
+copyLink:"Copy my link",commissionsByLevel:"Commissions by level",teamMembers:"My team members",
+refreshTeam:"Refresh my team",walletBalance:"Wallet balance",rechargeWallet:"Deposit wallet",
+dataPanel:"Data panel",personalSpace:"My personal space",
+home:"Home",products:"Products",service:"Support",team:"Team",me:"Profile"
+},
+ln:{
+welcome:"Boyei malamu na GOLD'S",authDescription:"Esika na yo mpo na mabanga ya motuya mpe bisaleli ya mabanga ya ntalo.",
+login:"Kokota",register:"Komikomisa",phone:"Nimero ya telefone",password:"Mot de passe (6 chiffres)",
+confirmPassword:"Kondimisa mot de passe",referralCode:"Kode ya libyangi (soki ezali te, tika polele)",
+createAccount:"Fungola compte",announcement:"Boyei malamu na GOLD'S! Tala biloko mpe bisaleli ya mabanga ya ntalo.",
+recharge:"Kotondisa",withdraw:"Kobimisa mbongo",services:"Misala na biso",referral:"Kobenga baninga",
+gift:"Likabo",vipAgent:"Agent VIP",welcomeGold:"Boyei malamu na GOLD'S",
+welcomeText:"Tala mokili ya wolo, cuivre, cobalt, mabanga ya motuya mpe bisaleli ya mosala ya mabanga ya ntalo.",
+ourActivities:"Misala na biso",activitiesText:"Plateforme ya internet mpo na biloko mpe misala ya mabanga ya motuya.",
+ourProducts:"Biloko na biso",productsIntro:"Tala makambo ya produit moko na moko liboso ya kopona.",
+categoryComing:"Catégorie ezali koya",categoryText:"Biloko ekobakisama kala mingi te.",
+customerService:"Lisungi ya bakiliya",writeTeam:"Komela ekipi na biso.",send:"Tinda",
+myTeam:"Ekipi na ngai",myReferralLink:"Lien ya kobenga baninga",shareReferral:"Pesa baninga lien na yo.",
+copyLink:"Kopi lien na ngai",commissionsByLevel:"Commissions na niveau",teamMembers:"Bato ya ekipí na ngai",
+refreshTeam:"Bozongisa ekipí",walletBalance:"Mbongo na portefeuille",rechargeWallet:"Portefeuille ya recharge",
+dataPanel:"Ba données",personalSpace:"Esika na ngai",
+home:"Ndako",products:"Biloko",service:"Lisungi",team:"Ekipi",me:"Ngai"
+}
+};
+
+let currentLanguage=localStorage.getItem('gold_language')||'fr';
+
+function applyLanguage(){
+const dict=translations[currentLanguage]||translations.fr;
+document.documentElement.lang=currentLanguage==='ln'?'fr':currentLanguage;
+document.getElementById('languageLabel').textContent=currentLanguage.toUpperCase();
+document.querySelectorAll('[data-i18n]').forEach(el=>{
+const key=el.getAttribute('data-i18n');
+if(dict[key])el.textContent=dict[key];
+});
+}
+function toggleLanguageMenu(){
+const menu=document.getElementById('languageMenu');
+menu.style.display=menu.style.display==='block'?'none':'block';
+}
+function setLanguage(lang){
+if(!translations[lang])return;
+currentLanguage=lang;
+localStorage.setItem('gold_language',lang);
+applyLanguage();
+document.getElementById('languageMenu').style.display='none';
+}
+document.addEventListener('click',function(e){
+if(!e.target.closest('.language-area'))document.getElementById('languageMenu').style.display='none';
+});
+
 function money(value){return Number(value||0).toLocaleString('fr-FR')+' FC'}
-function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+function escapeHTML(value){
+return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))
+}
 function getReferralFromURL(){return(new URLSearchParams(location.search).get('ref')||'').trim().toUpperCase()}
-function normalizePhone(value){let n=value.replace(/\D/g,'');if(n.startsWith('243'))n=n.slice(3);if(n.startsWith('0'))n=n.slice(1);return '+243'+n}
+function normalizePhone(value){
+let n=value.replace(/\D/g,'');
+if(n.startsWith('243'))n=n.slice(3);
+if(n.startsWith('0'))n=n.slice(1);
+return '+243'+n;
+}
 function validPhone(phone){return /^\+243[0-9]{9}$/.test(phone)}
-function showMessage(message,type){const box=document.getElementById('authMessage');box.textContent=message;box.className='auth-message '+type}
-function setLoading(button,state){button.disabled=state;if(state){button.dataset.original=button.textContent;button.textContent='Patientez...'}else button.textContent=button.dataset.original||'Valider'}
+function showMessage(message,type){
+const box=document.getElementById('authMessage');
+box.textContent=message;box.className='auth-message '+type;
+}
+function setLoading(button,state){
+button.disabled=state;
+if(state){button.dataset.original=button.textContent;button.textContent='Patientez...'}
+else button.textContent=button.dataset.original||'Valider';
+}
 function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 
 function initializeReferralCode(){
@@ -613,7 +919,8 @@ document.getElementById('connectionLoader').style.display='block';
 document.getElementById('connectionTitle').textContent='Connexion en cours...';
 }
 function showSuccessToast(){
-const t=document.getElementById('successToast');t.style.display='block';
+const t=document.getElementById('successToast');
+t.style.display='block';
 setTimeout(()=>t.style.display='none',3000);
 }
 
@@ -624,9 +931,11 @@ const phone=normalizePhone(document.getElementById('registerPhone').value);
 const password=document.getElementById('registerPassword').value;
 const confirm=document.getElementById('confirmPassword').value;
 const referral=document.getElementById('referralCode').value.trim().toUpperCase();
+
 if(!validPhone(phone))return showMessage('Numéro congolais invalide.','error');
 if(!/^[0-9]{6}$/.test(password))return showMessage('Le code doit contenir 6 chiffres.','error');
 if(password!==confirm)return showMessage('Les deux codes ne correspondent pas.','error');
+
 setLoading(button,true);
 try{
 const {data,error}=await supabaseClient.auth.signUp({
@@ -641,9 +950,13 @@ if(result.error)throw new Error('Compte créé. La confirmation téléphonique d
 session=result.data.session;
 }
 if(!session)throw new Error('Aucune session active. Vérifiez les paramètres de confirmation Supabase.');
-await showConnectionLoading();await loadApplication(session);showSuccessToast();
-}catch(error){console.error(error);showMessage(error.message||'Erreur lors de l’inscription.','error')}
-finally{setLoading(button,false)}
+await showConnectionLoading();
+await loadApplication(session);
+showSuccessToast();
+}catch(error){
+console.error(error);
+showMessage(error.message||'Erreur lors de l’inscription.','error');
+}finally{setLoading(button,false)}
 });
 
 document.getElementById('loginForm').addEventListener('submit',async function(e){
@@ -657,7 +970,9 @@ setLoading(button,true);
 try{
 const {data,error}=await supabaseClient.auth.signInWithPassword({phone,password});
 if(error)throw error;
-await showConnectionLoading();await loadApplication(data.session);showSuccessToast();
+await showConnectionLoading();
+await loadApplication(data.session);
+showSuccessToast();
 }catch(error){showMessage(error.message,'error')}
 finally{setLoading(button,false)}
 });
@@ -668,7 +983,8 @@ const {data,error}=await supabaseClient.from('profiles')
 .select('id,full_name,phone,member_code,referral_code,referred_by,role,created_at,is_blocked,vip_level,vip_until')
 .eq('id',currentUser.id).maybeSingle();
 if(error)throw error;
-if(!data)throw new Error('Profil GOLDCI introuvable.');
+if(!data)throw new Error('Profil GOLD\'S introuvable.');
+if(data.is_blocked)throw new Error('Ce compte est bloqué. Contactez le service client.');
 currentProfile=data;
 return data;
 }
@@ -685,12 +1001,13 @@ const message=document.getElementById('copyMessage');
 if(!currentReferralLink){message.textContent='Lien indisponible.';return}
 try{
 await navigator.clipboard.writeText(currentReferralLink);
-message.textContent='Lien copié !';message.style.color='#0756b8';
-}catch(e){message.textContent='Copiez le lien affiché.';message.style.color='#d32f2f'}
+message.textContent='Lien copié !';message.style.color='var(--green)';
+}catch(e){message.textContent='Copiez le lien affiché.';message.style.color='var(--red)'}
 }
 
 async function loadTeam(){
-const list=document.getElementById('teamList');if(!list||!currentUser)return;
+const list=document.getElementById('teamList');
+if(!list||!currentUser)return;
 list.innerHTML='<div class="team-message">Chargement...</div>';
 try{
 const {data,error}=await supabaseClient.rpc('get_aigolci_team');
@@ -699,29 +1016,42 @@ const members=Array.isArray(data)?data:[];
 const counts={1:0,2:0,3:0,4:0};
 members.forEach(m=>{const l=Number(m.niveau);if(counts[l]!==undefined)counts[l]++});
 ['A','B','C','D'].forEach((l,i)=>document.getElementById('teamCount'+l).textContent=counts[i+1]);
-if(!members.length){list.innerHTML='<div class="team-message">Aucun membre pour le moment. Partagez votre lien de parrainage.</div>';return}
+if(!members.length){
+list.innerHTML='<div class="team-message">Aucun membre pour le moment. Partagez votre lien de parrainage.</div>';
+return;
+}
 list.innerHTML='';
 members.forEach(m=>{
 const item=document.createElement('div');item.className='team-member';
 const left=document.createElement('div');
-const name=document.createElement('strong');name.textContent='Membre '+String(m.member_code||m.code_membre||'').slice(-4);
-const date=document.createElement('small');date.textContent='Inscription : '+(m.created_at?new Date(m.created_at).toLocaleDateString('fr-FR'):'Non disponible');
+const name=document.createElement('strong');
+name.textContent='Membre '+String(m.member_code||m.code_membre||'').slice(-4);
+const date=document.createElement('small');
+date.textContent='Inscription : '+(m.created_at?new Date(m.created_at).toLocaleDateString('fr-FR'):'Non disponible');
 left.append(name,date);
-const badge=document.createElement('span');badge.className='team-level';badge.textContent='Niveau '+({1:'A',2:'B',3:'C',4:'D'}[Number(m.niveau)]||'');
+const badge=document.createElement('span');badge.className='team-level';
+badge.textContent='Niveau '+({1:'A',2:'B',3:'C',4:'D'}[Number(m.niveau)]||'');
 item.append(left,badge);list.appendChild(item);
 });
-}catch(error){list.innerHTML='<div class="team-message">Chargement impossible. '+escapeHTML(error.message)+'</div>'}
+}catch(error){
+list.innerHTML='<div class="team-message">Chargement impossible. '+escapeHTML(error.message)+'</div>';
+}
 }
 
 async function loadWallet(){
 if(!currentUser)return;
 try{
-const {data,error}=await supabaseClient.from('aigolci_wallets').select('balance_cdf').eq('user_id',currentUser.id).maybeSingle();
+const {data,error}=await supabaseClient.from('aigolci_wallets')
+.select('balance_cdf').eq('user_id',currentUser.id).maybeSingle();
 if(error)throw error;
 const balance=Number(data?.balance_cdf||0);
 document.getElementById('walletBalance').textContent=money(balance);
 document.getElementById('rechargeBalance').textContent=money(balance);
-}catch(error){console.error('Portefeuille:',error);document.getElementById('walletBalance').textContent='Indisponible';document.getElementById('rechargeBalance').textContent='Indisponible'}
+}catch(error){
+console.error('Portefeuille:',error);
+document.getElementById('walletBalance').textContent='Indisponible';
+document.getElementById('rechargeBalance').textContent='Indisponible';
+}
 }
 
 async function loadApplication(session){
@@ -733,6 +1063,7 @@ document.getElementById('app').style.display='block';
 document.getElementById('memberPhone').textContent=session.user.phone||'Mon compte';
 document.getElementById('adminMenu').style.display='none';
 document.getElementById('homeAdminButton').style.display='none';
+
 try{
 await loadMyProfile();
 displayReferralLink();
@@ -740,7 +1071,13 @@ if(String(currentProfile.role||'').toLowerCase()==='admin'){
 document.getElementById('adminMenu').style.display='flex';
 document.getElementById('homeAdminButton').style.display='block';
 }
-}catch(error){console.error(error)}
+}catch(error){
+console.error(error);
+alert(error.message);
+await supabaseClient.auth.signOut();
+showAuthScreen();
+return;
+}
 renderProducts();
 await loadWallet();
 navigate('homePage',document.querySelector('.nav-item'));
@@ -774,11 +1111,12 @@ function renderProducts(){
 const box=document.getElementById('M1Products');
 box.innerHTML='';
 products.forEach(p=>{
-const card=document.createElement('div');card.className='product-card';
+const card=document.createElement('div');
+card.className='product-card';
 card.innerHTML=`
-<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan">
+<img class="product-photo" src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy">
 <div class="product-content">
-<h3 class="product-name">${p.name}</h3>
+<h3 class="product-name">${escapeHTML(p.name)}</h3>
 <div class="product-price">${money(p.price)}</div>
 <div class="product-details">
 <div class="product-detail"><span>Revenu quotidien annoncé</span><strong>${money(p.daily)}</strong></div>
@@ -815,19 +1153,33 @@ agent:'Agent VIP',lottery:'Tirage au sort'
 
 function openMenu(name){
 if(name==='products'){navigate('investPage',document.querySelectorAll('.nav-item')[1]);return}
-if(name==='support'){previousPage=document.querySelector('.page.active')?.id||'mePage';navigate('subPage',null);renderSupport();return}
+if(name==='support'){
 previousPage=document.querySelector('.page.active')?.id||'mePage';
-document.getElementById('subTitle').textContent=menuNames[name]||'GOLDCI';
+navigate('subPage',null);renderSupport();return;
+}
+previousPage=document.querySelector('.page.active')?.id||'mePage';
+document.getElementById('subTitle').textContent=menuNames[name]||"GOLD'S";
 const content=document.getElementById('subContent');
 content.innerHTML='<p>Cette rubrique sera configurée dans une prochaine étape.</p>';
+
 if(name==='recharge')renderRecharge();
-if(name==='wallet'){content.innerHTML='<p>Solde disponible : <strong id="subWalletBalance">Chargement...</strong></p>';loadWallet().then(()=>{const el=document.getElementById('subWalletBalance');if(el)el.textContent=document.getElementById('walletBalance').textContent})}
+if(name==='wallet'){
+content.innerHTML='<p>Solde disponible : <strong id="subWalletBalance">Chargement...</strong></p>';
+loadWallet().then(()=>{
+const el=document.getElementById('subWalletBalance');
+if(el)el.textContent=document.getElementById('walletBalance').textContent;
+});
+}
 if(name==='lottery')content.innerHTML='<h3>Tirage au sort</h3><p>Les informations des prochains tirages seront publiées ici par l’administration.</p>';
-if(name==='withdraw')content.innerHTML='<h3>Demande de retrait</h3><p>Les demandes de retrait seront disponibles après configuration des règles et de la validation administrative.</p>';
+if(name==='withdraw')content.innerHTML=`
+<h3>Demande de retrait</h3>
+<p>Les demandes de retrait sont prévues 24 h/24 et 7 j/7.</p>
+<div class="info-box">Frais prévus : 7 % du montant demandé.<br>Délai de traitement annoncé : 48 heures maximum.</div>
+<p>Le formulaire de demande et le débit du portefeuille nécessitent une fonction SQL sécurisée avant toute activation.</p>`;
 if(name==='finance')content.innerHTML='<h3>Détails du financement</h3><p>Consultez les opérations enregistrées sur votre compte.</p>';
-if(name==='coupons')content.innerHTML='<h3>Mes coupons</h3><p>Vos coupons disponibles apparaîtront ici.</p>';
+if(name==='coupons')content.innerHTML='<h3>Mes coupons</h3><p>Vos coupons disponibles apparaîtront ici lorsque le système de codes cadeaux sera installé.</p>';
 if(name==='agent')content.innerHTML='<h3>Agent VIP</h3><p>Les informations des agents seront publiées ici.</p>';
-if(name==='password')content.innerHTML='<h3>Mot de passe</h3><p>Pour modifier votre code secret, utilisez les paramètres sécurisés de votre compte.</p>';
+if(name==='password')content.innerHTML='<h3>Mot de passe</h3><p>Pour modifier votre code secret, utilisez les paramètres sécurisés de votre compte.';
 navigate('subPage',null);
 }
 function goBack(){
@@ -841,8 +1193,8 @@ const content=document.getElementById('subContent');
 content.innerHTML=`
 <h3>Choisissez votre mode de paiement</h3>
 <div class="payment-choice">
-<button class="payment-option active" id="mobileOption" onclick="selectPaymentMode('mobile')">GOLDCI-1<br>MOBILE MONEY</button>
-<button class="payment-option" id="cryptoOption" onclick="selectPaymentMode('crypto')">GOLDCI-2<br>CRYPTO-MONNAIE</button>
+<button class="payment-option active" id="mobileOption" onclick="selectPaymentMode('mobile')">GOLD'S-1<br>MOBILE MONEY</button>
+<button class="payment-option" id="cryptoOption" onclick="selectPaymentMode('crypto')">GOLD'S-2<br>CRYPTO-MONNAIE</button>
 </div>
 <div id="paymentMethods" class="payment-list"></div>
 <div id="paymentInstructions" class="info-box">Sélectionnez un moyen de paiement.</div>
@@ -861,8 +1213,10 @@ const methods=mode==='mobile'?['Airtel Money','Orange Money','M-Pesa / Vodacom',
 const box=document.getElementById('paymentMethods');
 box.innerHTML='';
 methods.forEach(m=>{
-const b=document.createElement('button');b.className='payment-method';b.textContent=m;
-b.onclick=()=>selectPaymentMethod(m,b);box.appendChild(b);
+const b=document.createElement('button');
+b.className='payment-method';b.textContent=m;
+b.onclick=()=>selectPaymentMethod(m,b);
+box.appendChild(b);
 });
 document.getElementById('paymentInstructions').textContent='Les coordonnées de paiement seront affichées après configuration par l’administration.';
 }
@@ -877,15 +1231,16 @@ const msg=document.getElementById('rechargeMessage');
 const amount=Number(document.getElementById('rechargeAmount').value);
 const reference=document.getElementById('rechargeReference').value.trim();
 if(!currentPaymentMethod){msg.textContent='Sélectionnez un moyen de paiement.';msg.className='auth-message error';return}
-if(!Number.isFinite(amount)||amount<=0){msg.textContent='Entrez un montant valide.';msg.className='auth-message error';return}
+if(!Number.isSafeInteger(amount)||amount<=0){msg.textContent='Entrez un montant valide.';msg.className='auth-message error';return}
 if(!reference){msg.textContent='Entrez la référence de transaction.';msg.className='auth-message error';return}
-msg.textContent='Les demandes de recharge doivent être reliées à la fonction SQL sécurisée avant envoi.';msg.className='auth-message error';
+msg.textContent='Le formulaire doit être relié à la fonction SQL sécurisée de demande de recharge avant envoi.';
+msg.className='auth-message error';
 }
 
 function renderSupport(){
 const content=document.getElementById('subContent');
 content.innerHTML=`
-<h3>Assistance GOLDCI</h3>
+<h3>Assistance GOLD'S</h3>
 <p style="margin:8px 0;color:#666">Retrouvez les contacts officiels de notre service client.</p>
 <div id="supportLinks"><div class="info-box">Les liens WhatsApp, Telegram et assistance seront ajoutés par l’administration.</div></div>
 <button class="main-button" onclick="navigate('servicePage',document.querySelectorAll('.nav-item')[2]);loadChat()">Ouvrir le chat direct</button>`;
@@ -898,34 +1253,41 @@ if(!box||!currentUser)return;
 box.innerHTML='<div class="team-message">Chargement des messages...</div>';
 try{
 const {data,error}=await supabaseClient.from('aigolci_chat_messages')
-.select('id,user_id,message,sender_role,created_at').eq('user_id',currentUser.id)
-.order('created_at',{ascending:true});
+.select('id,user_id,message,sender_role,created_at')
+.eq('user_id',currentUser.id).order('created_at',{ascending:true});
 if(error)throw error;
 box.innerHTML='';
-if(!data?.length){box.innerHTML='<div class="team-message">Bonjour ! Écrivez votre message pour contacter notre équipe.</div>';return}
+if(!data?.length){
+box.innerHTML='<div class="team-message">Bonjour ! Écrivez votre message pour contacter notre équipe.</div>';
+return;
+}
 data.forEach(m=>{
 const bubble=document.createElement('div');
 bubble.className='chat-bubble '+(m.sender_role==='admin'?'theirs':'mine');
 bubble.textContent=m.message;
-const time=document.createElement('div');time.className='chat-time';
+const time=document.createElement('div');
+time.className='chat-time';
 time.textContent=new Date(m.created_at).toLocaleString('fr-FR');
 bubble.appendChild(time);box.appendChild(bubble);
 });
 box.scrollTop=box.scrollHeight;
-}catch(error){box.innerHTML='<div class="team-message">Le chat sera disponible après installation de son espace de discussion dans Supabase.</div>'}
+}catch(error){
+box.innerHTML='<div class="team-message">Le chat sera disponible après installation de son espace de discussion dans Supabase.</div>';
+}
 }
 async function sendChatMessage(){
 const input=document.getElementById('chatInput');
 const message=input.value.trim();
 if(!message||!currentUser)return;
 try{
-const {error}=await supabaseClient.from('aigolci_chat_messages').insert({user_id:currentUser.id,message,sender_role:'member'});
+const {error}=await supabaseClient.from('aigolci_chat_messages')
+.insert({user_id:currentUser.id,message,sender_role:'member'});
 if(error)throw error;
 input.value='';await loadChat();
 }catch(error){alert('Le chat doit être configuré dans Supabase avant l’envoi des messages.')}
 }
 
-/* ADMINISTRATION GOLDCI */
+/* ADMINISTRATION GOLD'S */
 function openAdmin(){
 if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin'){
 alert('Accès réservé à l’administration.');
@@ -935,7 +1297,6 @@ previousPage='mePage';
 navigate('adminPage',null);
 loadAdminDashboard();
 }
-
 function showAdminTab(id,button){
 document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
@@ -944,12 +1305,12 @@ button.classList.add('active');
 if(id==='adminDeposits'||id==='adminWithdrawals')loadAdminRequests();
 if(id==='adminProducts')loadAdminProducts();
 if(id==='adminTransactions')loadAdminTransactions();
+if(id==='adminMembers')loadAdminMembers();
 }
 
 async function loadAdminDashboard(){
 if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin'){
-alert('Accès administrateur refusé.');
-return;
+alert('Accès administrateur refusé.');return;
 }
 const status=document.getElementById('adminStatus');
 status.textContent='Chargement des statistiques...';
@@ -986,7 +1347,6 @@ renderAdminMembers();
 box.innerHTML='<div class="team-message">Impossible de charger les membres : '+escapeHTML(error.message)+'</div>';
 }
 }
-
 function renderAdminMembers(){
 const search=(document.getElementById('adminMemberSearch')?.value||'').toLowerCase();
 const rows=adminData.members.filter(m=>
@@ -1033,7 +1393,6 @@ alert('Opération effectuée.');
 await loadAdminMembers();
 }catch(error){alert('Opération impossible : '+error.message)}
 }
-
 async function adminSetVip(memberId,currentLevel){
 const levelText=prompt('Nouveau niveau VIP (0 pour retirer le VIP) :',String(currentLevel));
 if(levelText===null)return;
@@ -1059,7 +1418,6 @@ await loadAdminMembers();
 await loadAdminDashboard();
 }catch(error){alert('Modification VIP impossible : '+error.message)}
 }
-
 async function adminAdjustMember(memberId,operation){
 const amountText=prompt(operation==='credit'?'Montant à ajouter en FC :':'Montant à réduire en FC :');
 if(amountText===null)return;
@@ -1078,7 +1436,6 @@ await loadAdminMembers();
 await loadAdminDashboard();
 }catch(error){alert('Modification du solde impossible : '+error.message)}
 }
-
 async function adminAdjustWallet(){
 const userId=document.getElementById('adminCreditUser').value.trim();
 const amount=Number(document.getElementById('adminCreditAmount').value);
@@ -1102,7 +1459,7 @@ await loadAdminMembers();
 }
 
 async function loadAdminRequests(){
-if(!currentUser||currentProfile?.role!=='admin')return;
+if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin')return;
 const dep=document.getElementById('adminDepositsTable');
 const wit=document.getElementById('adminWithdrawalsTable');
 dep.innerHTML='<tr><td colspan="6">Chargement...</td></tr>';
@@ -1188,13 +1545,15 @@ showAuthScreen();showAuth('login');
 const track=document.getElementById('carouselTrack');
 const dots=document.querySelectorAll('#carouselDots span');
 function showSlide(index){
-currentSlide=index;track.style.transform=`translateX(-${index*100}%)`;
+currentSlide=index;
+track.style.transform=`translateX(-${index*100}%)`;
 dots.forEach((dot,i)=>dot.classList.toggle('active',i===index));
 }
-setInterval(()=>showSlide((currentSlide+1)%6),4000);
+setInterval(()=>showSlide((currentSlide+1)%6),4500);
 dots.forEach((dot,index)=>dot.addEventListener('click',()=>showSlide(index)));
 
 async function initializeApp(){
+applyLanguage();
 initializeReferralCode();
 try{
 const {data,error}=await supabaseClient.auth.getSession();
