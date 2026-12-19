@@ -38,46 +38,13 @@ header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:fl
 .error{color:#d32f2f}
 .success{color:#159d38}
 
-/* CHARGEMENT ET CONNEXION */
-#connectionScreen{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(255,255,255,.97);
-    z-index:1000;
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-    text-align:center;
-    padding:25px;
-}
-.loader{
-    width:65px;
-    height:65px;
-    border:6px solid #dff3e4;
-    border-top:6px solid #20b342;
-    border-radius:50%;
-    animation:spin 1s linear infinite;
-    margin-bottom:25px;
-}
+/* CHARGEMENT */
+#connectionScreen{display:none;position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:1000;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:25px}
+.loader{width:65px;height:65px;border:6px solid #dff3e4;border-top:6px solid #20b342;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:25px}
 @keyframes spin{to{transform:rotate(360deg)}}
 #connectionTitle{color:#159d38;font-size:23px;margin-bottom:12px}
 #connectionDescription{color:#666;font-size:15px;line-height:1.6}
-#successToast{
-    display:none;
-    position:fixed;
-    top:105px;
-    left:5%;
-    width:90%;
-    padding:17px;
-    background:#159d38;
-    color:white;
-    text-align:center;
-    border-radius:12px;
-    z-index:900;
-    font-weight:bold;
-    box-shadow:0 4px 15px #0002;
-}
+#successToast{display:none;position:fixed;top:105px;left:5%;width:90%;padding:17px;background:#159d38;color:white;text-align:center;border-radius:12px;z-index:900;font-weight:bold;box-shadow:0 4px 15px #0002}
 
 /* ACCUEIL */
 .home-page{padding-top:0}
@@ -108,6 +75,31 @@ header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:fl
 .home-information h2{color:#bd2424;margin-bottom:15px;font-size:24px}
 .home-information p{font-size:17px;line-height:1.7;color:#444;font-weight:500}
 
+/* INVESTIR - PRODUITS MANGOUSTAN */
+.invest-intro{background:white;padding:18px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 10px #0001}
+.invest-intro h2{color:#159d38;font-size:23px;margin-bottom:8px}
+.invest-intro p{color:#666;line-height:1.5;font-size:14px}
+.product-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.product-tab{border:0;border-radius:10px;background:white;color:#555;padding:14px 5px;font-size:16px;font-weight:bold;box-shadow:0 2px 7px #0001;cursor:pointer}
+.product-tab.active{background:#20b342;color:white}
+.product-list{display:flex;flex-direction:column;gap:17px}
+.product-card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 4px 13px #0001;border:1px solid #e8e8e8}
+.product-photo{width:100%;height:190px;object-fit:cover;display:block;background:#eaf7ed}
+.product-content{padding:16px}
+.product-name{font-size:22px;font-weight:bold;color:#159d38;margin-bottom:12px}
+.product-price{font-size:24px;font-weight:bold;color:#e32626;margin-bottom:15px}
+.product-details{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product-detail{background:#f7f9f7;padding:12px 10px;border-radius:9px;min-height:67px}
+.product-detail span{display:block;color:#666;font-size:12px;margin-bottom:7px}
+.product-detail strong{display:block;color:#222;font-size:15px;line-height:1.3}
+.product-total{margin-top:12px;background:#f0f8f1;padding:13px;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.product-total span{font-size:13px;color:#444}
+.product-total strong{font-size:17px;color:#159d38;text-align:right}
+.buy-button{width:100%;height:49px;margin-top:15px;border:0;border-radius:10px;background:linear-gradient(120deg,#59d532,#12a938);color:white;font-size:17px;font-weight:bold;cursor:pointer}
+.buy-button:active{transform:scale(.98)}
+.product-coming{display:none;background:white;border-radius:14px;padding:35px 20px;text-align:center;color:#777;line-height:1.7}
+.product-coming strong{display:block;color:#159d38;font-size:22px;margin-bottom:10px}
+
 /* PROFIL */
 .profile-top{background:white;padding:22px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-radius:12px;margin-bottom:22px;font-weight:bold}
 .vip{color:#d6a000}
@@ -134,7 +126,7 @@ header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:fl
 .empty-card{background:white;padding:30px 20px;text-align:center;border-radius:15px;line-height:1.7;color:#666}
 .back-button{background:#20b342;color:white;border:0;padding:12px 20px;border-radius:10px;margin-bottom:20px;font-weight:bold;cursor:pointer}
 
-/* EQUIPE ET PARRAINAGE */
+/* EQUIPE */
 .referral-box{background:white;padding:20px;border-radius:16px;box-shadow:0 3px 12px #0001;margin-bottom:18px}
 .referral-box h3{color:#159d38;margin-bottom:12px;font-size:19px}
 .referral-box p{color:#666;line-height:1.6;margin-bottom:12px}
@@ -166,6 +158,12 @@ header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:fl
 .wallet-card{padding:18px 12px}
 .wallet-card h3{font-size:16px}
 .service-card strong{font-size:14px}
+.product-photo{height:160px}
+.product-content{padding:12px}
+.product-detail{padding:10px 8px}
+.product-detail strong{font-size:13px}
+.product-name{font-size:20px}
+.product-price{font-size:22px}
 }
 </style>
 </head>
@@ -177,9 +175,9 @@ header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:fl
 <div id="loading">Chargement d'AIGOLCI...</div>
 
 <div id="connectionScreen">
-    <div class="loader" id="connectionLoader"></div>
-    <h2 id="connectionTitle">Connexion en cours...</h2>
-    <p id="connectionDescription">Nous préparons votre espace AIGOLCI. Veuillez patienter.</p>
+<div class="loader" id="connectionLoader"></div>
+<h2 id="connectionTitle">Connexion en cours...</h2>
+<p id="connectionDescription">Nous préparons votre espace AIGOLCI. Veuillez patienter.</p>
 </div>
 
 <div id="successToast">✓ Connecté avec succès ! Bienvenue sur AIGOLCI.</div>
@@ -187,7 +185,6 @@ header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:fl
 <!-- AUTHENTIFICATION -->
 <div id="auth" style="display:none">
 <div class="auth-container">
-
 <h1 class="auth-title">Bienvenue sur AIGOLCI</h1>
 <p class="auth-description">Votre espace digital, simple et accessible.</p>
 
@@ -291,9 +288,142 @@ header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:fl
 </div>
 </section>
 
+<!-- INVESTIR -->
 <section id="investPage" class="page">
-<h2 class="section-title">Investir</h2>
-<div class="empty-card"><h3>Bienvenue dans nos produits</h3><p>Les produits AIGOLCI seront présentés ici après leur configuration.</p></div>
+
+<div class="invest-intro">
+<h2>Nos produits d'investissement</h2>
+<p>Découvrez les produits disponibles dans la catégorie M1. Les autres catégories seront ajoutées prochainement.</p>
+</div>
+
+<div class="product-tabs">
+<button class="product-tab active" onclick="showProductCategory('M1',this)">M1</button>
+<button class="product-tab" onclick="showProductCategory('O',this)">O</button>
+<button class="product-tab" onclick="showProductCategory('P',this)">P</button>
+<button class="product-tab" onclick="showProductCategory('A2',this)">A2</button>
+</div>
+
+<div id="M1Products" class="product-list">
+
+<div class="product-card">
+<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 1 - fruits tropicaux">
+<div class="product-content">
+<h3 class="product-name">Mangoustan-1</h3>
+<div class="product-price">15 500 CDF</div>
+<div class="product-details">
+<div class="product-detail"><span>Revenu quotidien</span><strong>1 000 CDF</strong></div>
+<div class="product-detail"><span>Produit limité</span><strong>1 fois</strong></div>
+<div class="product-detail"><span>Période de revenu</span><strong>30 jours</strong></div>
+<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
+</div>
+<div class="product-total"><span>Total des revenus</span><strong>30 000 CDF</strong></div>
+<button class="buy-button" onclick="buyProduct('Mangoustan-1','15 500 CDF')">Acheter</button>
+</div>
+</div>
+
+<div class="product-card">
+<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 2 - fruits tropicaux">
+<div class="product-content">
+<h3 class="product-name">Mangoustan-2</h3>
+<div class="product-price">61 000 CDF</div>
+<div class="product-details">
+<div class="product-detail"><span>Revenu quotidien</span><strong>3 100 CDF</strong></div>
+<div class="product-detail"><span>Produit limité</span><strong>2 fois</strong></div>
+<div class="product-detail"><span>Période de revenu</span><strong>42 jours</strong></div>
+<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
+</div>
+<div class="product-total"><span>Total des revenus</span><strong>130 200 CDF</strong></div>
+<button class="buy-button" onclick="buyProduct('Mangoustan-2','61 000 CDF')">Acheter</button>
+</div>
+</div>
+
+<div class="product-card">
+<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 3 - fruits tropicaux">
+<div class="product-content">
+<h3 class="product-name">Mangoustan-3</h3>
+<div class="product-price">120 000 CDF</div>
+<div class="product-details">
+<div class="product-detail"><span>Revenu quotidien</span><strong>6 300 CDF</strong></div>
+<div class="product-detail"><span>Produit limité</span><strong>3 fois</strong></div>
+<div class="product-detail"><span>Période de revenu</span><strong>42 jours</strong></div>
+<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
+</div>
+<div class="product-total"><span>Total des revenus</span><strong>264 600 CDF</strong></div>
+<button class="buy-button" onclick="buyProduct('Mangoustan-3','120 000 CDF')">Acheter</button>
+</div>
+</div>
+
+<div class="product-card">
+<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 4 - fruits tropicaux">
+<div class="product-content">
+<h3 class="product-name">Mangoustan-4</h3>
+<div class="product-price">250 000 CDF</div>
+<div class="product-details">
+<div class="product-detail"><span>Revenu quotidien</span><strong>14 000 CDF</strong></div>
+<div class="product-detail"><span>Produit limité</span><strong>3 fois</strong></div>
+<div class="product-detail"><span>Période de revenu</span><strong>43 jours</strong></div>
+<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
+</div>
+<div class="product-total"><span>Total des revenus</span><strong>602 000 CDF</strong></div>
+<button class="buy-button" onclick="buyProduct('Mangoustan-4','250 000 CDF')">Acheter</button>
+</div>
+</div>
+
+<div class="product-card">
+<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 5 - fruits tropicaux">
+<div class="product-content">
+<h3 class="product-name">Mangoustan-5</h3>
+<div class="product-price">500 000 CDF</div>
+<div class="product-details">
+<div class="product-detail"><span>Revenu quotidien</span><strong>28 700 CDF</strong></div>
+<div class="product-detail"><span>Produit limité</span><strong>4 fois</strong></div>
+<div class="product-detail"><span>Période de revenu</span><strong>45 jours</strong></div>
+<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
+</div>
+<div class="product-total"><span>Total des revenus</span><strong>1 291 500 CDF</strong></div>
+<button class="buy-button" onclick="buyProduct('Mangoustan-5','500 000 CDF')">Acheter</button>
+</div>
+</div>
+
+<div class="product-card">
+<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 6 - fruits tropicaux">
+<div class="product-content">
+<h3 class="product-name">Mangoustan-6</h3>
+<div class="product-price">1 000 000 CDF</div>
+<div class="product-details">
+<div class="product-detail"><span>Revenu quotidien</span><strong>57 000 CDF</strong></div>
+<div class="product-detail"><span>Produit limité</span><strong>4 fois</strong></div>
+<div class="product-detail"><span>Période de revenu</span><strong>50 jours</strong></div>
+<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
+</div>
+<div class="product-total"><span>Total des revenus</span><strong>2 850 000 CDF</strong></div>
+<button class="buy-button" onclick="buyProduct('Mangoustan-6','1 000 000 CDF')">Acheter</button>
+</div>
+</div>
+
+<div class="product-card">
+<img class="product-photo" src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=1000&q=85" alt="Mangoustan 7 - fruits tropicaux">
+<div class="product-content">
+<h3 class="product-name">Mangoustan-7</h3>
+<div class="product-price">2 500 000 CDF</div>
+<div class="product-details">
+<div class="product-detail"><span>Revenu quotidien</span><strong>86 000 CDF</strong></div>
+<div class="product-detail"><span>Produit limité</span><strong>4 fois</strong></div>
+<div class="product-detail"><span>Période de revenu</span><strong>50 jours</strong></div>
+<div class="product-detail"><span>Type de produit</span><strong>M1</strong></div>
+</div>
+<div class="product-total"><span>Total des revenus</span><strong>4 300 000 CDF</strong></div>
+<button class="buy-button" onclick="buyProduct('Mangoustan-7','2 500 000 CDF')">Acheter</button>
+</div>
+</div>
+
+</div>
+
+<div id="otherProducts" class="product-coming">
+<strong>Catégorie en préparation</strong>
+Les produits de cette catégorie seront ajoutés prochainement.
+</div>
+
 </section>
 
 <section id="servicePage" class="page">
@@ -358,7 +488,7 @@ header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:fl
 
 <h2 class="section-title">Mon espace personnel</h2>
 
-<div class="menu-item" onclick="openMenu('products')"><div class="menu-left"><div class="menu-icon">▣</div>Mes produits</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="navigate('investPage',document.querySelectorAll('.nav-item')[1])"><div class="menu-left"><div class="menu-icon">▣</div>Mes produits</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('coupons')"><div class="menu-left"><div class="menu-icon">🎁</div>Mes coupons</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('finance')"><div class="menu-left"><div class="menu-icon">⇄</div>Détails du financement</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="navigate('teamPage',document.querySelectorAll('.nav-item')[3]);loadTeam();"><div class="menu-left"><div class="menu-icon">👥</div>Mon équipe</div><span class="arrow">›</span></div>
@@ -395,11 +525,11 @@ const supabaseClient=window.supabase.createClient(
 SUPABASE_URL,
 SUPABASE_KEY,
 {
-    auth:{
-        persistSession:true,
-        autoRefreshToken:true,
-        detectSessionInUrl:true
-    }
+auth:{
+persistSession:true,
+autoRefreshToken:true,
+detectSessionInUrl:true
+}
 }
 );
 
@@ -410,549 +540,547 @@ let currentSlide=0;
 let previousPage='mePage';
 let isLoadingApplication=false;
 
-/* PARRAINAGE DEPUIS URL */
+/* PARRAINAGE */
 function getReferralFromURL(){
-    const params=new URLSearchParams(window.location.search);
-    return (params.get('ref')||'').trim().toUpperCase();
+const params=new URLSearchParams(window.location.search);
+return (params.get('ref')||'').trim().toUpperCase();
 }
 
 function initializeReferralCode(){
-    const referral=getReferralFromURL();
-    const input=document.getElementById('referralCode');
+const referral=getReferralFromURL();
+const input=document.getElementById('referralCode');
 
-    if(input && referral){
-        input.value=referral;
-        input.readOnly=true;
-        showAuth('register');
-    }
+if(input&&referral){
+input.value=referral;
+input.readOnly=true;
+showAuth('register');
+}
 }
 
 /* TELEPHONE */
 function normalizePhone(value){
-    let number=value.replace(/\D/g,'');
+let number=value.replace(/\D/g,'');
 
-    if(number.startsWith('243')){
-        number=number.substring(3);
-    }
+if(number.startsWith('243')){
+number=number.substring(3);
+}
 
-    if(number.startsWith('0')){
-        number=number.substring(1);
-    }
+if(number.startsWith('0')){
+number=number.substring(1);
+}
 
-    return '+243'+number;
+return '+243'+number;
 }
 
 function validPhone(phone){
-    return /^\+243[0-9]{9}$/.test(phone);
+return /^\+243[0-9]{9}$/.test(phone);
 }
 
 function showMessage(message,type){
-    const box=document.getElementById('authMessage');
-    box.textContent=message;
-    box.className='auth-message '+type;
+const box=document.getElementById('authMessage');
+box.textContent=message;
+box.className='auth-message '+type;
 }
 
 function setLoading(button,state){
-    button.disabled=state;
+button.disabled=state;
 
-    if(state){
-        button.dataset.original=button.textContent;
-        button.textContent='Patientez...';
-    }else{
-        button.textContent=button.dataset.original||'Valider';
-    }
+if(state){
+button.dataset.original=button.textContent;
+button.textContent='Patientez...';
+}else{
+button.textContent=button.dataset.original||'Valider';
+}
 }
 
 function sleep(ms){
-    return new Promise(resolve=>setTimeout(resolve,ms));
+return new Promise(resolve=>setTimeout(resolve,ms));
 }
 
-/* ECRAN DE CONNEXION 3 SECONDES */
+/* CONNEXION */
 async function showConnectionLoading(){
-    const screen=document.getElementById('connectionScreen');
-    const title=document.getElementById('connectionTitle');
-    const description=document.getElementById('connectionDescription');
-    const loader=document.getElementById('connectionLoader');
+const screen=document.getElementById('connectionScreen');
+const title=document.getElementById('connectionTitle');
+const description=document.getElementById('connectionDescription');
+const loader=document.getElementById('connectionLoader');
 
-    screen.style.display='flex';
-    loader.style.display='block';
-    title.textContent='Connexion en cours...';
-    description.textContent='Nous préparons votre espace AIGOLCI. Veuillez patienter.';
+screen.style.display='flex';
+loader.style.display='block';
+title.textContent='Connexion en cours...';
+description.textContent='Nous préparons votre espace AIGOLCI. Veuillez patienter.';
 
-    await sleep(3000);
+await sleep(3000);
 
-    title.textContent='Connexion réussie !';
-    description.textContent='Votre espace AIGOLCI est prêt.';
-    loader.style.display='none';
+title.textContent='Connexion réussie !';
+description.textContent='Votre espace AIGOLCI est prêt.';
+loader.style.display='none';
 
-    await sleep(500);
-
-    screen.style.display='none';
+await sleep(500);
+screen.style.display='none';
 }
 
 function showSuccessToast(){
-    const toast=document.getElementById('successToast');
-    toast.style.display='block';
+const toast=document.getElementById('successToast');
+toast.style.display='block';
 
-    setTimeout(()=>{
-        toast.style.display='none';
-    },3500);
+setTimeout(()=>{
+toast.style.display='none';
+},3500);
 }
 
 /* AUTHENTIFICATION */
 function showAuth(type){
-    document.getElementById('loginForm').style.display=
-        type==='login'?'block':'none';
+document.getElementById('loginForm').style.display=type==='login'?'block':'none';
+document.getElementById('registerForm').style.display=type==='register'?'block':'none';
 
-    document.getElementById('registerForm').style.display=
-        type==='register'?'block':'none';
+document.getElementById('tabLogin').classList.toggle('selected',type==='login');
+document.getElementById('tabRegister').classList.toggle('selected',type==='register');
 
-    document.getElementById('tabLogin').classList.toggle(
-        'selected',type==='login'
-    );
-
-    document.getElementById('tabRegister').classList.toggle(
-        'selected',type==='register'
-    );
-
-    showMessage('','');
+showMessage('','');
 }
 
 /* INSCRIPTION */
 document.getElementById('registerForm').addEventListener('submit',async function(e){
-    e.preventDefault();
+e.preventDefault();
 
-    const button=this.querySelector('button');
+const button=this.querySelector('button');
+const phone=normalizePhone(document.getElementById('registerPhone').value);
+const password=document.getElementById('registerPassword').value;
+const confirm=document.getElementById('confirmPassword').value;
+const referral=document.getElementById('referralCode').value.trim().toUpperCase();
 
-    const phone=normalizePhone(
-        document.getElementById('registerPhone').value
-    );
+if(!validPhone(phone)){
+showMessage('Numéro congolais invalide.','error');
+return;
+}
 
-    const password=document.getElementById('registerPassword').value;
-    const confirm=document.getElementById('confirmPassword').value;
-    const referral=document.getElementById('referralCode').value.trim().toUpperCase();
+if(!/^[0-9]{6}$/.test(password)){
+showMessage('Le code doit contenir exactement 6 chiffres.','error');
+return;
+}
 
-    if(!validPhone(phone)){
-        showMessage('Numéro congolais invalide.','error');
-        return;
-    }
+if(password!==confirm){
+showMessage('Les deux codes ne correspondent pas.','error');
+return;
+}
 
-    if(!/^[0-9]{6}$/.test(password)){
-        showMessage('Le code doit contenir exactement 6 chiffres.','error');
-        return;
-    }
+setLoading(button,true);
 
-    if(password!==confirm){
-        showMessage('Les deux codes ne correspondent pas.','error');
-        return;
-    }
+try{
+const {data,error}=await supabaseClient.auth.signUp({
+phone:phone,
+password:password,
+options:{
+data:{
+full_name:'Membre',
+phone:phone,
+referral_code:referral||null
+}
+}
+});
 
-    setLoading(button,true);
+if(error)throw error;
 
-    try{
-        const {data,error}=await supabaseClient.auth.signUp({
-            phone:phone,
-            password:password,
-            options:{
-                data:{
-                    full_name:'Membre',
-                    phone:phone,
-                    referral_code:referral||null
-                }
-            }
-        });
+let session=data.session;
 
-        if(error)throw error;
+if(!session){
+const result=await supabaseClient.auth.signInWithPassword({
+phone:phone,
+password:password
+});
 
-        let session=data.session;
+if(result.error){
+throw new Error('Compte créé, mais Supabase demande une confirmation téléphonique. Vérifiez les paramètres de confirmation du téléphone dans Supabase Authentication.');
+}
 
-        /*
-          Si Supabase exige une confirmation téléphonique,
-          l'inscription ne peut pas connecter le membre avant confirmation.
-        */
-        if(!session){
-            const result=await supabaseClient.auth.signInWithPassword({
-                phone:phone,
-                password:password
-            });
+session=result.data.session;
+}
 
-            if(result.error){
-                throw new Error(
-                    'Compte créé, mais Supabase demande une confirmation téléphonique. Désactivez la confirmation du téléphone dans Supabase Authentication pour permettre la connexion automatique.'
-                );
-            }
+if(!session){
+throw new Error('Aucune session active. Vérifiez les paramètres de confirmation Supabase.');
+}
 
-            session=result.data.session;
-        }
+await showConnectionLoading();
+await loadApplication(session);
+showSuccessToast();
 
-        if(!session){
-            throw new Error('Aucune session active. Vérifiez les paramètres de confirmation Supabase.');
-        }
-
-        await showConnectionLoading();
-        await loadApplication(session);
-        showSuccessToast();
-
-    }catch(error){
-        console.error('Erreur inscription AIGOLCI:',error);
-        showMessage(error.message||'Une erreur est survenue pendant l’inscription.','error');
-    }finally{
-        setLoading(button,false);
-    }
+}catch(error){
+console.error('Erreur inscription AIGOLCI:',error);
+showMessage(error.message||'Une erreur est survenue pendant l’inscription.','error');
+}finally{
+setLoading(button,false);
+}
 });
 
 /* CONNEXION */
 document.getElementById('loginForm').addEventListener('submit',async function(e){
-    e.preventDefault();
+e.preventDefault();
 
-    const button=this.querySelector('button');
+const button=this.querySelector('button');
+const phone=normalizePhone(document.getElementById('loginPhone').value);
+const password=document.getElementById('loginPassword').value;
 
-    const phone=normalizePhone(
-        document.getElementById('loginPhone').value
-    );
+if(!validPhone(phone)){
+showMessage('Numéro de téléphone invalide.','error');
+return;
+}
 
-    const password=document.getElementById('loginPassword').value;
+if(!/^[0-9]{6}$/.test(password)){
+showMessage('Le code doit contenir 6 chiffres.','error');
+return;
+}
 
-    if(!validPhone(phone)){
-        showMessage('Numéro de téléphone invalide.','error');
-        return;
-    }
+setLoading(button,true);
 
-    if(!/^[0-9]{6}$/.test(password)){
-        showMessage('Le code doit contenir 6 chiffres.','error');
-        return;
-    }
+try{
+const {data,error}=await supabaseClient.auth.signInWithPassword({
+phone:phone,
+password:password
+});
 
-    setLoading(button,true);
+if(error)throw error;
 
-    try{
-        const {data,error}=await supabaseClient.auth.signInWithPassword({
-            phone:phone,
-            password:password
-        });
+await showConnectionLoading();
+await loadApplication(data.session);
+showSuccessToast();
 
-        if(error)throw error;
-
-        await showConnectionLoading();
-        await loadApplication(data.session);
-        showSuccessToast();
-
-    }catch(error){
-        console.error('Erreur connexion AIGOLCI:',error);
-        showMessage(error.message,'error');
-    }finally{
-        setLoading(button,false);
-    }
+}catch(error){
+console.error('Erreur connexion AIGOLCI:',error);
+showMessage(error.message,'error');
+}finally{
+setLoading(button,false);
+}
 });
 
 /* PROFIL */
 async function loadMyProfile(){
-    if(!currentUser)return null;
+if(!currentUser)return null;
 
-    const {data,error}=await supabaseClient
-        .from('profiles')
-        .select('id,full_name,phone,member_code,referral_code,referred_by,created_at')
-        .eq('id',currentUser.id)
-        .maybeSingle();
+const {data,error}=await supabaseClient
+.from('profiles')
+.select('id,full_name,phone,member_code,referral_code,referred_by,created_at')
+.eq('id',currentUser.id)
+.maybeSingle();
 
-    if(error){
-        console.error('Erreur profil AIGOLCI:',error);
-        throw error;
-    }
+if(error){
+console.error('Erreur profil AIGOLCI:',error);
+throw error;
+}
 
-    if(!data){
-        throw new Error('Votre profil AIGOLCI est introuvable dans la table profiles.');
-    }
+if(!data){
+throw new Error('Votre profil AIGOLCI est introuvable dans la table profiles.');
+}
 
-    currentProfile=data;
-    return data;
+currentProfile=data;
+return data;
 }
 
 /* LIEN PARRAINAGE */
 function displayReferralLink(){
-    const box=document.getElementById('myReferralLink');
-    if(!box)return;
+const box=document.getElementById('myReferralLink');
+if(!box)return;
 
-    if(!currentProfile || !currentProfile.referral_code){
-        box.textContent='Votre code de parrainage est indisponible.';
-        currentReferralLink='';
-        return;
-    }
+if(!currentProfile||!currentProfile.referral_code){
+box.textContent='Votre code de parrainage est indisponible.';
+currentReferralLink='';
+return;
+}
 
-    currentReferralLink=
-        window.location.origin+
-        '/?ref='+
-        encodeURIComponent(currentProfile.referral_code);
-
-    box.textContent=currentReferralLink;
+currentReferralLink=window.location.origin+'/?ref='+encodeURIComponent(currentProfile.referral_code);
+box.textContent=currentReferralLink;
 }
 
 async function copyReferralLink(){
-    const message=document.getElementById('copyMessage');
+const message=document.getElementById('copyMessage');
 
-    if(!currentReferralLink){
-        message.textContent='Votre lien de parrainage est indisponible.';
-        message.style.color='#d32f2f';
-        return;
-    }
+if(!currentReferralLink){
+message.textContent='Votre lien de parrainage est indisponible.';
+message.style.color='#d32f2f';
+return;
+}
 
-    try{
-        if(navigator.clipboard && window.isSecureContext){
-            await navigator.clipboard.writeText(currentReferralLink);
-        }else{
-            const textarea=document.createElement('textarea');
-            textarea.value=currentReferralLink;
-            textarea.style.position='fixed';
-            textarea.style.opacity='0';
-            document.body.appendChild(textarea);
-            textarea.select();
+try{
+if(navigator.clipboard&&window.isSecureContext){
+await navigator.clipboard.writeText(currentReferralLink);
+}else{
+const textarea=document.createElement('textarea');
+textarea.value=currentReferralLink;
+textarea.style.position='fixed';
+textarea.style.opacity='0';
+document.body.appendChild(textarea);
+textarea.select();
 
-            const copied=document.execCommand('copy');
-            textarea.remove();
+const copied=document.execCommand('copy');
+textarea.remove();
 
-            if(!copied)throw new Error('Copie impossible');
-        }
+if(!copied)throw new Error('Copie impossible');
+}
 
-        message.textContent='Lien copié avec succès ! Partagez-le avec vos amis.';
-        message.style.color='#159d38';
+message.textContent='Lien copié avec succès ! Partagez-le avec vos amis.';
+message.style.color='#159d38';
 
-    }catch(error){
-        message.textContent='Copiez manuellement le lien affiché ci-dessus.';
-        message.style.color='#d32f2f';
-    }
+}catch(error){
+message.textContent='Copiez manuellement le lien affiché ci-dessus.';
+message.style.color='#d32f2f';
+}
 }
 
 /* EQUIPE */
 function maskMemberCode(code){
-    if(!code)return 'Membre';
-    return 'Membre '+String(code).slice(-4);
+if(!code)return 'Membre';
+return 'Membre '+String(code).slice(-4);
 }
 
 function formatTeamDate(date){
-    if(!date)return 'Date non disponible';
+if(!date)return 'Date non disponible';
 
-    const parsed=new Date(date);
+const parsed=new Date(date);
 
-    if(Number.isNaN(parsed.getTime())){
-        return 'Date non disponible';
-    }
+if(Number.isNaN(parsed.getTime())){
+return 'Date non disponible';
+}
 
-    return parsed.toLocaleDateString('fr-FR');
+return parsed.toLocaleDateString('fr-FR');
 }
 
 async function loadTeam(){
-    const list=document.getElementById('teamList');
-    if(!list)return;
+const list=document.getElementById('teamList');
+if(!list)return;
 
-    if(!currentUser){
-        list.innerHTML='<div class="team-message">Connectez-vous pour consulter votre équipe.</div>';
-        return;
-    }
-
-    list.innerHTML='<div class="team-message">Chargement de votre équipe...</div>';
-
-    try{
-        const {data,error}=await supabaseClient.rpc('get_aigolci_team');
-
-        if(error)throw error;
-
-        const members=Array.isArray(data)?data:[];
-        const counts={1:0,2:0,3:0,4:0};
-
-        members.forEach(member=>{
-            const level=Number(member.niveau);
-            if(counts[level]!==undefined)counts[level]++;
-        });
-
-        document.getElementById('teamCountA').textContent=counts[1];
-        document.getElementById('teamCountB').textContent=counts[2];
-        document.getElementById('teamCountC').textContent=counts[3];
-        document.getElementById('teamCountD').textContent=counts[4];
-
-        if(members.length===0){
-            list.innerHTML='<div class="team-message">Vous n’avez pas encore de membre dans votre équipe. Partagez votre lien de parrainage pour inviter vos amis.</div>';
-            return;
-        }
-
-        list.innerHTML='';
-
-        members.forEach(member=>{
-            const level=Number(member.niveau);
-            const code=member.member_code||member.code_membre||'';
-            const date=member.created_at||member.date_inscription||null;
-
-            const item=document.createElement('div');
-            item.className='team-member';
-
-            const left=document.createElement('div');
-            const name=document.createElement('strong');
-            name.textContent=maskMemberCode(code);
-
-            const dateText=document.createElement('small');
-            dateText.textContent='Inscription : '+formatTeamDate(date);
-
-            left.appendChild(name);
-            left.appendChild(dateText);
-
-            const badge=document.createElement('span');
-            badge.className='team-level';
-
-            const levelNames={
-                1:'Niveau A',
-                2:'Niveau B',
-                3:'Niveau C',
-                4:'Niveau D'
-            };
-
-            badge.textContent=levelNames[level]||'Équipe';
-
-            item.appendChild(left);
-            item.appendChild(badge);
-            list.appendChild(item);
-        });
-
-    }catch(error){
-        console.error('Erreur chargement équipe:',error);
-        list.innerHTML='<div class="team-message">Impossible de charger votre équipe : '+escapeHTML(error.message)+'</div>';
-    }
+if(!currentUser){
+list.innerHTML='<div class="team-message">Connectez-vous pour consulter votre équipe.</div>';
+return;
 }
 
-/* SECURISER AFFICHAGE ERREURS */
+list.innerHTML='<div class="team-message">Chargement de votre équipe...</div>';
+
+try{
+const {data,error}=await supabaseClient.rpc('get_aigolci_team');
+
+if(error)throw error;
+
+const members=Array.isArray(data)?data:[];
+const counts={1:0,2:0,3:0,4:0};
+
+members.forEach(member=>{
+const level=Number(member.niveau);
+if(counts[level]!==undefined)counts[level]++;
+});
+
+document.getElementById('teamCountA').textContent=counts[1];
+document.getElementById('teamCountB').textContent=counts[2];
+document.getElementById('teamCountC').textContent=counts[3];
+document.getElementById('teamCountD').textContent=counts[4];
+
+if(members.length===0){
+list.innerHTML='<div class="team-message">Vous n’avez pas encore de membre dans votre équipe. Partagez votre lien de parrainage pour inviter vos amis.</div>';
+return;
+}
+
+list.innerHTML='';
+
+members.forEach(member=>{
+const level=Number(member.niveau);
+const code=member.member_code||member.code_membre||'';
+const date=member.created_at||member.date_inscription||null;
+
+const item=document.createElement('div');
+item.className='team-member';
+
+const left=document.createElement('div');
+const name=document.createElement('strong');
+name.textContent=maskMemberCode(code);
+
+const dateText=document.createElement('small');
+dateText.textContent='Inscription : '+formatTeamDate(date);
+
+left.appendChild(name);
+left.appendChild(dateText);
+
+const badge=document.createElement('span');
+badge.className='team-level';
+
+const levelNames={1:'Niveau A',2:'Niveau B',3:'Niveau C',4:'Niveau D'};
+badge.textContent=levelNames[level]||'Équipe';
+
+item.appendChild(left);
+item.appendChild(badge);
+list.appendChild(item);
+});
+
+}catch(error){
+console.error('Erreur chargement équipe:',error);
+list.innerHTML='<div class="team-message">Impossible de charger votre équipe : '+escapeHTML(error.message)+'</div>';
+}
+}
+
+/* SECURISER AFFICHAGE */
 function escapeHTML(value){
-    return String(value)
-        .replace(/&/g,'&amp;')
-        .replace(/</g,'&lt;')
-        .replace(/>/g,'&gt;')
-        .replace(/"/g,'&quot;')
-        .replace(/'/g,'&#039;');
+return String(value)
+.replace(/&/g,'&amp;')
+.replace(/</g,'&lt;')
+.replace(/>/g,'&gt;')
+.replace(/"/g,'&quot;')
+.replace(/'/g,'&#039;');
 }
 
 /* APPLICATION */
 async function loadApplication(session){
-    if(!session){
-        showAuthScreen();
-        return;
-    }
+if(!session){
+showAuthScreen();
+return;
+}
 
-    if(isLoadingApplication)return;
-    isLoadingApplication=true;
+if(isLoadingApplication)return;
+isLoadingApplication=true;
 
-    try{
-        currentUser=session.user;
+try{
+currentUser=session.user;
 
-        document.getElementById('loading').style.display='none';
-        document.getElementById('auth').style.display='none';
-        document.getElementById('app').style.display='block';
+document.getElementById('loading').style.display='none';
+document.getElementById('auth').style.display='none';
+document.getElementById('app').style.display='block';
 
-        document.getElementById('memberPhone').textContent=
-            session.user.phone||'Mon compte';
+document.getElementById('memberPhone').textContent=session.user.phone||'Mon compte';
 
-        try{
-            await loadMyProfile();
-            displayReferralLink();
-        }catch(error){
-            console.error(error);
-            const box=document.getElementById('myReferralLink');
-            if(box)box.textContent=error.message;
-        }
+try{
+await loadMyProfile();
+displayReferralLink();
+}catch(error){
+console.error(error);
+const box=document.getElementById('myReferralLink');
+if(box)box.textContent=error.message;
+}
 
-        navigate('homePage',document.querySelector('.nav-item'));
+navigate('homePage',document.querySelector('.nav-item'));
 
-    }finally{
-        isLoadingApplication=false;
-    }
+}finally{
+isLoadingApplication=false;
+}
 }
 
 /* ECRAN AUTHENTIFICATION */
 function showAuthScreen(){
-    currentUser=null;
-    currentProfile=null;
-    currentReferralLink='';
+currentUser=null;
+currentProfile=null;
+currentReferralLink='';
 
-    document.getElementById('loading').style.display='none';
-    document.getElementById('app').style.display='none';
-    document.getElementById('auth').style.display='block';
+document.getElementById('loading').style.display='none';
+document.getElementById('app').style.display='none';
+document.getElementById('auth').style.display='block';
 
-    initializeReferralCode();
+initializeReferralCode();
 }
 
 /* NAVIGATION */
 function navigate(page,element){
-    document.querySelectorAll('.page').forEach(p=>{
-        p.classList.remove('active');
-    });
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
 
-    document.getElementById(page).classList.add('active');
+document.getElementById(page).classList.add('active');
 
-    document.querySelectorAll('.nav-item').forEach(n=>{
-        n.classList.remove('active');
-    });
+document.querySelectorAll('.nav-item').forEach(n=>{
+n.classList.remove('active');
+});
 
-    if(element)element.classList.add('active');
+if(element)element.classList.add('active');
 
-    window.scrollTo(0,0);
+window.scrollTo(0,0);
+}
+
+/* CATEGORIES DES PRODUITS */
+function showProductCategory(category,button){
+document.querySelectorAll('.product-tab').forEach(tab=>{
+tab.classList.remove('active');
+});
+
+button.classList.add('active');
+
+const products=document.getElementById('M1Products');
+const coming=document.getElementById('otherProducts');
+
+if(category==='M1'){
+products.style.display='flex';
+coming.style.display='none';
+}else{
+products.style.display='none';
+coming.style.display='block';
+}
+}
+
+/* BOUTON ACHETER */
+function buyProduct(name,price){
+alert(
+'Produit : '+name+
+'\nPrix : '+price+
+'\n\nLe système de paiement et de validation des achats doit encore être configuré. Aucun montant ne sera débité pour le moment.'
+);
 }
 
 /* MENUS */
 const menuNames={
-    products:'Mes produits',
-    coupons:'Mes coupons',
-    finance:'Détails du financement',
-    team:'Mon équipe',
-    withdraw:'Retrait',
-    password:'Mot de passe de connexion',
-    wallet:'Mon compte portefeuille',
-    support:'Service en ligne',
-    recharge:'Recharge',
-    referral:'Référencement',
-    agent:'Agent VIP'
+products:'Mes produits',
+coupons:'Mes coupons',
+finance:'Détails du financement',
+team:'Mon équipe',
+withdraw:'Retrait',
+password:'Mot de passe de connexion',
+wallet:'Mon compte portefeuille',
+support:'Service en ligne',
+recharge:'Recharge',
+referral:'Référencement',
+agent:'Agent VIP'
 };
 
 function openMenu(name){
-    if(name==='team'){
-        navigate('teamPage',document.querySelectorAll('.nav-item')[3]);
-        loadTeam();
-        return;
-    }
+if(name==='team'){
+navigate('teamPage',document.querySelectorAll('.nav-item')[3]);
+loadTeam();
+return;
+}
 
-    previousPage=document.querySelector('.page.active')?.id||'mePage';
+if(name==='products'){
+navigate('investPage',document.querySelectorAll('.nav-item')[1]);
+return;
+}
 
-    document.getElementById('subTitle').textContent=
-        menuNames[name]||'AIGOLCI';
+previousPage=document.querySelector('.page.active')?.id||'mePage';
 
-    document.getElementById('subContent').textContent=
-        'Cette fonctionnalité sera développée dans la prochaine étape de configuration AIGOLCI.';
+document.getElementById('subTitle').textContent=menuNames[name]||'AIGOLCI';
 
-    document.querySelectorAll('.page').forEach(p=>{
-        p.classList.remove('active');
-    });
+document.getElementById('subContent').textContent='Cette fonctionnalité sera développée dans la prochaine étape de configuration AIGOLCI.';
 
-    document.getElementById('subPage').classList.add('active');
-    window.scrollTo(0,0);
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
+
+document.getElementById('subPage').classList.add('active');
+window.scrollTo(0,0);
 }
 
 function goBack(){
-    document.querySelectorAll('.page').forEach(p=>{
-        p.classList.remove('active');
-    });
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
 
-    document.getElementById(previousPage).classList.add('active');
-    window.scrollTo(0,0);
+document.getElementById(previousPage).classList.add('active');
+window.scrollTo(0,0);
 }
 
 /* DECONNEXION */
 async function logout(){
-    if(!confirm('Voulez-vous vraiment vous déconnecter ?'))return;
+if(!confirm('Voulez-vous vraiment vous déconnecter ?'))return;
 
-    const {error}=await supabaseClient.auth.signOut();
+const {error}=await supabaseClient.auth.signOut();
 
-    if(error){
-        alert(error.message);
-        return;
-    }
+if(error){
+alert(error.message);
+return;
+}
 
-    showAuthScreen();
-    showAuth('login');
+showAuthScreen();
+showAuth('login');
 }
 
 /* CARROUSEL */
@@ -960,53 +1088,52 @@ const track=document.getElementById('carouselTrack');
 const dots=document.querySelectorAll('#carouselDots span');
 
 function showSlide(index){
-    currentSlide=index;
-    track.style.transform=`translateX(-${index*100}%)`;
+currentSlide=index;
+track.style.transform=`translateX(-${index*100}%)`;
 
-    dots.forEach((dot,i)=>{
-        dot.classList.toggle('active',i===index);
-    });
+dots.forEach((dot,i)=>{
+dot.classList.toggle('active',i===index);
+});
 }
 
 function nextSlide(){
-    currentSlide=(currentSlide+1)%6;
-    showSlide(currentSlide);
+currentSlide=(currentSlide+1)%6;
+showSlide(currentSlide);
 }
 
 setInterval(nextSlide,3500);
 
 dots.forEach((dot,index)=>{
-    dot.addEventListener('click',()=>{
-        showSlide(index);
-    });
+dot.addEventListener('click',()=>{
+showSlide(index);
+});
 });
 
 /* SESSION AUTOMATIQUE */
 async function initializeApp(){
-    initializeReferralCode();
+initializeReferralCode();
 
-    try{
-        const {data,error}=await supabaseClient.auth.getSession();
+try{
+const {data,error}=await supabaseClient.auth.getSession();
 
-        if(error)throw error;
+if(error)throw error;
 
-        if(data.session){
-            await loadApplication(data.session);
-        }else{
-            showAuthScreen();
-        }
+if(data.session){
+await loadApplication(data.session);
+}else{
+showAuthScreen();
+}
 
-    }catch(error){
-        document.getElementById('loading').textContent=
-            'Erreur de connexion : '+error.message;
-    }
+}catch(error){
+document.getElementById('loading').textContent='Erreur de connexion : '+error.message;
+}
 }
 
 /* ECOUTE SESSION */
 supabaseClient.auth.onAuthStateChange((event,session)=>{
-    if(event==='SIGNED_OUT'){
-        showAuthScreen();
-    }
+if(event==='SIGNED_OUT'){
+showAuthScreen();
+}
 });
 
 /* DEMARRAGE */
