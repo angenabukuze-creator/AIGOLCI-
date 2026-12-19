@@ -351,19 +351,6 @@ margin-bottom:12px
 }
 .home-information h2{color:var(--navy);margin-bottom:9px;font-size:17px}
 .home-information p{font-size:13px;line-height:1.7;color:#444;white-space:pre-line}
-.deposit-notice{
-background:#fff;
-border:1px solid #800020;
-border-left:5px solid #800020;
-border-radius:10px;
-padding:14px;
-margin:12px 0 18px;
-color:#800020;
-font-weight:bold;
-font-size:13px;
-line-height:1.7;
-box-shadow:var(--shadow)
-}
 .invest-intro{
 background:white;
 padding:15px;
@@ -651,7 +638,6 @@ font-size:13px;
 line-height:1.6;
 overflow-wrap:anywhere
 }
-.info-box strong{color:var(--navy)}
 .amount-note{font-size:12px;color:#666;line-height:1.5;margin:7px 0}
 .readonly-field{background:#f1f2f3!important;color:#555!important}
 .locked-label{
@@ -920,10 +906,6 @@ Le bonus est crédité uniquement par le système sécurisé après création et
 <div class="action-card withdraw" onclick="openMenu('withdraw')">
 <div class="action-icon">↧</div><strong>Retrait</strong>
 </div>
-</div>
-
-<div class="deposit-notice">
-Dépôt minimum : 15 500 FC. Le portefeuille ne sera crédité qu'après vérification réelle et validation de votre dépôt par l'équipe.
 </div>
 
 <h2 class="section-title">Nos services</h2>
@@ -1304,6 +1286,7 @@ let currentSlide=0;
 let previousPage='mePage';
 let currentPaymentMode='mobile';
 let currentPaymentMethod='';
+let paymentCoordinatesCopied=false;
 let withdrawalAccounts=[];
 let adminData={members:[],products:[],transactions:[]};
 
@@ -2157,20 +2140,47 @@ Adresse de réception :<br>
 function renderRecharge(){
 const content=document.getElementById('subContent');
 
+paymentCoordinatesCopied=false;
+currentPaymentMethod='';
+
 content.innerHTML=`
 <h3>Choisissez votre mode de paiement</h3>
 <div class="payment-choice">
 <button class="payment-option active" id="mobileOption" onclick="selectPaymentMode('mobile')">GOLD'S-1<br>MOBILE MONEY</button>
 <button class="payment-option" id="cryptoOption" onclick="selectPaymentMode('crypto')">GOLD'S-2<br>CRYPTO-MONNAIE</button>
 </div>
+
 <div id="paymentMethods" class="payment-list"></div>
-<div id="paymentInstructions" class="info-box">Sélectionnez un moyen de paiement.</div>
-<div class="field"><label>Montant à recharger (FC)</label><input id="rechargeAmount" type="number" min="15500" step="1" placeholder="Minimum 15500 FC"></div>
-<p class="amount-note">Dépôt minimum : 15 500 FC. Le portefeuille ne sera crédité qu'après vérification réelle et validation de votre dépôt par l'équipe.</p>
-<div class="field"><label>Référence de transaction</label><input id="rechargeReference" type="text" maxlength="160" placeholder="ID ou référence du paiement"></div>
-<div class="field"><label>Preuve de paiement (lien facultatif)</label><input id="rechargeProof" type="url" maxlength="500" placeholder="Lien de votre preuve de paiement"></div>
+
+<div id="paymentInstructions" class="info-box">
+Sélectionnez un moyen de paiement pour afficher les coordonnées.
+</div>
+
+<div id="paymentCopyMessage" class="auth-message"></div>
+
+<div id="rechargeFields" style="display:none">
+<hr style="border:0;border-top:1px solid #eee;margin:16px 0">
+
+<h3>Informations de votre transfert</h3>
+
+<div class="field">
+<label>Montant à recharger (FC)</label>
+<input id="rechargeAmount" type="number" min="15500" step="1" placeholder="Saisir le montant" required>
+</div>
+
+<div class="field">
+<label id="senderNumberLabel">Numéro qui va envoyer l'argent</label>
+<input id="senderNumber" type="text" maxlength="100" placeholder="Numéro utilisé pour l'envoi" required>
+</div>
+
+<div class="field">
+<label>ID de transaction ou SMS reçu de l'opérateur</label>
+<textarea id="rechargeReference" maxlength="250" placeholder="Saisissez l'ID de transaction ou les informations du SMS reçu" required></textarea>
+</div>
+
 <button class="main-button" onclick="submitRecharge()">Soumettre la demande</button>
-<p id="rechargeMessage" class="auth-message"></p>`;
+<p id="rechargeMessage" class="auth-message"></p>
+</div>`;
 
 selectPaymentMode('mobile');
 }
@@ -2178,6 +2188,7 @@ selectPaymentMode('mobile');
 function selectPaymentMode(mode){
 currentPaymentMode=mode;
 currentPaymentMethod='';
+paymentCoordinatesCopied=false;
 
 document.getElementById('mobileOption').classList.toggle('active',mode==='mobile');
 document.getElementById('cryptoOption').classList.toggle('active',mode==='crypto');
@@ -2198,46 +2209,128 @@ box.appendChild(button);
 });
 
 document.getElementById('paymentInstructions').textContent='Sélectionnez un moyen de paiement pour afficher les coordonnées.';
+document.getElementById('paymentCopyMessage').textContent='';
+document.getElementById('rechargeFields').style.display='none';
 }
 
 function selectPaymentMethod(method,button){
 currentPaymentMethod=method;
+paymentCoordinatesCopied=false;
 
 document.querySelectorAll('.payment-method').forEach(b=>b.classList.remove('active'));
 button.classList.add('active');
 
-document.getElementById('paymentInstructions').innerHTML=getPaymentInformation(method);
+document.getElementById('paymentInstructions').innerHTML=
+getPaymentInformation(method)+
+'<button type="button" class="copy-button" onclick="copyPaymentCoordinates()">Copier le numéro / l’adresse de paiement</button>';
+
+document.getElementById('paymentCopyMessage').textContent='';
+document.getElementById('rechargeFields').style.display='none';
+}
+
+async function copyPaymentCoordinates(){
+const message=document.getElementById('paymentCopyMessage');
+const item=paymentMethods[currentPaymentMethod];
+
+if(!item){
+message.textContent='Choisissez d’abord un moyen de paiement.';
+message.className='auth-message error';
+return;
+}
+
+let coordinates='';
+
+if(item.type==='mobile'){
+coordinates=String(publicSettings[item.numberKey]||'').trim();
+}else{
+coordinates=String(publicSettings[item.addressKey]||'').trim();
+}
+
+if(!coordinates){
+message.textContent='Les coordonnées de ce moyen de paiement ne sont pas disponibles. Contactez le service client.';
+message.className='auth-message error';
+return;
+}
+
+let copied=false;
+
+try{
+if(navigator.clipboard&&window.isSecureContext){
+await navigator.clipboard.writeText(coordinates);
+copied=true;
+}else{
+const temporary=document.createElement('textarea');
+temporary.value=coordinates;
+temporary.setAttribute('readonly','');
+temporary.style.position='fixed';
+temporary.style.opacity='0';
+temporary.style.left='-9999px';
+document.body.appendChild(temporary);
+temporary.select();
+temporary.setSelectionRange(0,temporary.value.length);
+copied=document.execCommand('copy');
+temporary.remove();
+}
+}catch(error){
+console.warn('Copie des coordonnées impossible :',error);
+}
+
+if(!copied){
+message.textContent='Copie impossible sur cet appareil. Autorisez le presse-papiers puis réessayez.';
+message.className='auth-message error';
+return;
+}
+
+paymentCoordinatesCopied=true;
+
+const senderLabel=document.getElementById('senderNumberLabel');
+const senderInput=document.getElementById('senderNumber');
+
+if(item.type==='crypto'){
+senderLabel.textContent='Adresse du portefeuille qui va envoyer les fonds';
+senderInput.placeholder='Adresse du portefeuille expéditeur';
+}else{
+senderLabel.textContent="Numéro qui va envoyer l'argent";
+senderInput.placeholder='Numéro mobile utilisé pour l’envoi';
+}
+
+document.getElementById('rechargeFields').style.display='block';
+message.textContent='Coordonnées copiées. Vous pouvez maintenant remplir les informations de votre transfert.';
+message.className='auth-message success';
 }
 
 async function submitRecharge(){
 const msg=document.getElementById('rechargeMessage');
-const amount=Number(document.getElementById('rechargeAmount').value);
-const reference=document.getElementById('rechargeReference').value.trim();
-const proof=document.getElementById('rechargeProof').value.trim();
 
-if(!currentPaymentMethod){
-msg.textContent='Sélectionnez un moyen de paiement.';
+if(!paymentCoordinatesCopied||!currentPaymentMethod){
+msg.textContent='Sélectionnez votre moyen de paiement et copiez ses coordonnées avant de continuer.';
 msg.className='auth-message error';
 return;
 }
+
+const amount=Number(document.getElementById('rechargeAmount').value);
+const sender=document.getElementById('senderNumber').value.trim();
+const transactionReference=document.getElementById('rechargeReference').value.trim();
 
 if(!Number.isSafeInteger(amount)||amount<15500){
-msg.textContent='Le dépôt minimum est de 15 500 FC.';
+msg.textContent='Montant invalide.';
 msg.className='auth-message error';
 return;
 }
 
-if(!reference){
-msg.textContent='Entrez la référence de transaction.';
+if(sender.length<6){
+msg.textContent='Renseignez le numéro ou l’adresse depuis lequel le transfert a été effectué.';
 msg.className='auth-message error';
 return;
 }
 
-if(proof&&!/^https:\/\/.+/i.test(proof)){
-msg.textContent='Le lien de preuve doit commencer par https://.';
+if(transactionReference.length<3){
+msg.textContent='Renseignez l’ID de transaction ou les informations du SMS reçu.';
 msg.className='auth-message error';
 return;
 }
+
+const reference='Expéditeur : '+sender+' | Transaction / SMS : '+transactionReference;
 
 msg.textContent='Envoi de la demande...';
 msg.className='auth-message';
@@ -2247,21 +2340,25 @@ const {data,error}=await supabaseClient.rpc('gold_submit_deposit',{
 p_amount:amount,
 p_payment_method:currentPaymentMethod,
 p_reference:reference,
-p_proof_url:proof||null
+p_proof_url:null
 });
 
 if(error)throw error;
 
-msg.textContent='Demande de dépôt envoyée. Elle sera créditée uniquement après validation réelle par l’administration.';
+msg.textContent='Demande de recharge envoyée. Elle sera traitée après vérification du paiement.';
 msg.className='auth-message success';
 
 document.getElementById('rechargeAmount').value='';
+document.getElementById('senderNumber').value='';
 document.getElementById('rechargeReference').value='';
-document.getElementById('rechargeProof').value='';
+
+paymentCoordinatesCopied=false;
+document.getElementById('rechargeFields').style.display='none';
+document.getElementById('paymentCopyMessage').textContent='Votre demande a été envoyée.';
 
 }catch(error){
 console.error(error);
-msg.textContent='Demande non envoyée : '+error.message+'. La fonction SQL sécurisée de dépôt doit être installée.';
+msg.textContent='Demande non envoyée : '+error.message;
 msg.className='auth-message error';
 }
 }
