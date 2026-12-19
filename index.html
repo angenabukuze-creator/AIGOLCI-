@@ -11,688 +11,185 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
-}
-
-body{
-    background:#edf2f5;
-    color:#222;
-    padding-bottom:100px;
-}
-
-header{
-    height:90px;
-    background:linear-gradient(120deg,#59d532,#12a938);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:white;
-    font-size:30px;
-    font-weight:bold;
-    position:sticky;
-    top:0;
-    z-index:20;
-    box-shadow:0 2px 8px #0002;
-}
-
-.logo{letter-spacing:3px;}
-
-.page{
-    display:none;
-    padding:15px;
-}
-
-.page.active{display:block;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#edf2f5;color:#222;padding-bottom:100px}
+header{height:90px;background:linear-gradient(120deg,#59d532,#12a938);display:flex;align-items:center;justify-content:center;color:white;font-size:30px;font-weight:bold;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px #0002}
+.logo{letter-spacing:3px}
+.page{display:none;padding:15px}
+.page.active{display:block}
 
 /* AUTHENTIFICATION */
+.auth-container{max-width:440px;margin:35px auto;background:white;padding:28px 22px;border-radius:18px;box-shadow:0 5px 20px #0001}
+.auth-title{text-align:center;color:#159d38;font-size:27px;margin-bottom:10px}
+.auth-description{text-align:center;color:#777;margin-bottom:25px;line-height:1.5}
+.auth-tabs{display:flex;margin-bottom:25px;background:#edf5ef;border-radius:10px;padding:5px}
+.auth-tabs button{flex:1;border:0;padding:13px 5px;border-radius:8px;background:transparent;font-size:15px;font-weight:bold;color:#555}
+.auth-tabs button.selected{background:#20b342;color:white}
+.field{margin-bottom:17px}
+.field label{display:block;font-weight:bold;margin-bottom:8px}
+.field input{width:100%;height:52px;border:1px solid #ddd;border-radius:10px;padding:0 14px;font-size:16px;outline:none}
+.field input:focus{border-color:#20b342}
+.phone-box{display:flex;gap:8px}
+.phone-prefix{display:flex;align-items:center;justify-content:center;background:#eaf7ed;color:#159d38;font-weight:bold;padding:0 12px;border-radius:10px;border:1px solid #ccebd3;white-space:nowrap}
+.phone-box input{flex:1;min-width:0}
+.main-button{width:100%;min-height:53px;border:0;border-radius:12px;background:linear-gradient(120deg,#59d532,#12a938);color:white;font-size:17px;font-weight:bold;margin-top:8px;cursor:pointer}
+.main-button:disabled{opacity:.6}
+.auth-message{margin-top:15px;text-align:center;font-size:14px;line-height:1.5}
+.error{color:#d32f2f}
+.success{color:#159d38}
 
-.auth-container{
-    max-width:440px;
-    margin:35px auto;
-    background:white;
-    padding:28px 22px;
-    border-radius:18px;
-    box-shadow:0 5px 20px #0001;
-}
-
-.auth-title{
-    text-align:center;
-    color:#159d38;
-    font-size:27px;
-    margin-bottom:10px;
-}
-
-.auth-description{
-    text-align:center;
-    color:#777;
-    margin-bottom:25px;
-    line-height:1.5;
-}
-
-.auth-tabs{
-    display:flex;
-    margin-bottom:25px;
-    background:#edf5ef;
-    border-radius:10px;
-    padding:5px;
-}
-
-.auth-tabs button{
-    flex:1;
-    border:0;
-    padding:13px 5px;
-    border-radius:8px;
-    background:transparent;
-    font-size:15px;
-    font-weight:bold;
-    color:#555;
-}
-
-.auth-tabs button.selected{
-    background:#20b342;
-    color:white;
-}
-
-.field{margin-bottom:17px;}
-
-.field label{
-    display:block;
-    font-weight:bold;
-    margin-bottom:8px;
-}
-
-.field input{
-    width:100%;
-    height:52px;
-    border:1px solid #ddd;
-    border-radius:10px;
-    padding:0 14px;
-    font-size:16px;
-    outline:none;
-}
-
-.field input:focus{border-color:#20b342;}
-
-.phone-box{
-    display:flex;
-    gap:8px;
-}
-
-.phone-prefix{
-    display:flex;
+/* CHARGEMENT ET CONNEXION */
+#connectionScreen{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(255,255,255,.97);
+    z-index:1000;
     align-items:center;
     justify-content:center;
-    background:#eaf7ed;
-    color:#159d38;
-    font-weight:bold;
-    padding:0 12px;
-    border-radius:10px;
-    border:1px solid #ccebd3;
-    white-space:nowrap;
-}
-
-.phone-box input{
-    flex:1;
-    min-width:0;
-}
-
-.main-button{
-    width:100%;
-    min-height:53px;
-    border:0;
-    border-radius:12px;
-    background:linear-gradient(120deg,#59d532,#12a938);
-    color:white;
-    font-size:17px;
-    font-weight:bold;
-    margin-top:8px;
-    cursor:pointer;
-}
-
-.main-button:disabled{opacity:.6;}
-
-.auth-message{
-    margin-top:15px;
+    flex-direction:column;
     text-align:center;
-    font-size:14px;
-    line-height:1.5;
+    padding:25px;
 }
-
-.error{color:#d32f2f;}
-.success{color:#159d38;}
+.loader{
+    width:65px;
+    height:65px;
+    border:6px solid #dff3e4;
+    border-top:6px solid #20b342;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin-bottom:25px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+#connectionTitle{color:#159d38;font-size:23px;margin-bottom:12px}
+#connectionDescription{color:#666;font-size:15px;line-height:1.6}
+#successToast{
+    display:none;
+    position:fixed;
+    top:105px;
+    left:5%;
+    width:90%;
+    padding:17px;
+    background:#159d38;
+    color:white;
+    text-align:center;
+    border-radius:12px;
+    z-index:900;
+    font-weight:bold;
+    box-shadow:0 4px 15px #0002;
+}
 
 /* ACCUEIL */
-
-.home-page{padding-top:0;}
-
-.carousel{
-    position:relative;
-    width:100%;
-    height:310px;
-    overflow:hidden;
-    margin:0 auto 20px;
-    border-radius:0 0 20px 20px;
-}
-
-.carousel-track{
-    display:flex;
-    height:100%;
-    transition:transform .7s ease-in-out;
-}
-
-.slide{
-    min-width:100%;
-    height:100%;
-    padding:0 8px;
-}
-
-.slide img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    border-radius:20px;
-    box-shadow:0 5px 15px #0002;
-}
-
-.carousel-dots{
-    position:absolute;
-    bottom:12px;
-    left:0;
-    width:100%;
-    display:flex;
-    justify-content:center;
-    gap:8px;
-}
-
-.carousel-dots span{
-    width:9px;
-    height:9px;
-    border-radius:50%;
-    background:#ffffff88;
-    cursor:pointer;
-}
-
-.carousel-dots span.active{
-    width:24px;
-    border-radius:10px;
-    background:white;
-}
-
-/* NOTIFICATIONS */
-
-.notification{
-    background:white;
-    border-radius:15px;
-    height:58px;
-    display:flex;
-    align-items:center;
-    padding:0 15px;
-    margin-bottom:18px;
-    overflow:hidden;
-    box-shadow:0 3px 10px #0001;
-}
-
-.bell{
-    font-size:27px;
-    margin-right:12px;
-    flex-shrink:0;
-}
-
-.notification-text{
-    white-space:nowrap;
-    color:#555;
-    font-size:14px;
-    animation:scrollText 16s linear infinite;
-}
-
-@keyframes scrollText{
-    0%{transform:translateX(100%);}
-    100%{transform:translateX(-100%);}
-}
-
-/* RECHARGE RETRAIT */
-
-.action-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-    margin-bottom:35px;
-}
-
-.action-card{
-    background:white;
-    min-height:165px;
-    border-radius:17px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    padding:12px;
-    box-shadow:0 4px 12px #0001;
-    cursor:pointer;
-    border-top:6px solid #d35c70;
-}
-
-.action-card.withdraw{border-top-color:#f4a400;}
-
-.action-icon{
-    width:95px;
-    height:95px;
-    border-radius:22px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:47px;
-    color:white;
-    background:linear-gradient(140deg,#d84b9d,#8d20d9);
-    box-shadow:0 5px 15px #b42dc444;
-    flex-shrink:0;
-}
-
-.withdraw .action-icon{
-    background:linear-gradient(140deg,#ffbf00,#f07800);
-    box-shadow:0 5px 15px #f5a00044;
-}
-
-.action-card strong{
-    font-size:19px;
-    color:#111;
-}
-
-/* SERVICES */
-
-.section-title{
-    font-size:24px;
-    margin:25px 0 17px;
-    color:#151b23;
-}
-
-.service-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:12px;
-    margin-bottom:25px;
-}
-
-.service-card{
-    background:white;
-    min-height:150px;
-    border-radius:17px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    gap:15px;
-    padding:12px 5px;
-    box-shadow:0 4px 12px #0002;
-    cursor:pointer;
-    text-align:center;
-}
-
-.service-card .icon{font-size:53px;}
-
-.service-card strong{
-    font-size:16px;
-    color:#171717;
-}
-
-.home-information{
-    background:white;
-    padding:20px;
-    border-radius:17px;
-    margin-bottom:18px;
-    box-shadow:0 3px 12px #0001;
-}
-
-.home-information img{
-    width:100%;
-    height:200px;
-    object-fit:cover;
-    border-radius:10px;
-    margin-bottom:20px;
-}
-
-.home-information h2{
-    color:#bd2424;
-    margin-bottom:15px;
-    font-size:24px;
-}
-
-.home-information p{
-    font-size:17px;
-    line-height:1.7;
-    color:#444;
-    font-weight:500;
-}
+.home-page{padding-top:0}
+.carousel{position:relative;width:100%;height:310px;overflow:hidden;margin:0 auto 20px;border-radius:0 0 20px 20px}
+.carousel-track{display:flex;height:100%;transition:transform .7s ease-in-out}
+.slide{min-width:100%;height:100%;padding:0 8px}
+.slide img{width:100%;height:100%;object-fit:cover;border-radius:20px;box-shadow:0 5px 15px #0002}
+.carousel-dots{position:absolute;bottom:12px;left:0;width:100%;display:flex;justify-content:center;gap:8px}
+.carousel-dots span{width:9px;height:9px;border-radius:50%;background:#ffffff88;cursor:pointer}
+.carousel-dots span.active{width:24px;border-radius:10px;background:white}
+.notification{background:white;border-radius:15px;height:58px;display:flex;align-items:center;padding:0 15px;margin-bottom:18px;overflow:hidden;box-shadow:0 3px 10px #0001}
+.bell{font-size:27px;margin-right:12px;flex-shrink:0}
+.notification-text{white-space:nowrap;color:#555;font-size:14px;animation:scrollText 16s linear infinite}
+@keyframes scrollText{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:35px}
+.action-card{background:white;min-height:165px;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;box-shadow:0 4px 12px #0001;cursor:pointer;border-top:6px solid #d35c70}
+.action-card.withdraw{border-top-color:#f4a400}
+.action-icon{width:95px;height:95px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:47px;color:white;background:linear-gradient(140deg,#d84b9d,#8d20d9);box-shadow:0 5px 15px #b42dc444;flex-shrink:0}
+.withdraw .action-icon{background:linear-gradient(140deg,#ffbf00,#f07800);box-shadow:0 5px 15px #f5a00044}
+.action-card strong{font-size:19px;color:#111}
+.section-title{font-size:24px;margin:25px 0 17px;color:#151b23}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:25px}
+.service-card{background:white;min-height:150px;border-radius:17px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:15px;padding:12px 5px;box-shadow:0 4px 12px #0002;cursor:pointer;text-align:center}
+.service-card .icon{font-size:53px}
+.service-card strong{font-size:16px;color:#171717}
+.home-information{background:white;padding:20px;border-radius:17px;margin-bottom:18px;box-shadow:0 3px 12px #0001}
+.home-information img{width:100%;height:200px;object-fit:cover;border-radius:10px;margin-bottom:20px}
+.home-information h2{color:#bd2424;margin-bottom:15px;font-size:24px}
+.home-information p{font-size:17px;line-height:1.7;color:#444;font-weight:500}
 
 /* PROFIL */
-
-.profile-top{
-    background:white;
-    padding:22px 15px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
-    flex-wrap:wrap;
-    border-radius:12px;
-    margin-bottom:22px;
-    font-weight:bold;
-}
-
-.vip{color:#d6a000;}
-
-.wallet-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:15px;
-}
-
-.wallet-card{
-    min-height:155px;
-    border-radius:25px;
-    padding:25px 18px;
-    background:linear-gradient(130deg,#65d843,#16ae39);
-    color:white;
-    box-shadow:0 5px 12px #0002;
-}
-
-.wallet-card h3{
-    font-size:19px;
-    font-weight:normal;
-    line-height:1.6;
-    margin-bottom:15px;
-}
-
-.wallet-card strong{font-size:27px;}
-
-.stats-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px;
-}
-
-.stat-card{
-    background:white;
-    padding:22px 17px;
-    border-radius:17px;
-    box-shadow:0 4px 10px #0001;
-    border-top:6px solid #20b342;
-}
-
-.stat-card:nth-child(1){border-color:#e69b70;}
-.stat-card:nth-child(2){border-color:#55b8aa;}
-.stat-card:nth-child(3){border-color:#c56bdc;}
-.stat-card:nth-child(4){border-color:#65e8a0;}
-.stat-card:nth-child(5){border-color:#d6c83c;}
-.stat-card:nth-child(6){border-color:#f07824;}
-
-.stat-card p{
-    color:#777;
-    line-height:1.5;
-    margin-bottom:8px;
-    font-size:17px;
-}
-
-.stat-card strong{font-size:24px;}
+.profile-top{background:white;padding:22px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-radius:12px;margin-bottom:22px;font-weight:bold}
+.vip{color:#d6a000}
+.wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.wallet-card{min-height:155px;border-radius:25px;padding:25px 18px;background:linear-gradient(130deg,#65d843,#16ae39);color:white;box-shadow:0 5px 12px #0002}
+.wallet-card h3{font-size:19px;font-weight:normal;line-height:1.6;margin-bottom:15px}
+.wallet-card strong{font-size:27px}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-card{background:white;padding:22px 17px;border-radius:17px;box-shadow:0 4px 10px #0001;border-top:6px solid #20b342}
+.stat-card:nth-child(1){border-color:#e69b70}
+.stat-card:nth-child(2){border-color:#55b8aa}
+.stat-card:nth-child(3){border-color:#c56bdc}
+.stat-card:nth-child(4){border-color:#65e8a0}
+.stat-card:nth-child(5){border-color:#d6c83c}
+.stat-card:nth-child(6){border-color:#f07824}
+.stat-card p{color:#777;line-height:1.5;margin-bottom:8px;font-size:17px}
+.stat-card strong{font-size:24px}
 
 /* MENUS */
-
-.menu-item{
-    background:white;
-    border-radius:10px;
-    padding:18px;
-    margin-bottom:14px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    font-size:17px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.menu-left{
-    display:flex;
-    align-items:center;
-    gap:15px;
-}
-
-.menu-icon{
-    width:55px;
-    height:55px;
-    border-radius:16px;
-    background:linear-gradient(130deg,#61d83d,#13b03c);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:white;
-    font-size:27px;
-}
-
-.arrow{
-    color:#8a805f;
-    font-size:27px;
-}
-
-.empty-card{
-    background:white;
-    padding:30px 20px;
-    text-align:center;
-    border-radius:15px;
-    line-height:1.7;
-    color:#666;
-}
-
-.back-button{
-    background:#20b342;
-    color:white;
-    border:0;
-    padding:12px 20px;
-    border-radius:10px;
-    margin-bottom:20px;
-    font-weight:bold;
-    cursor:pointer;
-}
+.menu-item{background:white;border-radius:10px;padding:18px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:bold;cursor:pointer}
+.menu-left{display:flex;align-items:center;gap:15px}
+.menu-icon{width:55px;height:55px;border-radius:16px;background:linear-gradient(130deg,#61d83d,#13b03c);display:flex;align-items:center;justify-content:center;color:white;font-size:27px}
+.arrow{color:#8a805f;font-size:27px}
+.empty-card{background:white;padding:30px 20px;text-align:center;border-radius:15px;line-height:1.7;color:#666}
+.back-button{background:#20b342;color:white;border:0;padding:12px 20px;border-radius:10px;margin-bottom:20px;font-weight:bold;cursor:pointer}
 
 /* EQUIPE ET PARRAINAGE */
-
-.referral-box{
-    background:white;
-    padding:20px;
-    border-radius:16px;
-    box-shadow:0 3px 12px #0001;
-    margin-bottom:18px;
-}
-
-.referral-box h3{
-    color:#159d38;
-    margin-bottom:12px;
-    font-size:19px;
-}
-
-.referral-box p{
-    color:#666;
-    line-height:1.6;
-    margin-bottom:12px;
-}
-
-.referral-link{
-    width:100%;
-    min-height:48px;
-    border:1px solid #ccebd3;
-    background:#f2faf4;
-    border-radius:9px;
-    padding:12px;
-    color:#176b30;
-    font-size:14px;
-    overflow-wrap:anywhere;
-    margin-bottom:12px;
-}
-
-.copy-button{
-    width:100%;
-    min-height:48px;
-    background:#20b342;
-    color:white;
-    border:0;
-    border-radius:10px;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.level-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-    margin-bottom:20px;
-}
-
-.level-card{
-    background:white;
-    border-radius:14px;
-    padding:17px 12px;
-    text-align:center;
-    box-shadow:0 3px 10px #0001;
-    border-top:5px solid #20b342;
-}
-
-.level-card strong{
-    display:block;
-    font-size:24px;
-    color:#159d38;
-    margin-bottom:6px;
-}
-
-.level-card span{
-    display:block;
-    color:#666;
-    font-size:14px;
-}
-
-.team-list{
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-}
-
-.team-member{
-    background:white;
-    border-radius:12px;
-    padding:16px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    box-shadow:0 2px 8px #0001;
-}
-
-.team-member strong{
-    display:block;
-    margin-bottom:6px;
-    color:#222;
-}
-
-.team-member small{color:#888;}
-
-.team-level{
-    background:#eaf7ed;
-    color:#159d38;
-    padding:7px 10px;
-    border-radius:20px;
-    font-size:12px;
-    font-weight:bold;
-    white-space:nowrap;
-}
-
-.team-message{
-    background:white;
-    border-radius:12px;
-    padding:20px;
-    text-align:center;
-    color:#777;
-    line-height:1.6;
-}
+.referral-box{background:white;padding:20px;border-radius:16px;box-shadow:0 3px 12px #0001;margin-bottom:18px}
+.referral-box h3{color:#159d38;margin-bottom:12px;font-size:19px}
+.referral-box p{color:#666;line-height:1.6;margin-bottom:12px}
+.referral-link{width:100%;min-height:48px;border:1px solid #ccebd3;background:#f2faf4;border-radius:9px;padding:12px;color:#176b30;font-size:14px;overflow-wrap:anywhere;margin-bottom:12px}
+.copy-button{width:100%;min-height:48px;background:#20b342;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+.level-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.level-card{background:white;border-radius:14px;padding:17px 12px;text-align:center;box-shadow:0 3px 10px #0001;border-top:5px solid #20b342}
+.level-card strong{display:block;font-size:24px;color:#159d38;margin-bottom:6px}
+.level-card span{display:block;color:#666;font-size:14px}
+.team-list{display:flex;flex-direction:column;gap:12px}
+.team-member{background:white;border-radius:12px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 8px #0001}
+.team-member strong{display:block;margin-bottom:6px;color:#222}
+.team-member small{color:#888}
+.team-level{background:#eaf7ed;color:#159d38;padding:7px 10px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
+.team-message{background:white;border-radius:12px;padding:20px;text-align:center;color:#777;line-height:1.6}
 
 /* NAVIGATION */
-
-.bottom-nav{
-    position:fixed;
-    bottom:0;
-    left:0;
-    width:100%;
-    height:85px;
-    background:white;
-    display:flex;
-    justify-content:space-around;
-    align-items:center;
-    box-shadow:0 -3px 12px #0001;
-    z-index:30;
-}
-
-.nav-item{
-    flex:1;
-    text-align:center;
-    color:#aaa;
-    font-size:14px;
-    cursor:pointer;
-    padding:8px 0;
-}
-
-.nav-icon{
-    display:block;
-    font-size:29px;
-    margin-bottom:5px;
-}
-
-.nav-item.active{
-    color:#16b77b;
-    font-weight:bold;
-}
-
-#app{display:none;}
-#loading{text-align:center;padding:40px;color:#159d38;}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:85px;background:white;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -3px 12px #0001;z-index:30}
+.nav-item{flex:1;text-align:center;color:#aaa;font-size:14px;cursor:pointer;padding:8px 0}
+.nav-icon{display:block;font-size:29px;margin-bottom:5px}
+.nav-item.active{color:#16b77b;font-weight:bold}
+#app{display:none}
+#loading{text-align:center;padding:40px;color:#159d38}
 
 @media(max-width:380px){
-    .action-icon{
-        width:70px;
-        height:70px;
-        font-size:37px;
-    }
-
-    .action-card strong{font-size:16px;}
-    .carousel{height:260px;}
-
-    .wallet-card{padding:18px 12px;}
-    .wallet-card h3{font-size:16px;}
-    .service-card strong{font-size:14px;}
+.action-icon{width:70px;height:70px;font-size:37px}
+.action-card strong{font-size:16px}
+.carousel{height:260px}
+.wallet-card{padding:18px 12px}
+.wallet-card h3{font-size:16px}
+.service-card strong{font-size:14px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">AIGOLCI</div>
-</header>
+<header><div class="logo">AIGOLCI</div></header>
 
 <div id="loading">Chargement d'AIGOLCI...</div>
 
+<div id="connectionScreen">
+    <div class="loader" id="connectionLoader"></div>
+    <h2 id="connectionTitle">Connexion en cours...</h2>
+    <p id="connectionDescription">Nous préparons votre espace AIGOLCI. Veuillez patienter.</p>
+</div>
+
+<div id="successToast">✓ Connecté avec succès ! Bienvenue sur AIGOLCI.</div>
+
 <!-- AUTHENTIFICATION -->
-
 <div id="auth" style="display:none">
-
 <div class="auth-container">
 
 <h1 class="auth-title">Bienvenue sur AIGOLCI</h1>
-
-<p class="auth-description">
-Votre espace digital, simple et accessible.
-</p>
+<p class="auth-description">Votre espace digital, simple et accessible.</p>
 
 <div class="auth-tabs">
 <button id="tabLogin" class="selected" onclick="showAuth('login')">Connexion</button>
@@ -700,7 +197,6 @@ Votre espace digital, simple et accessible.
 </div>
 
 <form id="loginForm">
-
 <div class="field">
 <label>Numéro de téléphone</label>
 <div class="phone-box">
@@ -708,18 +204,14 @@ Votre espace digital, simple et accessible.
 <input id="loginPhone" type="tel" inputmode="numeric" placeholder="XXXXXXXXX" maxlength="9" required>
 </div>
 </div>
-
 <div class="field">
 <label>Mot de passe (6 chiffres)</label>
 <input id="loginPassword" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Votre code secret" required>
 </div>
-
 <button class="main-button" type="submit">Se connecter</button>
-
 </form>
 
 <form id="registerForm" style="display:none">
-
 <div class="field">
 <label>Numéro de téléphone</label>
 <div class="phone-box">
@@ -727,268 +219,120 @@ Votre espace digital, simple et accessible.
 <input id="registerPhone" type="tel" inputmode="numeric" maxlength="9" placeholder="XXXXXXXXX" required>
 </div>
 </div>
-
 <div class="field">
 <label>Mot de passe (6 chiffres)</label>
 <input id="registerPassword" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Créer votre code secret" required>
 </div>
-
 <div class="field">
 <label>Confirmer le mot de passe</label>
 <input id="confirmPassword" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Confirmer votre code secret" required>
 </div>
-
 <div class="field">
 <label>Code d'invitation (facultatif)</label>
 <input id="referralCode" type="text" placeholder="Code de votre parrain" autocomplete="off">
 </div>
-
 <button class="main-button" type="submit">Créer mon compte</button>
-
 </form>
 
 <div id="authMessage" class="auth-message"></div>
-
 </div>
 </div>
 
 <!-- APPLICATION -->
-
 <div id="app">
-
-<!-- ACCUEIL -->
 
 <section id="homePage" class="page active home-page">
 
 <div class="carousel">
-
 <div class="carousel-track" id="carouselTrack">
-
-<div class="slide">
-<img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Supermarché et produits alimentaires">
+<div class="slide"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Supermarché et produits alimentaires"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1542838132-32c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Marché de fruits et légumes"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1579113800032-c38bd7635818?auto=format&fit=crop&w=1100&q=85" alt="Produits frais"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1100&q=85" alt="Alimentation saine"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85" alt="Agriculture et champs"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Distribution alimentaire"></div>
 </div>
-
-<div class="slide">
-<img src="https://images.unsplash.com/photo-1542838132-32c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Marché de fruits et légumes">
-</div>
-
-<div class="slide">
-<img src="https://images.unsplash.com/photo-1579113800032-c38bd7635818?auto=format&fit=crop&w=1100&q=85" alt="Produits frais">
-</div>
-
-<div class="slide">
-<img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1100&q=85" alt="Alimentation saine">
-</div>
-
-<div class="slide">
-<img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85" alt="Agriculture et champs">
-</div>
-
-<div class="slide">
-<img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Distribution alimentaire">
-</div>
-
-</div>
-
 <div class="carousel-dots" id="carouselDots">
-<span class="active"></span>
-<span></span>
-<span></span>
-<span></span>
-<span></span>
-<span></span>
+<span class="active"></span><span></span><span></span><span></span><span></span><span></span>
 </div>
-
 </div>
 
 <div class="notification">
 <span class="bell">🔔</span>
-<div class="notification-text">
-Bienvenue sur AIGOLCI ! Découvrez nos services et profitez de votre espace personnel.
-</div>
+<div class="notification-text">Bienvenue sur AIGOLCI ! Découvrez nos services et profitez de votre espace personnel.</div>
 </div>
 
 <div class="action-grid">
-
 <div class="action-card" onclick="openMenu('recharge')">
-<div class="action-icon">▤＋</div>
-<strong>Recharge</strong>
+<div class="action-icon">▤＋</div><strong>Recharge</strong>
 </div>
-
 <div class="action-card withdraw" onclick="openMenu('withdraw')">
-<div class="action-icon">▣↧</div>
-<strong>Retrait</strong>
+<div class="action-icon">▣↧</div><strong>Retrait</strong>
 </div>
-
 </div>
 
 <h2 class="section-title">Service</h2>
-
 <div class="service-grid">
-
-<div class="service-card" onclick="openMenu('referral')">
-<span class="icon">👥</span>
-<strong>Référez-vous</strong>
-</div>
-
-<div class="service-card" onclick="openMenu('coupons')">
-<span class="icon">🎁</span>
-<strong>Cadeau</strong>
-</div>
-
-<div class="service-card" onclick="openMenu('agent')">
-<span class="icon">🤝</span>
-<strong>Agent VIP</strong>
-</div>
-
+<div class="service-card" onclick="openMenu('referral')"><span class="icon">👥</span><strong>Référez-vous</strong></div>
+<div class="service-card" onclick="openMenu('coupons')"><span class="icon">🎁</span><strong>Cadeau</strong></div>
+<div class="service-card" onclick="openMenu('agent')"><span class="icon">🤝</span><strong>Agent VIP</strong></div>
 </div>
 
 <div class="home-information">
-
 <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85" alt="Produits alimentaires">
-
 <h2>Bienvenue chez AIGOLCI</h2>
-
-<p>
-AIGOLCI vous accueille dans un espace digital moderne,
-simple et accessible. Découvrez nos différentes rubriques
-et profitez d'une expérience agréable sur votre téléphone.
-</p>
-
+<p>AIGOLCI vous accueille dans un espace digital moderne, simple et accessible. Découvrez nos différentes rubriques et profitez d'une expérience agréable sur votre téléphone.</p>
 </div>
 
 <div class="home-information">
-
 <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85" alt="Agriculture">
-
 <h2>Développer</h2>
-
-<p>
-Nous souhaitons construire une plateforme moderne,
-favorisant les échanges, les services et le développement
-des activités commerciales en République démocratique du Congo.
-</p>
-
+<p>Nous souhaitons construire une plateforme moderne, favorisant les échanges, les services et le développement des activités commerciales en République démocratique du Congo.</p>
 </div>
-
 </section>
-
-<!-- INVESTIR -->
 
 <section id="investPage" class="page">
-
 <h2 class="section-title">Investir</h2>
-
-<div class="empty-card">
-<h3>Bienvenue dans nos produits</h3>
-<p>Les produits AIGOLCI seront présentés ici après leur configuration.</p>
-</div>
-
+<div class="empty-card"><h3>Bienvenue dans nos produits</h3><p>Les produits AIGOLCI seront présentés ici après leur configuration.</p></div>
 </section>
-
-<!-- SERVICE -->
 
 <section id="servicePage" class="page">
-
 <h2 class="section-title">Service client</h2>
-
-<div class="empty-card">
-<h3>Assistance AIGOLCI</h3>
-<p>Bienvenue dans notre espace de service client.</p>
-</div>
-
+<div class="empty-card"><h3>Assistance AIGOLCI</h3><p>Bienvenue dans notre espace de service client.</p></div>
 </section>
 
-<!-- EQUIPE -->
-
 <section id="teamPage" class="page">
-
 <h2 class="section-title">Mon équipe</h2>
 
 <div class="referral-box">
-
 <h3>👥 Mon lien de parrainage</h3>
-
-<p>
-Partagez votre lien personnel. Les personnes qui s'inscrivent
-avec ce lien seront rattachées à votre équipe.
-</p>
-
-<div id="myReferralLink" class="referral-link">
-Chargement de votre lien...
-</div>
-
-<button class="copy-button" onclick="copyReferralLink()">
-📋 Copier mon lien de parrainage
-</button>
-
+<p>Partagez votre lien personnel. Les personnes qui s'inscrivent avec ce lien seront rattachées à votre équipe.</p>
+<div id="myReferralLink" class="referral-link">Chargement de votre lien...</div>
+<button class="copy-button" onclick="copyReferralLink()">📋 Copier mon lien de parrainage</button>
 <p id="copyMessage" style="margin-top:12px;text-align:center;"></p>
-
 </div>
 
 <h2 class="section-title">Mes commissions par niveau</h2>
-
 <div class="level-grid">
-
-<div class="level-card">
-<strong>10 %</strong>
-<span>Niveau A</span>
-</div>
-
-<div class="level-card">
-<strong>3 %</strong>
-<span>Niveau B</span>
-</div>
-
-<div class="level-card">
-<strong>1 %</strong>
-<span>Niveau C</span>
-</div>
-
-<div class="level-card">
-<strong>1 %</strong>
-<span>Niveau D</span>
-</div>
-
+<div class="level-card"><strong>10 %</strong><span>Niveau A</span></div>
+<div class="level-card"><strong>3 %</strong><span>Niveau B</span></div>
+<div class="level-card"><strong>1 %</strong><span>Niveau C</span></div>
+<div class="level-card"><strong>1 %</strong><span>Niveau D</span></div>
 </div>
 
 <h2 class="section-title">Membres de mon équipe</h2>
-
 <div class="level-grid">
-
-<div class="level-card">
-<strong id="teamCountA">0</strong>
-<span>Niveau A</span>
-</div>
-
-<div class="level-card">
-<strong id="teamCountB">0</strong>
-<span>Niveau B</span>
-</div>
-
-<div class="level-card">
-<strong id="teamCountC">0</strong>
-<span>Niveau C</span>
-</div>
-
-<div class="level-card">
-<strong id="teamCountD">0</strong>
-<span>Niveau D</span>
-</div>
-
+<div class="level-card"><strong id="teamCountA">0</strong><span>Niveau A</span></div>
+<div class="level-card"><strong id="teamCountB">0</strong><span>Niveau B</span></div>
+<div class="level-card"><strong id="teamCountC">0</strong><span>Niveau C</span></div>
+<div class="level-card"><strong id="teamCountD">0</strong><span>Niveau D</span></div>
 </div>
 
 <div id="teamList" class="team-list">
 <div class="team-message">Chargement de votre équipe...</div>
 </div>
-
-<button class="copy-button" style="margin-top:18px;" onclick="loadTeam()">
-Actualiser mon équipe
-</button>
-
+<button class="copy-button" style="margin-top:18px;" onclick="loadTeam()">Actualiser mon équipe</button>
 </section>
-
-<!-- MOI -->
 
 <section id="mePage" class="page">
 
@@ -998,186 +342,53 @@ Actualiser mon équipe
 </div>
 
 <div class="wallet-grid">
-
-<div class="wallet-card">
-<h3>Balance portefeuille</h3>
-<strong>0 FC</strong>
-</div>
-
-<div class="wallet-card">
-<h3>Portefeuille de recharge</h3>
-<strong>0 FC</strong>
-</div>
-
+<div class="wallet-card"><h3>Balance portefeuille</h3><strong>0 FC</strong></div>
+<div class="wallet-card"><h3>Portefeuille de recharge</h3><strong>0 FC</strong></div>
 </div>
 
 <h2 class="section-title">Panneau de données</h2>
-
 <div class="stats-grid">
-
-<div class="stat-card">
-<p>Recharge totale</p>
-<strong>0 FC</strong>
-</div>
-
-<div class="stat-card">
-<p>Retrait total</p>
-<strong>0 FC</strong>
-</div>
-
-<div class="stat-card">
-<p>Revenu total</p>
-<strong>0 FC</strong>
-</div>
-
-<div class="stat-card">
-<p>Total des actifs</p>
-<strong>0</strong>
-</div>
-
-<div class="stat-card">
-<p>Revenu d'aujourd'hui</p>
-<strong>0 FC</strong>
-</div>
-
-<div class="stat-card">
-<p>Revenu de l'équipe</p>
-<strong>0 FC</strong>
-</div>
-
+<div class="stat-card"><p>Recharge totale</p><strong>0 FC</strong></div>
+<div class="stat-card"><p>Retrait total</p><strong>0 FC</strong></div>
+<div class="stat-card"><p>Revenu total</p><strong>0 FC</strong></div>
+<div class="stat-card"><p>Total des actifs</p><strong>0</strong></div>
+<div class="stat-card"><p>Revenu d'aujourd'hui</p><strong>0 FC</strong></div>
+<div class="stat-card"><p>Revenu de l'équipe</p><strong>0 FC</strong></div>
 </div>
 
 <h2 class="section-title">Mon espace personnel</h2>
 
-<div class="menu-item" onclick="openMenu('products')">
-<div class="menu-left">
-<div class="menu-icon">▣</div>
-Mes produits
-</div>
-<span class="arrow">›</span>
-</div>
-
-<div class="menu-item" onclick="openMenu('coupons')">
-<div class="menu-left">
-<div class="menu-icon">🎁</div>
-Mes coupons
-</div>
-<span class="arrow">›</span>
-</div>
-
-<div class="menu-item" onclick="openMenu('finance')">
-<div class="menu-left">
-<div class="menu-icon">⇄</div>
-Détails du financement
-</div>
-<span class="arrow">›</span>
-</div>
-
-<div class="menu-item" onclick="navigate('teamPage',document.querySelectorAll('.nav-item')[3]);loadTeam();">
-<div class="menu-left">
-<div class="menu-icon">👥</div>
-Mon équipe
-</div>
-<span class="arrow">›</span>
-</div>
-
-<div class="menu-item" onclick="openMenu('withdraw')">
-<div class="menu-left">
-<div class="menu-icon">⇆</div>
-Enregistrement de retrait
-</div>
-<span class="arrow">›</span>
-</div>
-
-<div class="menu-item" onclick="openMenu('password')">
-<div class="menu-left">
-<div class="menu-icon">🔒</div>
-Mot de passe de connexion
-</div>
-<span class="arrow">›</span>
-</div>
-
-<div class="menu-item" onclick="openMenu('wallet')">
-<div class="menu-left">
-<div class="menu-icon">💳</div>
-Mon compte portefeuille
-</div>
-<span class="arrow">›</span>
-</div>
-
-<div class="menu-item" onclick="openMenu('support')">
-<div class="menu-left">
-<div class="menu-icon">🎧</div>
-Service en ligne
-</div>
-<span class="arrow">›</span>
-</div>
-
-<div class="menu-item" onclick="logout()">
-<div class="menu-left">
-<div class="menu-icon">⇥</div>
-Se déconnecter
-</div>
-<span class="arrow">›</span>
-</div>
+<div class="menu-item" onclick="openMenu('products')"><div class="menu-left"><div class="menu-icon">▣</div>Mes produits</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('coupons')"><div class="menu-left"><div class="menu-icon">🎁</div>Mes coupons</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('finance')"><div class="menu-left"><div class="menu-icon">⇄</div>Détails du financement</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="navigate('teamPage',document.querySelectorAll('.nav-item')[3]);loadTeam();"><div class="menu-left"><div class="menu-icon">👥</div>Mon équipe</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('withdraw')"><div class="menu-left"><div class="menu-icon">⇆</div>Enregistrement de retrait</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('password')"><div class="menu-left"><div class="menu-icon">🔒</div>Mot de passe de connexion</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('wallet')"><div class="menu-left"><div class="menu-icon">💳</div>Mon compte portefeuille</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('support')"><div class="menu-left"><div class="menu-icon">🎧</div>Service en ligne</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="logout()"><div class="menu-left"><div class="menu-icon">⇥</div>Se déconnecter</div><span class="arrow">›</span></div>
 
 </section>
-
-<!-- PAGES SECONDAIRES -->
 
 <section id="subPage" class="page">
-
 <button class="back-button" onclick="goBack()">← Retour</button>
-
 <h2 id="subTitle" class="section-title"></h2>
-
-<div class="empty-card" id="subContent">
-Cette fonctionnalité sera configurée dans la prochaine étape.
-</div>
-
+<div class="empty-card" id="subContent">Cette fonctionnalité sera configurée dans la prochaine étape.</div>
 </section>
 
-<!-- NAVIGATION INFERIEURE -->
-
 <nav class="bottom-nav">
-
-<div class="nav-item active" onclick="navigate('homePage',this)">
-<span class="nav-icon">⌂</span>
-Accueil
-</div>
-
-<div class="nav-item" onclick="navigate('investPage',this)">
-<span class="nav-icon">🚀</span>
-Investir
-</div>
-
-<div class="nav-item" onclick="navigate('servicePage',this)">
-<span class="nav-icon">🎧</span>
-Service
-</div>
-
-<div class="nav-item" onclick="navigate('teamPage',this);loadTeam();">
-<span class="nav-icon">♧</span>
-Équipe
-</div>
-
-<div class="nav-item" onclick="navigate('mePage',this)">
-<span class="nav-icon">♙</span>
-Moi
-</div>
-
+<div class="nav-item active" onclick="navigate('homePage',this)"><span class="nav-icon">⌂</span>Accueil</div>
+<div class="nav-item" onclick="navigate('investPage',this)"><span class="nav-icon">🚀</span>Investir</div>
+<div class="nav-item" onclick="navigate('servicePage',this)"><span class="nav-icon">🎧</span>Service</div>
+<div class="nav-item" onclick="navigate('teamPage',this);loadTeam();"><span class="nav-icon">♧</span>Équipe</div>
+<div class="nav-item" onclick="navigate('mePage',this)"><span class="nav-icon">♙</span>Moi</div>
 </nav>
 
 </div>
 
 <script>
-
-/* =====================================================
-   SUPABASE
-===================================================== */
-
+/* SUPABASE */
 const SUPABASE_URL="https://uvdksdenfhueljgqevpk.supabase.co";
-
 const SUPABASE_KEY="sb_publishable_sow04LVRvXKZkykWc1k5Cg_UzaL4kiZ";
 
 const supabaseClient=window.supabase.createClient(
@@ -1195,38 +406,29 @@ SUPABASE_KEY,
 let currentUser=null;
 let currentProfile=null;
 let currentReferralLink='';
+let currentSlide=0;
+let previousPage='mePage';
+let isLoadingApplication=false;
 
-/* =====================================================
-   CODE DE PARRAINAGE DEPUIS L'URL
-===================================================== */
-
+/* PARRAINAGE DEPUIS URL */
 function getReferralFromURL(){
-
     const params=new URLSearchParams(window.location.search);
-
     return (params.get('ref')||'').trim().toUpperCase();
-
 }
 
 function initializeReferralCode(){
-
     const referral=getReferralFromURL();
-
     const input=document.getElementById('referralCode');
 
     if(input && referral){
         input.value=referral;
         input.readOnly=true;
+        showAuth('register');
     }
-
 }
 
-/* =====================================================
-   TELEPHONE
-===================================================== */
-
+/* TELEPHONE */
 function normalizePhone(value){
-
     let number=value.replace(/\D/g,'');
 
     if(number.startsWith('243')){
@@ -1238,7 +440,6 @@ function normalizePhone(value){
     }
 
     return '+243'+number;
-
 }
 
 function validPhone(phone){
@@ -1246,16 +447,12 @@ function validPhone(phone){
 }
 
 function showMessage(message,type){
-
     const box=document.getElementById('authMessage');
-
     box.textContent=message;
     box.className='auth-message '+type;
-
 }
 
 function setLoading(button,state){
-
     button.disabled=state;
 
     if(state){
@@ -1264,15 +461,46 @@ function setLoading(button,state){
     }else{
         button.textContent=button.dataset.original||'Valider';
     }
-
 }
 
-/* =====================================================
-   AUTHENTIFICATION
-===================================================== */
+function sleep(ms){
+    return new Promise(resolve=>setTimeout(resolve,ms));
+}
 
+/* ECRAN DE CONNEXION 3 SECONDES */
+async function showConnectionLoading(){
+    const screen=document.getElementById('connectionScreen');
+    const title=document.getElementById('connectionTitle');
+    const description=document.getElementById('connectionDescription');
+    const loader=document.getElementById('connectionLoader');
+
+    screen.style.display='flex';
+    loader.style.display='block';
+    title.textContent='Connexion en cours...';
+    description.textContent='Nous préparons votre espace AIGOLCI. Veuillez patienter.';
+
+    await sleep(3000);
+
+    title.textContent='Connexion réussie !';
+    description.textContent='Votre espace AIGOLCI est prêt.';
+    loader.style.display='none';
+
+    await sleep(500);
+
+    screen.style.display='none';
+}
+
+function showSuccessToast(){
+    const toast=document.getElementById('successToast');
+    toast.style.display='block';
+
+    setTimeout(()=>{
+        toast.style.display='none';
+    },3500);
+}
+
+/* AUTHENTIFICATION */
 function showAuth(type){
-
     document.getElementById('loginForm').style.display=
         type==='login'?'block':'none';
 
@@ -1288,15 +516,10 @@ function showAuth(type){
     );
 
     showMessage('','');
-
 }
 
-/* =====================================================
-   INSCRIPTION AVEC PARRAINAGE
-===================================================== */
-
+/* INSCRIPTION */
 document.getElementById('registerForm').addEventListener('submit',async function(e){
-
     e.preventDefault();
 
     const button=this.querySelector('button');
@@ -1306,9 +529,7 @@ document.getElementById('registerForm').addEventListener('submit',async function
     );
 
     const password=document.getElementById('registerPassword').value;
-
     const confirm=document.getElementById('confirmPassword').value;
-
     const referral=document.getElementById('referralCode').value.trim().toUpperCase();
 
     if(!validPhone(phone)){
@@ -1329,28 +550,27 @@ document.getElementById('registerForm').addEventListener('submit',async function
     setLoading(button,true);
 
     try{
-
         const {data,error}=await supabaseClient.auth.signUp({
-
             phone:phone,
-
             password:password,
-
             options:{
                 data:{
                     full_name:'Membre',
+                    phone:phone,
                     referral_code:referral||null
                 }
             }
-
         });
 
         if(error)throw error;
 
         let session=data.session;
 
+        /*
+          Si Supabase exige une confirmation téléphonique,
+          l'inscription ne peut pas connecter le membre avant confirmation.
+        */
         if(!session){
-
             const result=await supabaseClient.auth.signInWithPassword({
                 phone:phone,
                 password:password
@@ -1358,38 +578,31 @@ document.getElementById('registerForm').addEventListener('submit',async function
 
             if(result.error){
                 throw new Error(
-                    'Compte créé. Vérifiez la configuration de confirmation téléphonique dans Supabase pour permettre la connexion automatique.'
+                    'Compte créé, mais Supabase demande une confirmation téléphonique. Désactivez la confirmation du téléphone dans Supabase Authentication pour permettre la connexion automatique.'
                 );
             }
 
             session=result.data.session;
-
         }
 
         if(!session){
-            throw new Error('Aucune session active.');
+            throw new Error('Aucune session active. Vérifiez les paramètres de confirmation Supabase.');
         }
 
+        await showConnectionLoading();
         await loadApplication(session);
+        showSuccessToast();
 
     }catch(error){
-
-        showMessage(error.message,'error');
-
+        console.error('Erreur inscription AIGOLCI:',error);
+        showMessage(error.message||'Une erreur est survenue pendant l’inscription.','error');
     }finally{
-
         setLoading(button,false);
-
     }
-
 });
 
-/* =====================================================
-   CONNEXION
-===================================================== */
-
+/* CONNEXION */
 document.getElementById('loginForm').addEventListener('submit',async function(e){
-
     e.preventDefault();
 
     const button=this.querySelector('button');
@@ -1413,7 +626,6 @@ document.getElementById('loginForm').addEventListener('submit',async function(e)
     setLoading(button,true);
 
     try{
-
         const {data,error}=await supabaseClient.auth.signInWithPassword({
             phone:phone,
             password:password
@@ -1421,31 +633,25 @@ document.getElementById('loginForm').addEventListener('submit',async function(e)
 
         if(error)throw error;
 
+        await showConnectionLoading();
         await loadApplication(data.session);
+        showSuccessToast();
 
     }catch(error){
-
+        console.error('Erreur connexion AIGOLCI:',error);
         showMessage(error.message,'error');
-
     }finally{
-
         setLoading(button,false);
-
     }
-
 });
 
-/* =====================================================
-   CHARGEMENT DU PROFIL
-===================================================== */
-
+/* PROFIL */
 async function loadMyProfile(){
-
     if(!currentUser)return null;
 
     const {data,error}=await supabaseClient
         .from('profiles')
-        .select('id,phone,member_code,referral_code,referred_by,created_at')
+        .select('id,full_name,phone,member_code,referral_code,referred_by,created_at')
         .eq('id',currentUser.id)
         .maybeSingle();
 
@@ -1455,35 +661,22 @@ async function loadMyProfile(){
     }
 
     if(!data){
-        throw new Error(
-            'Votre profil AIGOLCI est introuvable dans la table profiles. Contactez l’administration.'
-        );
+        throw new Error('Votre profil AIGOLCI est introuvable dans la table profiles.');
     }
 
     currentProfile=data;
-
     return data;
-
 }
 
-/* =====================================================
-   LIEN PERSONNEL DE PARRAINAGE
-===================================================== */
-
+/* LIEN PARRAINAGE */
 function displayReferralLink(){
-
     const box=document.getElementById('myReferralLink');
-
     if(!box)return;
 
     if(!currentProfile || !currentProfile.referral_code){
-
         box.textContent='Votre code de parrainage est indisponible.';
-
         currentReferralLink='';
-
         return;
-
     }
 
     currentReferralLink=
@@ -1492,84 +685,50 @@ function displayReferralLink(){
         encodeURIComponent(currentProfile.referral_code);
 
     box.textContent=currentReferralLink;
-
 }
 
 async function copyReferralLink(){
-
     const message=document.getElementById('copyMessage');
 
     if(!currentReferralLink){
-
         message.textContent='Votre lien de parrainage est indisponible.';
-
         message.style.color='#d32f2f';
-
         return;
-
     }
 
     try{
-
         if(navigator.clipboard && window.isSecureContext){
-
             await navigator.clipboard.writeText(currentReferralLink);
-
         }else{
-
             const textarea=document.createElement('textarea');
-
             textarea.value=currentReferralLink;
-
             textarea.style.position='fixed';
             textarea.style.opacity='0';
-
             document.body.appendChild(textarea);
-
             textarea.select();
 
             const copied=document.execCommand('copy');
-
             textarea.remove();
 
-            if(!copied){
-                throw new Error('Copie impossible');
-            }
-
+            if(!copied)throw new Error('Copie impossible');
         }
 
         message.textContent='Lien copié avec succès ! Partagez-le avec vos amis.';
-
         message.style.color='#159d38';
 
     }catch(error){
-
         message.textContent='Copiez manuellement le lien affiché ci-dessus.';
-
         message.style.color='#d32f2f';
-
     }
-
 }
 
-/* =====================================================
-   CHARGEMENT DE L'EQUIPE SUR 4 NIVEAUX
-===================================================== */
-
+/* EQUIPE */
 function maskMemberCode(code){
-
     if(!code)return 'Membre';
-
-    const value=String(code);
-
-    const lastFour=value.slice(-4);
-
-    return 'Membre '+lastFour;
-
+    return 'Membre '+String(code).slice(-4);
 }
 
 function formatTeamDate(date){
-
     if(!date)return 'Date non disponible';
 
     const parsed=new Date(date);
@@ -1579,99 +738,63 @@ function formatTeamDate(date){
     }
 
     return parsed.toLocaleDateString('fr-FR');
-
 }
 
 async function loadTeam(){
-
     const list=document.getElementById('teamList');
-
     if(!list)return;
 
     if(!currentUser){
-
-        list.innerHTML=
-            '<div class="team-message">Connectez-vous pour consulter votre équipe.</div>';
-
+        list.innerHTML='<div class="team-message">Connectez-vous pour consulter votre équipe.</div>';
         return;
-
     }
 
-    list.innerHTML=
-        '<div class="team-message">Chargement de votre équipe...</div>';
+    list.innerHTML='<div class="team-message">Chargement de votre équipe...</div>';
 
     try{
-
         const {data,error}=await supabaseClient.rpc('get_aigolci_team');
 
         if(error)throw error;
 
         const members=Array.isArray(data)?data:[];
-
-        const counts={
-            1:0,
-            2:0,
-            3:0,
-            4:0
-        };
+        const counts={1:0,2:0,3:0,4:0};
 
         members.forEach(member=>{
-
             const level=Number(member.niveau);
-
-            if(counts[level]!==undefined){
-                counts[level]++;
-            }
-
+            if(counts[level]!==undefined)counts[level]++;
         });
 
         document.getElementById('teamCountA').textContent=counts[1];
-
         document.getElementById('teamCountB').textContent=counts[2];
-
         document.getElementById('teamCountC').textContent=counts[3];
-
         document.getElementById('teamCountD').textContent=counts[4];
 
         if(members.length===0){
-
-            list.innerHTML=
-                '<div class="team-message">Vous n’avez pas encore de membre dans votre équipe. Partagez votre lien de parrainage pour inviter vos amis.</div>';
-
+            list.innerHTML='<div class="team-message">Vous n’avez pas encore de membre dans votre équipe. Partagez votre lien de parrainage pour inviter vos amis.</div>';
             return;
-
         }
 
         list.innerHTML='';
 
         members.forEach(member=>{
-
             const level=Number(member.niveau);
-
             const code=member.member_code||member.code_membre||'';
-
             const date=member.created_at||member.date_inscription||null;
 
             const item=document.createElement('div');
-
             item.className='team-member';
 
             const left=document.createElement('div');
-
             const name=document.createElement('strong');
-
             name.textContent=maskMemberCode(code);
 
             const dateText=document.createElement('small');
-
             dateText.textContent='Inscription : '+formatTeamDate(date);
 
             left.appendChild(name);
-
             left.appendChild(dateText);
 
             const badge=document.createElement('span');
-
             badge.className='team-level';
 
             const levelNames={
@@ -1684,114 +807,77 @@ async function loadTeam(){
             badge.textContent=levelNames[level]||'Équipe';
 
             item.appendChild(left);
-
             item.appendChild(badge);
-
             list.appendChild(item);
-
         });
 
     }catch(error){
-
         console.error('Erreur chargement équipe:',error);
-
-        list.innerHTML=
-            '<div class="team-message">Impossible de charger votre équipe : '+escapeHTML(error.message)+'</div>';
-
+        list.innerHTML='<div class="team-message">Impossible de charger votre équipe : '+escapeHTML(error.message)+'</div>';
     }
-
 }
 
-/* =====================================================
-   SECURISER L'AFFICHAGE DES ERREURS
-===================================================== */
-
+/* SECURISER AFFICHAGE ERREURS */
 function escapeHTML(value){
-
     return String(value)
         .replace(/&/g,'&amp;')
         .replace(/</g,'&lt;')
         .replace(/>/g,'&gt;')
         .replace(/"/g,'&quot;')
         .replace(/'/g,'&#039;');
-
 }
 
-/* =====================================================
-   APPLICATION
-===================================================== */
-
+/* APPLICATION */
 async function loadApplication(session){
-
     if(!session){
-
         showAuthScreen();
-
         return;
-
     }
 
-    currentUser=session.user;
-
-    document.getElementById('loading').style.display='none';
-
-    document.getElementById('auth').style.display='none';
-
-    document.getElementById('app').style.display='block';
-
-    document.getElementById('memberPhone').textContent=
-        session.user.phone||'Mon compte';
+    if(isLoadingApplication)return;
+    isLoadingApplication=true;
 
     try{
+        currentUser=session.user;
 
-        await loadMyProfile();
+        document.getElementById('loading').style.display='none';
+        document.getElementById('auth').style.display='none';
+        document.getElementById('app').style.display='block';
 
-        displayReferralLink();
+        document.getElementById('memberPhone').textContent=
+            session.user.phone||'Mon compte';
 
-    }catch(error){
-
-        console.error(error);
-
-        const box=document.getElementById('myReferralLink');
-
-        if(box){
-            box.textContent=error.message;
+        try{
+            await loadMyProfile();
+            displayReferralLink();
+        }catch(error){
+            console.error(error);
+            const box=document.getElementById('myReferralLink');
+            if(box)box.textContent=error.message;
         }
 
+        navigate('homePage',document.querySelector('.nav-item'));
+
+    }finally{
+        isLoadingApplication=false;
     }
-
-    navigate('homePage',document.querySelector('.nav-item'));
-
 }
 
-/* =====================================================
-   ECRAN CONNEXION
-===================================================== */
-
+/* ECRAN AUTHENTIFICATION */
 function showAuthScreen(){
-
     currentUser=null;
-
     currentProfile=null;
-
     currentReferralLink='';
 
     document.getElementById('loading').style.display='none';
-
     document.getElementById('app').style.display='none';
-
     document.getElementById('auth').style.display='block';
 
     initializeReferralCode();
-
 }
 
-/* =====================================================
-   NAVIGATION
-===================================================== */
-
+/* NAVIGATION */
 function navigate(page,element){
-
     document.querySelectorAll('.page').forEach(p=>{
         p.classList.remove('active');
     });
@@ -1802,22 +888,13 @@ function navigate(page,element){
         n.classList.remove('active');
     });
 
-    if(element){
-        element.classList.add('active');
-    }
+    if(element)element.classList.add('active');
 
     window.scrollTo(0,0);
-
 }
 
-/* =====================================================
-   MENUS
-===================================================== */
-
-let previousPage='mePage';
-
+/* MENUS */
 const menuNames={
-
     products:'Mes produits',
     coupons:'Mes coupons',
     finance:'Détails du financement',
@@ -1829,19 +906,13 @@ const menuNames={
     recharge:'Recharge',
     referral:'Référencement',
     agent:'Agent VIP'
-
 };
 
 function openMenu(name){
-
     if(name==='team'){
-
         navigate('teamPage',document.querySelectorAll('.nav-item')[3]);
-
         loadTeam();
-
         return;
-
     }
 
     previousPage=document.querySelector('.page.active')?.id||'mePage';
@@ -1857,148 +928,89 @@ function openMenu(name){
     });
 
     document.getElementById('subPage').classList.add('active');
-
     window.scrollTo(0,0);
-
 }
 
 function goBack(){
-
     document.querySelectorAll('.page').forEach(p=>{
         p.classList.remove('active');
     });
 
     document.getElementById(previousPage).classList.add('active');
-
     window.scrollTo(0,0);
-
 }
 
-/* =====================================================
-   DECONNEXION
-===================================================== */
-
+/* DECONNEXION */
 async function logout(){
-
     if(!confirm('Voulez-vous vraiment vous déconnecter ?'))return;
 
     const {error}=await supabaseClient.auth.signOut();
 
     if(error){
-
         alert(error.message);
-
         return;
-
     }
 
     showAuthScreen();
-
     showAuth('login');
-
 }
 
-/* =====================================================
-   CARROUSEL AUTOMATIQUE 6 PHOTOS
-===================================================== */
-
-let currentSlide=0;
-
+/* CARROUSEL */
 const track=document.getElementById('carouselTrack');
-
 const dots=document.querySelectorAll('#carouselDots span');
 
 function showSlide(index){
-
     currentSlide=index;
-
     track.style.transform=`translateX(-${index*100}%)`;
 
     dots.forEach((dot,i)=>{
         dot.classList.toggle('active',i===index);
     });
-
 }
 
 function nextSlide(){
-
     currentSlide=(currentSlide+1)%6;
-
     showSlide(currentSlide);
-
 }
 
 setInterval(nextSlide,3500);
 
 dots.forEach((dot,index)=>{
-
     dot.addEventListener('click',()=>{
-
         showSlide(index);
-
     });
-
 });
 
-/* =====================================================
-   SESSION AUTOMATIQUE
-===================================================== */
-
+/* SESSION AUTOMATIQUE */
 async function initializeApp(){
-
     initializeReferralCode();
 
     try{
-
         const {data,error}=await supabaseClient.auth.getSession();
 
         if(error)throw error;
 
         if(data.session){
-
             await loadApplication(data.session);
-
         }else{
-
             showAuthScreen();
-
         }
 
     }catch(error){
-
         document.getElementById('loading').textContent=
             'Erreur de connexion : '+error.message;
-
     }
-
 }
 
-/* =====================================================
-   ECOUTE DES CHANGEMENTS DE SESSION
-===================================================== */
-
+/* ECOUTE SESSION */
 supabaseClient.auth.onAuthStateChange((event,session)=>{
-
     if(event==='SIGNED_OUT'){
-
         showAuthScreen();
-
     }
-
-    if(event==='SIGNED_IN'&&session){
-
-        loadApplication(session);
-
-    }
-
 });
 
-/* =====================================================
-   DEMARRAGE
-===================================================== */
-
+/* DEMARRAGE */
 initializeApp();
-
 </script>
 
 </body>
