@@ -535,8 +535,9 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 <div id="adminTransactions" class="admin-section">
 <div class="admin-card">
 <h3>Historique des transactions</h3>
-<p class="admin-note">L'historique global exige une fonction SQL administrateur dédiée. Les règles de sécurité personnelles ne sont pas élargies dans le navigateur.</p>
-<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Membre</th><th>Téléphone</th><th>Type</th><th>Montant</th><th>Description</th><th>Date</th></tr></thead><tbody id="adminTransactionsTable"></tbody></table></div>
+<p class="admin-note">Historique global réservé à l'administrateur. Les opérations sont chargées par une fonction SQL sécurisée, sans élargir les accès personnels des membres.</p>
+<button class="main-button" onclick="loadAdminTransactions()">Actualiser l'historique</button>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Membre</th><th>Téléphone</th><th>Type</th><th>Montant</th><th>Description</th><th>Date</th></tr></thead><tbody id="adminTransactionsTable"><tr><td colspan="6">Appuyez sur « Actualiser l'historique » pour charger les transactions.</td></tr></tbody></table></div>
 </div>
 </div>
 <div id="adminGifts" class="admin-section">
@@ -621,7 +622,6 @@ let adminData={members:[],products:[],transactions:[]};
 let financeEntries=[];
 let financeCurrentFilter='all';
 
-/* Ces deux listes conservent les demandes reçues par les RPC administrateurs. */
 let adminPendingDeposits=[];
 let adminPendingWithdrawals=[];
 
@@ -791,8 +791,6 @@ t.style.display='block';
 setTimeout(()=>t.style.display='none',3000);
 }
 
-/* INSCRIPTION : le code reçu dans ?ref= est transmis au profil par Supabase.
-   Le code est conservé tel quel ; les anciens codes numériques restent valides. */
 document.getElementById('registerForm').addEventListener('submit',async function(e){
 e.preventDefault();
 const button=this.querySelector('button');
@@ -867,8 +865,6 @@ currentProfile=data;
 return data;
 }
 
-/* Un seul champ est utilisé pour créer les liens : profiles.referral_code.
-   Les valeurs existantes, numériques ou alphanumériques, ne sont pas modifiées. */
 function displayReferralLink(){
 const box=document.getElementById('myReferralLink');
 if(!box)return;
@@ -1161,6 +1157,7 @@ currentProfile=null;
 currentReferralLink='';
 adminPendingDeposits=[];
 adminPendingWithdrawals=[];
+withdrawalAccounts=[];
 document.getElementById('loading').style.display='none';
 document.getElementById('app').style.display='none';
 document.getElementById('auth').style.display='block';
@@ -1465,15 +1462,11 @@ msg.className='auth-message error';
 return;
 }
 
-/* La table deposits possède un seul champ reference.
-   Les deux renseignements y sont donc conservés ensemble. */
 const reference='Expéditeur : '+sender+' | Transaction / SMS : '+transactionReference;
 msg.textContent='Envoi de la demande...';
 msg.className='auth-message';
 
 try{
-/* CORRECTION : gold_submit_deposit accepte trois paramètres.
-   L'ancien appel envoyait p_proof_url en trop et faisait échouer la demande. */
 const {data,error}=await supabaseClient.rpc('gold_submit_deposit',{
 p_amount:amount,
 p_payment_method:currentPaymentMethod,
@@ -1502,85 +1495,130 @@ try{
 const {data,error}=await supabaseClient.rpc('gold_get_withdrawal_accounts');
 if(error)throw error;
 withdrawalAccounts=Array.isArray(data)?data:[];
+return withdrawalAccounts;
 }catch(error){
 console.warn('Lecture des coordonnées de retrait :',error.message);
+return [];
 }
 }
 
+/* Un seul compte de retrait peut être lié par membre.
+   Dès qu'un compte existe, les coordonnées sont verrouillées.
+   Toute modification passe uniquement par le service technique GOLD'S. */
 async function renderLinkedWithdrawalAccount(){
 const content=document.getElementById('subContent');
 content.innerHTML='<div class="team-message">Chargement de vos coordonnées...</div>';
 await loadWithdrawalAccounts();
 
-const allMethods=['Airtel Money','M-Pesa / Vodacom','Orange Money','Afrimoney','BEP20','TRC20 (TRX, USDT)'];
-const saved=withdrawalAccounts.filter(account=>allMethods.includes(account.payment_method));
-const savedMethods=saved.map(account=>account.payment_method);
-const available=allMethods.filter(method=>!savedMethods.includes(method));
-
+const saved=withdrawalAccounts.length>0;
 let savedHTML='';
-if(saved.length){
+
+if(saved){
+const account=withdrawalAccounts[0];
 savedHTML=`
 <h3>Vos coordonnées enregistrées</h3>
-<div class="info-box"><span class="locked-label">✓ Enregistrement permanent</span><br><br>Vos coordonnées sont sauvegardées dans votre compte. Elles ne peuvent pas être modifiées directement depuis cette rubrique. Pour toute correction, contactez le service client.</div>
-${saved.map(account=>`<div class="admin-member-card">
-<p><strong>Moyen de retrait :</strong> ${escapeHTML(account.payment_method)}</p>
+<div class="info-box">
+<span class="locked-label">✓ Enregistrement permanent</span><br><br>
+Vos coordonnées sont enregistrées et verrouillées. Elles ne peuvent pas être modifiées depuis votre compte.<br><br>
+<strong>Pour toute modification de votre numéro, titulaire ou moyen de retrait, contactez uniquement le service technique GOLD'S.</strong>
+</div>
+<div class="admin-member-card">
+<p><strong>Moyen de retrait :</strong> ${escapeHTML(account.payment_method||'Non renseigné')}</p>
 <p><strong>Nom du titulaire :</strong> ${escapeHTML(account.account_name||'Non renseigné')}</p>
 <p><strong>Numéro / adresse :</strong> ${escapeHTML(account.account_number||'Non renseigné')}</p>
 <p style="margin-top:8px"><span class="locked-label">Coordonnées verrouillées</span></p>
-</div>`).join('')}
-<a class="support-link" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener">✈ Contacter le service client pour une modification</a>`;
+</div>
+<a class="support-link" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener">✈ Contacter le service technique GOLD'S pour toute modification</a>`;
 }else{
-savedHTML='<div class="info-box">Aucune coordonnée de retrait n\'est encore liée à votre compte. Enregistrez vos informations pour pouvoir effectuer vos demandes de retrait.</div>';
+savedHTML=`
+<div class="info-box">
+Aucune coordonnée de retrait n'est encore liée à votre compte. Vous pouvez enregistrer un seul moyen de retrait.<br><br>
+<strong>Attention :</strong> l'enregistrement est définitif. Pour toute modification ultérieure de votre numéro, titulaire ou moyen de retrait, contactez uniquement le service technique GOLD'S.
+</div>`;
 }
 
 let formHTML='';
-if(available.length){
+if(!saved){
+const allMethods=['Airtel Money','M-Pesa / Vodacom','Orange Money','Afrimoney','BEP20','TRC20 (TRX, USDT)'];
 formHTML=`
 <hr style="border:0;border-top:1px solid #eee;margin:16px 0">
 <h3>Lier un numéro ou une adresse de retrait</h3>
-<p style="color:#666;font-size:13px;margin:8px 0 13px">Saisissez le nom du titulaire, le numéro mobile ou l'adresse crypto, puis choisissez le moyen de retrait.</p>
-<div class="field"><label>Choisir le moyen de retrait</label><select id="linkedPaymentMethod"><option value="">Sélectionner un moyen de retrait</option>${available.map(method=>`<option value="${escapeHTML(method)}">${escapeHTML(method)}</option>`).join('')}</select></div>
+<p style="color:#666;font-size:13px;margin:8px 0 13px">Saisissez les coordonnées exactes du titulaire, puis choisissez un seul moyen de retrait.</p>
+<div class="field"><label>Choisir le moyen de retrait</label><select id="linkedPaymentMethod"><option value="">Sélectionner un moyen de retrait</option>${allMethods.map(method=>`<option value="${escapeHTML(method)}">${escapeHTML(method)}</option>`).join('')}</select></div>
 <div class="field"><label>Nom du titulaire / propriétaire</label><input id="linkedAccountName" type="text" maxlength="100" placeholder="Nom et prénom du titulaire"></div>
 <div class="field"><label>Numéro de retrait ou adresse du portefeuille</label><input id="linkedAccountNumber" type="text" maxlength="160" placeholder="Numéro mobile ou adresse crypto"></div>
 <button class="main-button" onclick="saveLinkedWithdrawalAccount()">Enregistrer définitivement</button>
+<p class="amount-note">Pour toute correction après enregistrement, contactez uniquement le service technique GOLD'S.</p>
 <p id="linkedAccountMessage" class="auth-message"></p>`;
 }else{
-formHTML='<div class="info-box">Tous les moyens proposés sont déjà liés à votre compte. Pour toute modification, contactez le service client.</div>';
+formHTML='<div class="info-box">Un seul compte de retrait est autorisé par membre. Pour remplacer ou corriger vos coordonnées, contactez uniquement le service technique GOLD\'S.</div>';
 }
+
 content.innerHTML=`<h3>Lier un numéro de retrait</h3>${savedHTML}${formHTML}`;
 }
 
 async function saveLinkedWithdrawalAccount(){
+const message=document.getElementById('linkedAccountMessage');
+if(!message)return;
+
 const method=document.getElementById('linkedPaymentMethod')?.value;
 const name=document.getElementById('linkedAccountName')?.value.trim();
 const account=document.getElementById('linkedAccountNumber')?.value.trim();
-const message=document.getElementById('linkedAccountMessage');
-if(!message)return;
+
 if(!method||!name||!account){
 message.textContent='Choisissez un moyen de retrait et remplissez le nom ainsi que le numéro ou l’adresse.';
 message.className='auth-message error';
 return;
 }
-if(name.length<3||account.length<6){
+
+if(name.length<2||account.length<5){
 message.textContent='Vérifiez le nom et le numéro ou l’adresse saisis.';
 message.className='auth-message error';
 return;
 }
-message.textContent='Enregistrement sécurisé en cours...';
+
+/* Vérification avant l'enregistrement pour éviter de présenter comme nouveau
+   un compte qui était déjà lié au membre. */
+message.textContent='Vérification de votre compte...';
 message.className='auth-message';
+
 try{
+await loadWithdrawalAccounts();
+
+if(withdrawalAccounts.length>0){
+message.textContent='Un compte de retrait est déjà enregistré. Pour toute modification, contactez uniquement le service technique GOLD’S.';
+message.className='auth-message';
+await renderLinkedWithdrawalAccount();
+return;
+}
+
+message.textContent='Enregistrement sécurisé en cours...';
 const {data,error}=await supabaseClient.rpc('gold_save_withdrawal_account',{
 p_payment_method:method,
 p_account_name:name,
 p_account_number:account
 });
 if(error)throw error;
+
 await loadWithdrawalAccounts();
+
+const savedAccount=withdrawalAccounts.find(item=>
+item.payment_method===method&&
+String(item.account_name||'').trim()===name&&
+String(item.account_number||'').trim()===account
+);
+
+if(!savedAccount){
 await renderLinkedWithdrawalAccount();
-alert('Vos coordonnées de retrait ont été enregistrées.');
+alert('Un compte de retrait est déjà associé à votre compte. Pour toute modification, contactez uniquement le service technique GOLD’S.');
+return;
+}
+
+await renderLinkedWithdrawalAccount();
+alert('Vos coordonnées de retrait ont été enregistrées définitivement.');
 }catch(error){
-console.error(error);
-message.textContent='Enregistrement impossible : '+error.message+'. Vérifiez que la fonction SQL gold_save_withdrawal_account prend en charge ce moyen de retrait.';
+console.error('Enregistrement du compte de retrait :',error);
+message.textContent='Enregistrement impossible pour le moment. Pour toute assistance, contactez uniquement le service technique GOLD’S.';
 message.className='auth-message error';
 }
 }
@@ -1607,15 +1645,30 @@ function onWithdrawMethodChange(){
 const method=document.getElementById('withdrawMethod').value;
 const area=document.getElementById('withdrawAccountArea');
 if(!method){
-area.innerHTML='<div class="info-box">Choisissez votre moyen de retrait pour vérifier vos coordonnées enregistrées.</div>';
+area.innerHTML='<div class="info-box">Choisissez le moyen de retrait enregistré sur votre compte.</div>';
 return;
 }
+
 const account=withdrawalAccounts.find(a=>a.payment_method===method);
 if(account){
-area.innerHTML=`<div class="info-box"><span class="locked-label">✓ Coordonnées enregistrées</span><br><br><strong>${escapeHTML(method)}</strong><br>Nom du titulaire : <strong>${escapeHTML(account.account_name||'Non renseigné')}</strong><br>Numéro / adresse : <strong>${escapeHTML(account.account_number||'Non renseigné')}</strong></div>`;
-}else{
-area.innerHTML=`<div class="info-box">Vous n'avez pas encore lié de coordonnées pour ce moyen de retrait. Enregistrez d'abord vos informations dans la rubrique « Moi », puis « Lier un numéro de retrait ».</div><button class="secondary-button" onclick="openMenu('wallet')">Lier mes coordonnées de retrait</button>`;
+area.innerHTML=`<div class="info-box"><span class="locked-label">✓ Coordonnées enregistrées</span><br><br><strong>${escapeHTML(method)}</strong><br>Nom du titulaire : <strong>${escapeHTML(account.account_name||'Non renseigné')}</strong><br>Numéro / adresse : <strong>${escapeHTML(account.account_number||'Non renseigné')}</strong><br><br>Pour toute modification de ces coordonnées, contactez uniquement le service technique GOLD'S.</div>`;
+return;
 }
+
+if(withdrawalAccounts.length>0){
+const saved=withdrawalAccounts[0];
+area.innerHTML=`
+<div class="info-box">
+Votre compte de retrait est déjà lié au moyen suivant : <strong>${escapeHTML(saved.payment_method||'Non renseigné')}</strong>.<br><br>
+Pour changer de moyen de retrait ou modifier votre numéro, contactez uniquement le service technique GOLD'S.
+</div>
+<a class="support-link" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener">✈ Contacter le service technique GOLD'S</a>`;
+return;
+}
+
+area.innerHTML=`
+<div class="info-box">Vous n'avez pas encore lié de coordonnées pour ce moyen de retrait. Enregistrez d'abord vos informations dans la rubrique « Moi », puis « Lier un numéro de retrait ».</div>
+<button class="secondary-button" onclick="openMenu('wallet')">Lier mes coordonnées de retrait</button>`;
 }
 
 async function submitWithdrawal(){
@@ -1629,12 +1682,18 @@ msg.textContent='Choisissez un moyen de retrait.';
 msg.className='auth-message error';
 return;
 }
+
 const account=withdrawalAccounts.find(a=>a.payment_method===method);
 if(!account){
+if(withdrawalAccounts.length>0){
+msg.textContent='Vos coordonnées de retrait sont déjà liées à un autre moyen. Pour toute modification, contactez uniquement le service technique GOLD’S.';
+}else{
 msg.textContent='Liez d’abord vos coordonnées de retrait dans votre espace personnel.';
+}
 msg.className='auth-message error';
 return;
 }
+
 if(!Number.isSafeInteger(amount)||amount<5000){
 msg.textContent='Le retrait minimum est de 5 000 FC.';
 msg.className='auth-message error';
@@ -1645,6 +1704,7 @@ msg.textContent='Entrez votre mot de passe de 6 chiffres.';
 msg.className='auth-message error';
 return;
 }
+
 msg.textContent='Vérification du mot de passe...';
 msg.className='auth-message';
 
@@ -1653,12 +1713,14 @@ const phone=currentUser?.phone;
 if(!phone)throw new Error('Numéro du compte introuvable.');
 const {error:authError}=await supabaseClient.auth.signInWithPassword({phone,password});
 if(authError)throw new Error('Mot de passe incorrect.');
+
 msg.textContent='Envoi sécurisé de la demande...';
 const {data,error}=await supabaseClient.rpc('gold_submit_withdrawal',{
 p_amount:amount,
 p_payment_method:method
 });
 if(error)throw error;
+
 msg.textContent='Votre demande de retrait a été enregistrée. Elle est en attente de traitement par l’administration.';
 msg.className='auth-message success';
 document.getElementById('withdrawAmount').value='';
@@ -1667,7 +1729,7 @@ await loadWallet();
 document.getElementById('withdrawBalance').textContent=document.getElementById('walletBalance').textContent;
 }catch(error){
 console.error(error);
-msg.textContent='Retrait non envoyé : '+error.message+'. Vérifiez que la fonction SQL sécurisée prend en charge le moyen sélectionné.';
+msg.textContent='Retrait non envoyé : '+error.message;
 msg.className='auth-message error';
 }
 }
@@ -1679,7 +1741,7 @@ content.innerHTML=`
 <p style="margin:8px 0;color:#666">Retrouvez le contact officiel de notre service client.</p>
 <a class="support-link" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener">✈ Assistance Telegram</a>
 <a class="support-link" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener">✈ Communauté Telegram GOLD'S</a>
-<p class="amount-note">Le lien fourni commence par t.me et ouvre Telegram. Pour un groupe WhatsApp, ajoutez un véritable lien d'invitation WhatsApp dans les paramètres.</p>
+<p class="amount-note">Pour toute modification de numéro ou de moyen de retrait, contactez uniquement le service technique GOLD'S.</p>
 <button class="main-button" onclick="navigate('servicePage',document.querySelectorAll('.nav-item')[2]);loadChat()">Ouvrir le chat direct</button>`;
 }
 
@@ -2388,7 +2450,6 @@ if(['rejected','refused','failed','cancelled'].includes(value))return '<span cla
 return '<span class="status-text pending">En attente</span>';
 }
 
-/* DÉTAILS D'UNE DEMANDE : affiche aussi les coordonnées de réception du dépôt. */
 function viewRequestDetails(type,requestId){
 const list=type==='deposit'?adminPendingDeposits:adminPendingWithdrawals;
 const item=list.find(row=>String(row.id)===String(requestId));
@@ -2441,12 +2502,7 @@ alert(
 'Statut : '+(item.status||'pending')
 );
 }
-}
 
-/* CORRECTION PRINCIPALE :
-   Les anciennes requêtes SELECT directes étaient bloquées par RLS.
-   L'administration utilise maintenant les RPC SECURITY DEFINER
-   déjà installées dans Supabase. */
 async function loadAdminRequests(){
 if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin'){
 alert('Accès administrateur refusé.');
@@ -2574,11 +2630,50 @@ box.innerHTML='<tr><td colspan="8">'+escapeHTML(error.message)+'</td></tr>';
 }
 }
 
-/* La lecture globale de l'historique doit rester une RPC administrateur.
-   Ne pas utiliser un SELECT direct ici : RLS ne donne accès qu'aux données propres. */
+/* Historique global : la fonction SQL installée vérifie elle-même
+   le rôle administrateur et renvoie uniquement les données nécessaires.
+   Aucun SELECT global direct n'est effectué depuis le navigateur. */
 async function loadAdminTransactions(){
 const box=document.getElementById('adminTransactionsTable');
-box.innerHTML='<tr><td colspan="6">La consultation globale de l’historique nécessite une fonction SQL administrateur dédiée.</td></tr>';
+if(!box)return;
+
+if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin'){
+box.innerHTML='<tr><td colspan="6">Accès administrateur refusé.</td></tr>';
+return;
+}
+
+box.innerHTML='<tr><td colspan="6">Chargement de l’historique global...</td></tr>';
+
+try{
+const {data,error}=await supabaseClient.rpc('gold_admin_list_all_transactions',{
+p_limit:100,
+p_offset:0
+});
+
+if(error)throw error;
+
+adminData.transactions=Array.isArray(data)?data:[];
+
+if(!adminData.transactions.length){
+box.innerHTML='<tr><td colspan="6">Aucune transaction enregistrée.</td></tr>';
+return;
+}
+
+box.innerHTML=adminData.transactions.map(item=>`
+<tr>
+<td>${escapeHTML(item.member_name||'Membre')}</td>
+<td>${escapeHTML(item.member_phone||'Non renseigné')}</td>
+<td>${escapeHTML(item.transaction_type||'Non renseigné')}</td>
+<td><strong>${money(item.amount_cdf)}</strong></td>
+<td>${escapeHTML(item.description||'—')}</td>
+<td>${escapeHTML(formatFinanceDate(item.created_at))}</td>
+</tr>
+`).join('');
+
+}catch(error){
+console.error('Historique global administrateur :',error);
+box.innerHTML='<tr><td colspan="6">Historique indisponible : '+escapeHTML(error.message)+'</td></tr>';
+}
 }
 
 async function logout(){
