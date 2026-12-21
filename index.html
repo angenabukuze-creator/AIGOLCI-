@@ -130,6 +130,11 @@ button{cursor:pointer}
 .team-member small{color:#888}
 .team-level{background:#f5f0df;color:var(--navy);padding:6px 8px;border-radius:15px;font-size:11px;font-weight:bold}
 .team-message{background:white;border-radius:10px;padding:17px;text-align:center;color:#777;line-height:1.6}
+
+.team-hero{background:linear-gradient(125deg,var(--navy),var(--navy2));border-radius:15px;padding:19px;color:white;display:flex;align-items:center;justify-content:space-between;margin:3px 0 14px;box-shadow:var(--shadow)}
+.team-eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--gold);font-weight:bold}.team-hero h2{font-size:22px;margin:7px 0}.team-hero p{font-size:12px;color:#e4e8ef;line-height:1.5}.team-hero-icon{width:55px;height:55px;border:1px solid #d4af3780;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:30px;flex-shrink:0}
+.team-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}.team-summary-card{background:white;border-radius:12px;padding:13px 11px;border-left:4px solid var(--gold);box-shadow:var(--shadow);min-width:0}.team-summary-card span,.team-summary-card small{display:block;color:#737b86;font-size:11px}.team-summary-card strong{display:block;color:var(--navy);font-size:17px;margin:7px 0;overflow-wrap:anywhere}.team-summary-card small{font-size:10px}
+.team-invite-box{border:1px solid #e8dfc3}.team-level-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.team-level-card{background:white;padding:13px;border-radius:11px;box-shadow:var(--shadow);border-top:3px solid var(--gold)}.team-level-top{display:flex;justify-content:space-between;align-items:center;color:var(--navy);font-size:13px}.team-level-top span{background:#f5f0df;color:#80620b;padding:4px 7px;border-radius:12px;font-size:11px;font-weight:bold}.team-level-card>strong{display:block;font-size:24px;color:var(--navy);margin:11px 0 4px}.team-level-card small{color:#777;font-size:11px}.team-filter-row{display:flex;gap:7px;overflow-x:auto;margin:0 0 12px}.team-filter{min-width:48px;border:1px solid #e6dfcb;background:white;color:var(--navy);padding:9px 13px;border-radius:20px;font-weight:bold}.team-filter.active{background:var(--navy);border-color:var(--navy);color:var(--gold)}.team-rules{background:white;border-radius:12px;padding:15px;margin:15px 0;box-shadow:var(--shadow)}.team-rules h3{color:var(--navy);font-size:15px;margin-bottom:12px}.team-rule{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f0eee8;line-height:1.45}.team-rule b{min-width:75px;color:#9a7614;font-size:12px}.team-rule span{font-size:12px;color:#555}.team-rule-note{margin-top:12px;background:#f8f5e9;border-radius:8px;padding:11px;color:#65531e;font-size:11px;line-height:1.6}.team-member{border:1px solid #eee9dc}.team-member .team-level{white-space:nowrap}
 .bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:68px;background:white;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -3px 12px #0001;z-index:30}
 .nav-item{flex:1;text-align:center;color:#aaa;font-size:11px;cursor:pointer;padding:6px 0}
 .nav-icon{display:block;font-size:22px;margin-bottom:3px}
@@ -406,25 +411,46 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 </section>
 
 <section id="teamPage" class="page">
-<h2 class="section-title">Mon équipe</h2>
-<div class="referral-box">
-<h3>👥 Mon lien de parrainage</h3>
-<p>Partagez votre lien personnel pour inviter vos amis.</p>
-<div id="myReferralLink" class="referral-link">Chargement...</div>
-<button class="copy-button" onclick="copyReferralLink()">Copier mon lien</button>
-<p id="copyMessage" style="margin-top:9px;text-align:center"></p>
+<div class="team-hero">
+  <div><span class="team-eyebrow">GOLD'S • PARRAINAGE</span><h2>Mon équipe</h2><p>Suivez les membres de votre réseau sur quatre niveaux.</p></div>
+  <div class="team-hero-icon">♧</div>
 </div>
-<h2 class="section-title">Commissions par niveau</h2>
-<div class="level-grid">
-<div class="level-card"><strong>10 %</strong><span>G1</span></div>
-<div class="level-card"><strong>3 %</strong><span>G2</span></div>
-<div class="level-card"><strong>1 %</strong><span>G3</span></div>
-<div class="level-card"><strong>1 %</strong><span>G4</span></div>
+<div class="team-summary-grid">
+  <div class="team-summary-card"><span>Équipe totale</span><strong id="teamCountTotal">0</strong><small>Membres A à D</small></div>
+  <div class="team-summary-card"><span>Invités directs</span><strong id="teamCountDirect">0</strong><small>Niveau A</small></div>
+  <div class="team-summary-card"><span>Commission totale</span><strong id="teamCommissionTotal">0 FC</strong><small>Déjà créditée</small></div>
+  <div class="team-summary-card"><span>Gains aujourd'hui</span><strong id="teamCommissionToday">0 FC</strong><small>Commissions du jour</small></div>
 </div>
-<div class="info-box">Les commissions sont calculées par le système sécurisé uniquement après validation effective d'un dépôt admissible du membre concerné. Les commissions en attente ne constituent pas un solde retirable.</div>
-<h2 class="section-title">Membres inscrits avec mon lien</h2>
-<div class="level-grid"><div class="level-card"><strong id="teamCountDirect">0</strong><span>Membres directs</span></div></div>
-<div id="teamList" class="team-list"></div>
+<div class="referral-box team-invite-box">
+  <h3>👥 Inviter des amis</h3><p>Partagez votre lien personnel. Les membres inscrits avec ce lien rejoignent votre équipe.</p>
+  <div id="myReferralLink" class="referral-link">Chargement...</div>
+  <button class="copy-button" onclick="copyReferralLink()">Copier mon lien d'invitation</button>
+  <p id="copyMessage" style="margin-top:9px;text-align:center"></p>
+</div>
+<h2 class="section-title">Répartition de mon équipe</h2>
+<div class="team-level-grid">
+  <div class="team-level-card"><div class="team-level-top"><b>Niveau A</b><span>10 %</span></div><strong id="teamCountA">0</strong><small>Membres directs</small></div>
+  <div class="team-level-card"><div class="team-level-top"><b>Niveau B</b><span>3 %</span></div><strong id="teamCountB">0</strong><small>Deuxième niveau</small></div>
+  <div class="team-level-card"><div class="team-level-top"><b>Niveau C</b><span>1 %</span></div><strong id="teamCountC">0</strong><small>Troisième niveau</small></div>
+  <div class="team-level-card"><div class="team-level-top"><b>Niveau D</b><span>1 %</span></div><strong id="teamCountD">0</strong><small>Quatrième niveau</small></div>
+</div>
+<h2 class="section-title">Membres par niveau</h2>
+<div class="team-filter-row">
+  <button class="team-filter active" onclick="filterTeamLevel('all',this)">Tous</button>
+  <button class="team-filter" onclick="filterTeamLevel('A',this)">A</button>
+  <button class="team-filter" onclick="filterTeamLevel('B',this)">B</button>
+  <button class="team-filter" onclick="filterTeamLevel('C',this)">C</button>
+  <button class="team-filter" onclick="filterTeamLevel('D',this)">D</button>
+</div>
+<div id="teamList" class="team-list"><div class="team-message">Chargement de votre équipe...</div></div>
+<div class="team-rules">
+  <h3>Règles des commissions</h3>
+  <div class="team-rule"><b>A — 10 %</b><span>Commission sur les dépôts validés des membres directement parrainés.</span></div>
+  <div class="team-rule"><b>B — 3 %</b><span>Commission sur les dépôts validés du deuxième niveau.</span></div>
+  <div class="team-rule"><b>C — 1 %</b><span>Commission sur les dépôts validés du troisième niveau.</span></div>
+  <div class="team-rule"><b>D — 1 %</b><span>Commission sur les dépôts validés du quatrième niveau.</span></div>
+  <p class="team-rule-note">Important : une commission est déclenchée uniquement lorsqu'un dépôt réel est validé par l'administration. L'achat d'un produit n'est pas une condition pour recevoir une commission. Une demande en attente ou rejetée ne génère aucune commission.</p>
+</div>
 <button class="copy-button" onclick="loadTeam()">Actualiser mon équipe</button>
 </section>
 
@@ -920,40 +946,70 @@ message.style.color='var(--red)';
 }
 }
 
+let cachedTeamMembers=[];
+let currentTeamFilter='all';
+
+function filterTeamLevel(level,button){
+ currentTeamFilter=level;
+ document.querySelectorAll('.team-filter').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ renderTeamMembers();
+}
+
+function renderTeamMembers(){
+ const list=document.getElementById('teamList');
+ if(!list)return;
+ const members=currentTeamFilter==='all'?cachedTeamMembers:cachedTeamMembers.filter(m=>String(m.level_code||'').toUpperCase()===currentTeamFilter);
+ if(!members.length){
+  list.innerHTML='<div class="team-message">'+(cachedTeamMembers.length?'Aucun membre dans ce niveau.':'Aucun membre pour le moment. Partagez votre lien d’invitation.')+'</div>';
+  return;
+ }
+ list.innerHTML='';
+ members.forEach(member=>{
+  const item=document.createElement('div');item.className='team-member';
+  const left=document.createElement('div');
+  const title=document.createElement('strong');title.textContent=member.full_name&&member.full_name!=='Membre'?member.full_name:(member.phone||"Membre GOLD'S");
+  const phone=document.createElement('small');phone.textContent=(member.phone||'Téléphone non disponible')+' • Inscription : '+(member.created_at?new Date(member.created_at).toLocaleDateString('fr-FR'):'—');
+  left.append(title,phone);
+  const badge=document.createElement('span');badge.className='team-level';badge.textContent='Niveau '+String(member.level_code||'?')+' • '+(member.status||'Actif');
+  item.append(left,badge);list.appendChild(item);
+ });
+}
+
 async function loadTeam(){
-const list=document.getElementById('teamList');
-if(!list||!currentUser)return;
-list.innerHTML='<div class="team-message">Chargement...</div>';
-try{
-const {data,error}=await supabaseClient.rpc('gold_get_direct_team');
-if(error)throw error;
-const members=Array.isArray(data)?data:[];
-document.getElementById('teamCountDirect').textContent=members.length;
-if(!members.length){
-list.innerHTML='<div class="team-message">Aucun membre direct pour le moment. Partagez votre lien de parrainage.</div>';
-return;
-}
-list.innerHTML='';
-members.forEach(member=>{
-const item=document.createElement('div');
-item.className='team-member';
-const left=document.createElement('div');
-const phone=document.createElement('strong');
-phone.textContent=member.phone||'Numéro non disponible';
-const date=document.createElement('small');
-date.textContent='Inscription : '+(member.created_at?new Date(member.created_at).toLocaleDateString('fr-FR'):'Non disponible');
-left.append(phone,date);
-const badge=document.createElement('span');
-badge.className='team-level';
-badge.textContent='G1';
-item.append(left,badge);
-list.appendChild(item);
-});
-}catch(error){
-console.error(error);
-document.getElementById('teamCountDirect').textContent='—';
-list.innerHTML='<div class="team-message">La liste directe nécessite la fonction SQL sécurisée gold_get_direct_team. '+escapeHTML(error.message)+'</div>';
-}
+ const list=document.getElementById('teamList');
+ if(!list||!currentUser)return;
+ list.innerHTML='<div class="team-message">Chargement de votre équipe...</div>';
+ try{
+  const {data,error}=await supabaseClient.rpc('gold_get_team_4_levels');
+  if(error)throw error;
+  cachedTeamMembers=Array.isArray(data)?data:[];
+  const counts={A:0,B:0,C:0,D:0};
+  cachedTeamMembers.forEach(m=>{const level=String(m.level_code||'').toUpperCase();if(Object.prototype.hasOwnProperty.call(counts,level))counts[level]++;});
+  Object.entries(counts).forEach(([level,count])=>{const el=document.getElementById('teamCount'+level);if(el)el.textContent=count;});
+  document.getElementById('teamCountTotal').textContent=cachedTeamMembers.length;
+  document.getElementById('teamCountDirect').textContent=counts.A;
+  currentTeamFilter='all';
+  document.querySelectorAll('.team-filter').forEach((b,i)=>b.classList.toggle('active',i===0));
+  renderTeamMembers();
+  // Ces montants proviennent uniquement des commissions déjà inscrites dans le portefeuille du membre connecté.
+  const {data:transactions,error:txError}=await supabaseClient.from('aigolci_wallet_transactions')
+   .select('transaction_type,amount_cdf,created_at').eq('user_id',currentUser.id).eq('transaction_type','referral_commission');
+  if(txError)throw txError;
+  const rows=Array.isArray(transactions)?transactions:[];
+  const total=rows.reduce((sum,r)=>sum+Number(r.amount_cdf||0),0);
+  const today=rows.filter(r=>isToday(r.created_at)).reduce((sum,r)=>sum+Number(r.amount_cdf||0),0);
+  document.getElementById('teamCommissionTotal').textContent=money(total);
+  document.getElementById('teamCommissionToday').textContent=money(today);
+ }catch(error){
+  console.error("Chargement équipe GOLD\'S :",error);
+  document.getElementById('teamCountTotal').textContent='—';
+  document.getElementById('teamCountDirect').textContent='—';
+  ['A','B','C','D'].forEach(level=>{const el=document.getElementById('teamCount'+level);if(el)el.textContent='—';});
+  document.getElementById('teamCommissionTotal').textContent='—';
+  document.getElementById('teamCommissionToday').textContent='—';
+  list.innerHTML='<div class="team-message">Impossible de charger votre équipe. Vérifiez que la fonction SQL gold_get_team_4_levels est bien installée. Détail : '+escapeHTML(error.message)+'</div>';
+ }
 }
 
 function normalizedStatus(value){
