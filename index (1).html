@@ -1,0 +1,2969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101D35">
+<meta name="description" content="GOLD'S - Plateforme dédiée aux matières premières et équipements miniers en RDC.">
+<title>GOLD'S - Plateforme</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+--navy:#101D35;--navy2:#1D3152;--gold:#D4AF37;--amber:#F2A900;
+--slate:#526174;--ivory:#F8F7F2;--white:#fff;--blue:#1769AA;
+--red:#8B1538;--green:#176B35;--border:#e5e3dc;--shadow:0 4px 14px #101d3512
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:var(--ivory);color:#222;padding-bottom:90px;font-size:14px}
+header{height:65px;background:linear-gradient(120deg,var(--navy),var(--navy2));display:none;align-items:center;justify-content:space-between;padding:0 16px;color:white;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px #0002}
+.logo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:bold;letter-spacing:4px;color:var(--gold)}
+.logo-mark{width:43px;height:43px;display:flex;align-items:center;justify-content:center;position:relative;border:2px solid var(--gold);border-radius:50%;font-size:31px;font-family:Georgia,serif;font-weight:bold;letter-spacing:0;color:var(--gold);text-shadow:0 0 7px #d4af3766}
+.logo-mark::before{content:"";position:absolute;width:23px;height:2px;background:var(--gold);left:8px;top:20px}
+.logo-mark::after{content:"";position:absolute;width:2px;height:12px;background:var(--gold);right:8px;top:15px}
+.language-area{position:relative}
+.language-button{border:1px solid #d4af3780;background:#ffffff12;color:white;border-radius:20px;padding:8px 11px;font-size:13px;font-weight:bold}
+.language-menu{display:none;position:absolute;right:0;top:43px;width:165px;background:white;border-radius:10px;box-shadow:var(--shadow);overflow:hidden;z-index:100}
+.language-menu button{width:100%;padding:12px;border:0;background:white;text-align:left;font-size:13px;color:var(--navy)}
+.language-menu button:hover{background:#f5f0df}
+.page{display:none;padding:14px}.page.active{display:block}
+button{cursor:pointer}
+#loading{text-align:center;padding:35px;color:var(--gold)}
+.auth-container{max-width:440px;margin:30px auto;background:white;padding:24px 18px;border-radius:16px;box-shadow:var(--shadow)}
+.auth-title{text-align:center;color:var(--navy);font-size:21px;margin-bottom:9px}
+.auth-description{text-align:center;color:#777;margin-bottom:20px;line-height:1.5}
+.auth-tabs{display:flex;margin-bottom:20px;background:#f2f0e8;border-radius:9px;padding:4px}
+.auth-tabs button{flex:1;border:0;padding:11px 5px;border-radius:7px;background:transparent;font-size:14px;font-weight:bold;color:#555}
+.auth-tabs button.selected{background:var(--navy);color:var(--gold)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:bold;margin-bottom:7px;font-size:13px}
+.field input,.field select,.field textarea{width:100%;min-height:43px;border:1px solid #ddd;border-radius:9px;padding:10px;font-size:14px;outline:none;background:white}
+.field textarea{min-height:100px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.phone-box{display:flex;gap:7px}
+.phone-prefix{display:flex;align-items:center;justify-content:center;background:#f5f0df;color:var(--navy);font-weight:bold;padding:0 10px;border-radius:9px;border:1px solid #e6d69b;white-space:nowrap}
+.phone-box input{flex:1;min-width:0}
+.main-button,.copy-button{width:100%;min-height:43px;border:0;border-radius:9px;background:linear-gradient(120deg,var(--gold),var(--amber));color:var(--navy);font-size:14px;font-weight:bold;margin-top:7px}
+.main-button:disabled{opacity:.6;cursor:not-allowed}
+.secondary-button{width:100%;min-height:42px;border:1px solid var(--navy);border-radius:9px;background:white;color:var(--navy);font-size:13px;font-weight:bold;margin-top:8px}
+.danger-button{width:100%;min-height:42px;border:0;border-radius:9px;background:#8B1538;color:white;font-size:13px;font-weight:bold;margin-top:8px}
+.auth-message{text-align:center;margin-top:13px;font-size:13px;line-height:1.5}
+.error{color:#B71C1C}.success{color:var(--green)}
+#connectionScreen{display:none;position:fixed;inset:0;background:#fffffff5;z-index:1000;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+.loader{width:50px;height:50px;border:5px solid #eee8d5;border-top:5px solid var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:20px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#successToast{display:none;position:fixed;top:75px;left:5%;width:90%;padding:13px;background:var(--navy);color:var(--gold);text-align:center;border-radius:10px;z-index:900;font-weight:bold}
+.carousel{position:relative;width:100%;height:230px;overflow:hidden;margin:0 auto 15px;border-radius:0 0 16px 16px}
+.carousel-track{display:flex;height:100%;transition:transform .7s ease}
+.slide{min-width:100%;height:100%;padding:0 4px}
+.slide img{width:100%;height:100%;object-fit:cover;border-radius:15px}
+.carousel-dots{position:absolute;bottom:10px;left:0;width:100%;display:flex;justify-content:center;gap:7px}
+.carousel-dots span{width:8px;height:8px;border-radius:50%;background:#ffffff88;cursor:pointer}
+.carousel-dots span.active{width:20px;border-radius:8px;background:var(--gold)}
+.notification{background:white;border-radius:12px;min-height:48px;display:flex;align-items:center;padding:0 12px;margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
+.bell{font-size:21px;margin-right:10px}
+.notification-text{white-space:nowrap;color:#555;font-size:12px;animation:scrollText 18s linear infinite}
+@keyframes scrollText{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.action-card{background:white;min-height:105px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;box-shadow:var(--shadow);cursor:pointer;border-top:4px solid var(--gold)}
+.action-card.withdraw{border-top-color:var(--blue)}
+.action-icon{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:27px;color:var(--navy);background:linear-gradient(140deg,#f5df91,var(--gold))}
+.withdraw .action-icon{background:linear-gradient(140deg,#294c78,#101D35);color:white}
+.action-card strong{font-size:14px}
+.section-title{font-size:17px;margin:19px 0 12px;color:var(--navy)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:20px}
+.service-card{background:white;min-height:100px;border-radius:13px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;padding:10px 4px;box-shadow:var(--shadow);cursor:pointer;text-align:center}
+.service-card .icon{font-size:29px}
+.service-card strong{font-size:12px;color:var(--navy)}
+.home-information{background:white;padding:15px;border-radius:14px;margin-bottom:14px;box-shadow:var(--shadow)}
+.home-information img{width:100%;height:165px;object-fit:cover;border-radius:9px;margin-bottom:12px}
+.home-information h2{color:var(--navy);margin-bottom:9px;font-size:17px}
+.home-information p{font-size:13px;line-height:1.7;color:#444;white-space:pre-line}
+.invest-intro{background:white;padding:15px;border-radius:12px;margin-bottom:14px;box-shadow:var(--shadow)}
+.invest-intro h2{color:var(--navy);font-size:18px;margin-bottom:7px}
+.invest-intro p{color:#666;line-height:1.5;font-size:13px}
+.product-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
+.product-tab{border:0;border-radius:8px;background:white;color:#555;padding:11px 4px;font-size:13px;font-weight:bold;box-shadow:var(--shadow)}
+.product-tab.active{background:var(--navy);color:var(--gold)}
+.product-list{display:flex;flex-direction:column;gap:13px}
+.product-card{background:white;border-radius:13px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
+.product-photo{width:100%;height:175px;object-fit:cover;display:block;background:#eee}
+.product-content{padding:13px}
+.product-name{font-size:16px;font-weight:bold;color:var(--navy);margin-bottom:9px}
+.product-price{font-size:18px;font-weight:bold;color:#8B1538;margin-bottom:12px}
+.product-details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.product-detail{background:#f7f6f1;padding:10px 8px;border-radius:8px;min-height:53px}
+.product-detail span{display:block;color:#666;font-size:11px;margin-bottom:5px}
+.product-detail strong{display:block;color:#222;font-size:12px}
+.product-category-badge{display:inline-block;background:#f5f0df;color:var(--navy);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;margin-bottom:8px}
+.buy-button{width:100%;height:43px;margin-top:12px;border:0;border-radius:9px;background:linear-gradient(120deg,var(--gold),var(--amber));color:var(--navy);font-size:14px;font-weight:bold;box-shadow:0 3px 8px #d4af3733}
+.category-placeholder{background:white;padding:25px 15px;border-radius:12px;text-align:center;color:#687386;line-height:1.7;box-shadow:var(--shadow)}
+.category-placeholder strong{display:block;color:var(--navy);font-size:15px;margin-bottom:7px}
+.profile-top{background:white;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:11px;margin-bottom:15px;font-weight:bold}
+.vip{color:#b58b17}
+.wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wallet-card{min-height:105px;border-radius:15px;padding:15px 11px;background:linear-gradient(130deg,var(--navy2),var(--navy));color:white;box-shadow:var(--shadow);border-bottom:3px solid var(--gold)}
+.wallet-card h3{font-size:13px;font-weight:normal;line-height:1.5;margin-bottom:10px}
+.wallet-card strong{font-size:18px;color:var(--gold)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-card{background:white;padding:14px 11px;border-radius:13px;box-shadow:var(--shadow);border-top:4px solid var(--gold)}
+.stat-card p{color:#777;line-height:1.5;margin-bottom:6px;font-size:12px}
+.stat-card strong{font-size:16px}
+.menu-item{background:white;border-radius:10px;padding:11px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:bold;cursor:pointer}
+.menu-left{display:flex;align-items:center;gap:11px}
+.menu-icon{width:39px;height:39px;border-radius:11px;background:linear-gradient(130deg,var(--navy2),var(--navy));display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:19px}
+.arrow{color:#8a805f;font-size:21px}
+.empty-card{background:white;padding:20px 15px;text-align:center;border-radius:12px;line-height:1.6;color:#666}
+.back-button{background:var(--navy);color:var(--gold);border:0;padding:10px 15px;border-radius:8px;margin-bottom:13px;font-weight:bold}
+.referral-box{background:white;padding:15px;border-radius:13px;box-shadow:var(--shadow);margin-bottom:15px}
+.referral-box h3{color:var(--navy);margin-bottom:9px;font-size:15px}
+.referral-box p{color:#666;line-height:1.5;margin-bottom:10px;font-size:13px}
+.referral-link{width:100%;min-height:42px;border:1px solid #e5d8aa;background:#faf8f0;border-radius:8px;padding:10px;color:var(--navy);font-size:12px;overflow-wrap:anywhere;margin-bottom:9px}
+.copy-button{min-height:40px;font-size:13px;margin-top:5px}
+.level-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
+.level-card{background:white;border-radius:11px;padding:13px 9px;text-align:center;box-shadow:var(--shadow);border-top:4px solid var(--gold)}
+.level-card strong{display:block;font-size:19px;color:var(--navy);margin-bottom:5px}
+.level-card span{display:block;color:#666;font-size:12px}
+.team-list{display:flex;flex-direction:column;gap:9px}
+.team-member{background:white;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.team-member strong{display:block;margin-bottom:5px}
+.team-member small{color:#888}
+.team-level{background:#f5f0df;color:var(--navy);padding:6px 8px;border-radius:15px;font-size:11px;font-weight:bold}
+.team-message{background:white;border-radius:10px;padding:17px;text-align:center;color:#777;line-height:1.6}
+
+.team-hero{background:linear-gradient(125deg,var(--navy),var(--navy2));border-radius:15px;padding:19px;color:white;display:flex;align-items:center;justify-content:space-between;margin:3px 0 14px;box-shadow:var(--shadow)}
+.team-eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--gold);font-weight:bold}.team-hero h2{font-size:22px;margin:7px 0}.team-hero p{font-size:12px;color:#e4e8ef;line-height:1.5}.team-hero-icon{width:55px;height:55px;border:1px solid #d4af3780;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:30px;flex-shrink:0}
+.team-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}.team-summary-card{background:white;border-radius:12px;padding:13px 11px;border-left:4px solid var(--gold);box-shadow:var(--shadow);min-width:0}.team-summary-card span,.team-summary-card small{display:block;color:#737b86;font-size:11px}.team-summary-card strong{display:block;color:var(--navy);font-size:17px;margin:7px 0;overflow-wrap:anywhere}.team-summary-card small{font-size:10px}
+.team-invite-box{border:1px solid #e8dfc3}.team-level-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.team-level-card{background:white;padding:13px;border-radius:11px;box-shadow:var(--shadow);border-top:3px solid var(--gold)}.team-level-top{display:flex;justify-content:space-between;align-items:center;color:var(--navy);font-size:13px}.team-level-top span{background:#f5f0df;color:#80620b;padding:4px 7px;border-radius:12px;font-size:11px;font-weight:bold}.team-level-card>strong{display:block;font-size:24px;color:var(--navy);margin:11px 0 4px}.team-level-card small{color:#777;font-size:11px}.team-filter-row{display:flex;gap:7px;overflow-x:auto;margin:0 0 12px}.team-filter{min-width:48px;border:1px solid #e6dfcb;background:white;color:var(--navy);padding:9px 13px;border-radius:20px;font-weight:bold}.team-filter.active{background:var(--navy);border-color:var(--navy);color:var(--gold)}.team-rules{background:white;border-radius:12px;padding:15px;margin:15px 0;box-shadow:var(--shadow)}.team-rules h3{color:var(--navy);font-size:15px;margin-bottom:12px}.team-rule{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f0eee8;line-height:1.45}.team-rule b{min-width:75px;color:#9a7614;font-size:12px}.team-rule span{font-size:12px;color:#555}.team-rule-note{margin-top:12px;background:#f8f5e9;border-radius:8px;padding:11px;color:#65531e;font-size:11px;line-height:1.6}.team-member{border:1px solid #eee9dc}.team-member .team-level{white-space:nowrap}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:68px;background:white;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -3px 12px #0001;z-index:30}
+.nav-item{flex:1;text-align:center;color:#aaa;font-size:11px;cursor:pointer;padding:6px 0}
+.nav-icon{display:block;font-size:22px;margin-bottom:3px}
+.nav-item.active{color:var(--navy);font-weight:bold}
+.sub-box{background:white;padding:15px;border-radius:12px;line-height:1.6}
+.payment-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.payment-option{border:1px solid #ddd;background:white;border-radius:11px;padding:13px 8px;text-align:center;font-weight:bold;line-height:1.5}
+.payment-option.active{border:2px solid var(--gold);background:#faf6e8;color:var(--navy)}
+.payment-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.payment-method{border:1px solid #ddd;border-radius:8px;padding:12px 5px;background:white;font-size:12px;display:flex;align-items:center;gap:8px;text-align:left}
+.payment-method.active{border:2px solid var(--gold);color:var(--navy);background:#faf6e8}
+.operator-logo{width:35px;height:35px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:white;font-size:10px;font-weight:bold;flex-shrink:0;letter-spacing:.2px}
+.operator-airtel{background:#e4002b}.operator-mpesa{background:#e66b79}.operator-orange{background:#ff7900}.operator-afri{background:#6a36aa}.operator-bep20{background:#d8a900;color:#171717}.operator-trc20{background:#e84142}
+.info-box{background:#f5f0df;border:1px solid #e6d69b;padding:12px;border-radius:9px;margin:12px 0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.amount-note{font-size:12px;color:#666;line-height:1.5;margin:7px 0}
+.readonly-field{background:#f1f2f3!important;color:#555!important}
+.locked-label{display:inline-block;background:#e8f5e9;color:#176b30;border-radius:15px;padding:5px 9px;font-size:11px;font-weight:bold}
+.chat-box{background:white;border-radius:12px;padding:12px;min-height:300px;display:flex;flex-direction:column}
+.chat-messages{height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:5px 0}
+.chat-bubble{max-width:85%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.chat-bubble.mine{align-self:flex-end;background:#f5edcf;color:var(--navy)}
+.chat-bubble.theirs{align-self:flex-start;background:#f0f2f3;color:#333}
+.chat-time{font-size:10px;color:#888;margin-top:4px}
+.chat-compose{display:flex;gap:7px;margin-top:10px}
+.chat-compose input{flex:1;min-width:0;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:13px}
+.chat-compose button{border:0;border-radius:8px;background:var(--navy);color:var(--gold);padding:0 14px;font-weight:bold}
+.quick-replies{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
+.quick-replies button{white-space:nowrap;border:1px solid #e5d8aa;background:#faf8f0;color:var(--navy);border-radius:20px;padding:7px 10px;font-size:11px}
+.support-link{display:block;background:white;padding:13px;border-radius:9px;margin:8px 0;color:var(--navy);text-decoration:none;font-weight:bold;border:1px solid var(--border)}
+.admin-card{background:white;padding:14px;border-radius:11px;margin:10px 0;box-shadow:var(--shadow)}
+.admin-card h3{font-size:15px;color:var(--navy);margin-bottom:10px}
+.admin-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.admin-stat{background:#f5f0df;padding:12px;border-radius:9px}
+.admin-stat span{display:block;color:#777;font-size:11px;margin-bottom:6px}
+.admin-stat strong{font-size:18px;color:var(--navy)}
+.admin-tabs{display:flex;gap:7px;overflow-x:auto;margin:12px 0}
+.admin-tabs button{white-space:nowrap;border:0;background:white;border-radius:8px;padding:10px 12px;color:#444;font-size:12px}
+.admin-tabs button.active{background:var(--navy);color:var(--gold)}
+.admin-section{display:none}.admin-section.active{display:block}
+.admin-table-wrap{overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;min-width:760px}
+.admin-table th,.admin-table td{padding:10px 8px;border-bottom:1px solid #eee;text-align:left;font-size:11px;vertical-align:top}
+.admin-table th{background:#f5f0df;color:var(--navy)}
+.admin-action{border:0;border-radius:6px;background:var(--navy);color:var(--gold);padding:8px 10px;font-size:11px;margin:2px}
+.admin-action.danger{background:var(--red);color:white}.admin-action.gray{background:#64748b;color:white}
+.admin-note{font-size:12px;color:#777;line-height:1.6}
+.admin-member-card{background:#faf9f5;border:1px solid #e8e2d1;border-radius:10px;padding:12px;margin:10px 0}
+.admin-member-card h4{color:var(--navy);margin-bottom:8px}
+.admin-member-card p{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.admin-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.admin-actions-grid button{padding:10px 5px;border:0;border-radius:7px;background:var(--navy);color:var(--gold);font-size:11px;font-weight:bold}
+.admin-actions-grid button.danger{background:var(--red);color:white}.admin-actions-grid button.gray{background:#64748b;color:white}
+.status-badge{display:inline-block;padding:5px 8px;border-radius:12px;font-size:10px;font-weight:bold;background:#f5f0df;color:var(--navy)}
+.status-badge.bad{background:#ffebee;color:#b71c1c}.status-badge.good{background:#e8f5e9;color:#176b30}.status-badge.pending{background:#fff4d6;color:#805b00}
+.status-text{font-weight:bold}.status-text.good{color:#176b30}.status-text.bad{color:#b71c1c}.status-text.pending{color:#805b00}
+.finance-filters{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:14px 0}
+.finance-filter{border:1px solid #e5e3dc;background:#fff;color:var(--navy);border-radius:8px;padding:10px 5px;font-size:12px;font-weight:bold}
+.finance-filter.active{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.finance-entry{background:white;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:10px;padding:12px;margin-bottom:9px;box-shadow:var(--shadow)}
+.finance-entry.deposit{border-left-color:#1769aa}.finance-entry.withdrawal{border-left-color:#8B1538}.finance-entry.bonus{border-left-color:#d4af37}.finance-entry.commission{border-left-color:#6a36aa}.finance-entry.income{border-left-color:#176b35}
+.finance-entry-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.finance-entry-type{font-size:13px;font-weight:bold;color:var(--navy)}
+.finance-entry-amount{font-size:16px;font-weight:bold;color:var(--navy);margin:7px 0}
+.finance-entry-description{font-size:12px;color:#666;line-height:1.5;overflow-wrap:anywhere}
+.finance-entry-date{font-size:11px;color:#888;margin-top:7px}
+.finance-status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;white-space:nowrap}
+.finance-status.pending{background:#fff4d6;color:#805b00}.finance-status.good{background:#e8f5e9;color:#075b25}.finance-status.bad{background:#ffebee;color:#b71c1c}
+.active-product-note{background:#f5f0df;border:1px solid #e6d69b;border-radius:9px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.6}
+.wheel-area{text-align:center;padding:15px 5px}
+.wheel{width:220px;height:220px;border-radius:50%;margin:15px auto;border:8px solid var(--gold);background:conic-gradient(#f2a900 0 45deg,#fff 45deg 90deg,#1769aa 90deg 135deg,#fff 135deg 180deg,#f2a900 180deg 225deg,#fff 225deg 270deg,#1769aa 270deg 315deg,#fff 315deg 360deg);display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:bold;color:var(--navy);box-shadow:0 4px 14px #0002}
+@media(max-width:380px){
+.carousel{height:200px}.action-icon{width:45px;height:45px;font-size:24px}.action-card strong{font-size:12px}
+.wallet-card{padding:13px 9px}.wallet-card h3{font-size:12px}.product-photo{height:140px}
+.product-content{padding:10px}.product-tabs{grid-template-columns:repeat(2,1fr)}
+.logo{font-size:18px;letter-spacing:3px}.logo-mark{width:39px;height:39px;font-size:28px}
+}
+</style>
+</head>
+
+<body>
+
+<header id="appHeader">
+<div class="logo"><span class="logo-mark">G</span><span>GOLD'S</span></div>
+<div class="language-area">
+<button class="language-button" onclick="toggleLanguageMenu()">🌐 <span id="languageLabel">FR</span></button>
+<div class="language-menu" id="languageMenu">
+<button onclick="setLanguage('fr')">🇫🇷 Français</button>
+<button onclick="setLanguage('en')">🇬🇧 English</button>
+<button onclick="setLanguage('ln')">🇨🇩 Lingala</button>
+</div>
+</div>
+</header>
+
+<div id="loading">Chargement de GOLD'S...</div>
+
+<div id="connectionScreen">
+<div class="loader" id="connectionLoader"></div>
+<h3 id="connectionTitle">Connexion en cours...</h3>
+<p id="connectionDescription">Préparation de votre espace.</p>
+</div>
+
+<div id="successToast">✓ Connexion réussie !</div>
+
+<div id="auth" style="display:none">
+<div class="auth-container">
+<h1 class="auth-title">Bienvenue sur GOLD'S</h1>
+<p class="auth-description">Votre espace dédié aux matières premières et équipements miniers en République démocratique du Congo.</p>
+<div class="info-box">
+<strong>Bonus de bienvenue : 1 000 FC</strong><br>
+Le bonus est crédité uniquement par le système sécurisé après création et enregistrement du compte.
+</div>
+<div class="auth-tabs">
+<button id="tabLogin" class="selected" onclick="showAuth('login')">Connexion</button>
+<button id="tabRegister" onclick="showAuth('register')">Inscription</button>
+</div>
+<form id="loginForm">
+<div class="field">
+<label>Numéro de téléphone</label>
+<div class="phone-box"><div class="phone-prefix">🇨🇩 +243</div><input id="loginPhone" type="tel" inputmode="numeric" placeholder="XXXXXXXXX" maxlength="9" required></div>
+</div>
+<div class="field">
+<label>Mot de passe (6 chiffres)</label>
+<input id="loginPassword" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Votre code secret" required>
+</div>
+<button class="main-button" type="submit">Se connecter</button>
+</form>
+<form id="registerForm" style="display:none">
+<div class="field">
+<label>Numéro de téléphone</label>
+<div class="phone-box"><div class="phone-prefix">🇨🇩 +243</div><input id="registerPhone" type="tel" inputmode="numeric" maxlength="9" placeholder="XXXXXXXXX" required></div>
+</div>
+<div class="field">
+<label>Mot de passe (6 chiffres)</label>
+<input id="registerPassword" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Créer votre code secret" required>
+</div>
+<div class="field">
+<label>Confirmer le mot de passe</label>
+<input id="confirmPassword" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Confirmer votre code secret" required>
+</div>
+<div class="field">
+<label>Code d'invitation (facultatif)</label>
+<input id="referralCode" type="text" placeholder="Code de votre parrain" autocomplete="off">
+</div>
+<button class="main-button" type="submit">Créer mon compte</button>
+</form>
+<div id="authMessage" class="auth-message"></div>
+</div>
+</div>
+
+<div id="app" style="display:none">
+
+<section id="homePage" class="page active">
+<div class="carousel">
+<div class="carousel-track" id="carouselTrack">
+<div class="slide"><img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1100&q=85" alt="Or et pépites"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1610375461369-d613b564f4c4?auto=format&fit=crop&w=1100&q=85" alt="Métaux précieux"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1100&q=85" alt="Industrie"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1100&q=85" alt="Équipements techniques"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1100&q=85" alt="Travail industriel"></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1100&q=85" alt="Industrie minière"></div>
+</div>
+<div class="carousel-dots" id="carouselDots">
+<span class="active"></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+</div>
+
+<div class="notification"><span class="bell">🔔</span><div class="notification-text" id="announcementText">Bienvenue sur GOLD'S ! Découvrez nos informations, produits et services liés aux matières premières en RDC.</div></div>
+
+<div id="homeAdminButton" class="admin-card" style="display:none;border-left:4px solid var(--gold);cursor:pointer" onclick="openAdmin()">
+<strong style="color:var(--navy)">⚙ ADMINISTRATION GOLD'S</strong>
+<p class="admin-note" style="margin-top:5px">Modifier les contenus et gérer les demandes des membres.</p>
+</div>
+
+<div class="action-grid">
+<div class="action-card" onclick="openMenu('recharge')"><div class="action-icon">＋</div><strong>Recharge</strong></div>
+<div class="action-card withdraw" onclick="openMenu('withdraw')"><div class="action-icon">↧</div><strong>Retrait</strong></div>
+</div>
+
+<h2 class="section-title">Nos services</h2>
+<div class="service-grid">
+<div class="service-card" onclick="openMenu('referral')"><span class="icon">👥</span><strong>Parrainage</strong></div>
+<div class="service-card" onclick="openMenu('coupons')"><span class="icon">🎁</span><strong>Code cadeaux</strong></div>
+<div class="service-card" onclick="openMenu('agent')"><span class="icon">🤝</span><strong>Agent VIP</strong></div>
+<div class="service-card" onclick="openMenu('lottery')"><span class="icon">🎡</span><strong>Roue de Fortune</strong></div>
+<div class="service-card" onclick="openMenu('about')"><span class="icon">🇨🇩</span><strong>À propos</strong></div>
+<div class="service-card" onclick="openMenu('support')"><span class="icon">🎧</span><strong>Assistance</strong></div>
+</div>
+
+<div class="home-information">
+<img id="welcomeImage" src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1100&q=85" alt="Richesses minières de la RDC">
+<h2 id="welcomeTitle">Bienvenue chez GOLD'S</h2>
+<p id="welcomeCopy">La République démocratique du Congo possède un patrimoine minier remarquable et diversifié.
+Le pays est reconnu pour ses ressources en cuivre, en cobalt, en or, en diamant et en coltan.
+Le cuivre et le cobalt occupent une place importante dans l'économie du sud du pays.
+Le cobalt est utilisé notamment dans la fabrication de certaines batteries et technologies modernes.
+Le cuivre est essentiel aux réseaux électriques, aux équipements et aux infrastructures.
+L'or est présent dans plusieurs régions du territoire, notamment dans l'est et le nord-est.
+Le coltan est une matière première utilisée dans diverses chaînes industrielles et électroniques.
+La RDC possède également du lithium, de l'étain, du tungstène et d'autres ressources minérales.
+Ces richesses représentent un potentiel économique, industriel et humain important.
+Le développement durable du secteur exige la transparence, la traçabilité et le respect des communautés locales.
+GOLD'S présente des informations et des services liés à cet environnement minier congolais.</p>
+</div>
+
+<div class="home-information">
+<img id="activitiesImage" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1100&q=85" alt="Activités et équipements">
+<h2 id="activitiesTitle">Nos activités</h2>
+<p id="activitiesCopy">GOLD'S propose un espace numérique consacré aux matières premières et au secteur minier.
+La plateforme présente des informations sur plusieurs minerais exploités ou présents en RDC.
+Elle met en avant les secteurs de l'or, du cuivre, du cobalt et du coltan.
+Elle permet aux membres de consulter un catalogue de produits et leurs caractéristiques.
+Elle présente les moyens de paiement disponibles pour les opérations autorisées.
+Elle permet aux membres de soumettre des demandes de dépôt qui sont contrôlées par l'administration.
+Elle propose un espace de suivi des demandes de retrait et des opérations du portefeuille.
+Elle met à disposition un service client pour les questions et les réclamations.
+GOLD'S souhaite également faciliter l'accès à des informations sur les équipements et les activités industrielles.
+Les informations financières et les opérations doivent être clairement expliquées et vérifiées avant toute validation.</p>
+</div>
+
+<div class="home-information">
+<img id="aboutImage" src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1100&q=85" alt="À propos de GOLD'S">
+<h2 id="aboutTitle">À propos de GOLD'S et de la RDC</h2>
+<p id="aboutCopy">La République démocratique du Congo est un pays d'Afrique centrale doté d'un territoire immense et de ressources naturelles variées.
+Son sous-sol renferme des minerais stratégiques qui intéressent plusieurs secteurs industriels.
+Le Katanga et le Lualaba sont particulièrement connus pour le cuivre et le cobalt.
+L'Ituri, le Haut-Uélé et d'autres provinces possèdent un potentiel aurifère.
+Le Nord-Kivu, le Sud-Kivu et le Maniema sont également associés à différentes ressources minérales.
+Les forêts, les cours d'eau, les terres agricoles et la biodiversité constituent d'autres richesses nationales.
+La valorisation des ressources doit contribuer au développement local et au bien-être des populations.
+GOLD'S souhaite proposer une vitrine numérique claire autour des ressources, des équipements et des services miniers.
+La transparence, la sécurité des transactions et le respect des utilisateurs sont des principes essentiels de la plateforme.</p>
+</div>
+
+<div class="home-information">
+<h2>Nos moyens de paiement</h2>
+<p>Les paiements mobiles disponibles sont Airtel Money, M-Pesa / Vodacom, Orange Money et Afrimoney. Les réseaux crypto disponibles pour les opérations prises en charge sont BEP20 et TRC20. Vérifiez toujours le réseau et les coordonnées avant d'envoyer des fonds.</p>
+<button class="main-button" onclick="openMenu('recharge')">Voir les coordonnées de paiement</button>
+</div>
+</section>
+
+<section id="investPage" class="page">
+<div class="invest-intro">
+<h2>Nos produits</h2>
+<p>Découvrez les produits G1 à G7, leurs prix, leurs revenus journaliers, leurs revenus totaux annoncés et leur durée.</p>
+</div>
+<div class="product-tabs">
+<button class="product-tab active" onclick="showProductCategory('GO',this)">GO</button>
+<button class="product-tab" onclick="showProductCategory('CU',this)">CU</button>
+<button class="product-tab" onclick="showProductCategory('COB',this)">COB</button>
+<button class="product-tab" onclick="showProductCategory('DIA',this)">DIA</button>
+</div>
+<div id="GOProducts" class="product-list"></div>
+<div id="otherCategoryPlaceholder" class="category-placeholder" style="display:none"><strong>Rubrique en préparation</strong>Bientôt, nous allons programmer cette rubrique.</div>
+</section>
+
+<section id="servicePage" class="page">
+<h2 class="section-title">Service client</h2>
+<div class="chat-box">
+<div style="font-weight:bold;color:var(--navy)">Assistance GOLD'S</div>
+<div style="font-size:12px;color:#777;margin-top:4px">Écrivez directement à notre équipe.</div>
+<div class="quick-replies">
+<button onclick="useQuickMessage('Bonjour, j’ai besoin d’aide.')">Besoin d'aide</button>
+<button onclick="useQuickMessage('Je souhaite vérifier ma recharge.')">Recharge</button>
+<button onclick="useQuickMessage('Je souhaite des informations sur mon retrait.')">Retrait</button>
+<button onclick="useQuickMessage('Je souhaite modifier mes coordonnées de retrait.')">Coordonnées</button>
+</div>
+<div id="chatMessages" class="chat-messages"><div class="team-message">Chargement de la conversation...</div></div>
+<div class="chat-compose">
+<input id="chatInput" type="text" maxlength="1000" placeholder="Écrire un message..." onkeydown="if(event.key==='Enter')sendChatMessage()">
+<button onclick="sendChatMessage()">Envoyer</button>
+</div>
+</div>
+<a class="support-link" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener">✈ Contacter l'assistance Telegram</a>
+</section>
+
+<section id="teamPage" class="page">
+<div class="team-hero">
+  <div><span class="team-eyebrow">GOLD'S • PARRAINAGE</span><h2>Mon équipe</h2><p>Suivez les membres de votre réseau sur quatre niveaux.</p></div>
+  <div class="team-hero-icon">♧</div>
+</div>
+<div class="team-summary-grid">
+  <div class="team-summary-card"><span>Équipe totale</span><strong id="teamCountTotal">0</strong><small>Membres A à D</small></div>
+  <div class="team-summary-card"><span>Invités directs</span><strong id="teamCountDirect">0</strong><small>Niveau A</small></div>
+  <div class="team-summary-card"><span>Commission totale</span><strong id="teamCommissionTotal">0 FC</strong><small>Déjà créditée</small></div>
+  <div class="team-summary-card"><span>Gains aujourd'hui</span><strong id="teamCommissionToday">0 FC</strong><small>Commissions du jour</small></div>
+</div>
+<div class="referral-box team-invite-box">
+  <h3>👥 Inviter des amis</h3><p>Partagez votre lien personnel. Les membres inscrits avec ce lien rejoignent votre équipe.</p>
+  <div id="myReferralLink" class="referral-link">Chargement...</div>
+  <button class="copy-button" onclick="copyReferralLink()">Copier mon lien d'invitation</button>
+  <p id="copyMessage" style="margin-top:9px;text-align:center"></p>
+</div>
+<h2 class="section-title">Répartition de mon équipe</h2>
+<div class="team-level-grid">
+  <div class="team-level-card"><div class="team-level-top"><b>Niveau A</b><span>10 %</span></div><strong id="teamCountA">0</strong><small>Membres directs</small></div>
+  <div class="team-level-card"><div class="team-level-top"><b>Niveau B</b><span>3 %</span></div><strong id="teamCountB">0</strong><small>Deuxième niveau</small></div>
+  <div class="team-level-card"><div class="team-level-top"><b>Niveau C</b><span>1 %</span></div><strong id="teamCountC">0</strong><small>Troisième niveau</small></div>
+  <div class="team-level-card"><div class="team-level-top"><b>Niveau D</b><span>1 %</span></div><strong id="teamCountD">0</strong><small>Quatrième niveau</small></div>
+</div>
+<h2 class="section-title">Membres par niveau</h2>
+<div class="team-filter-row">
+  <button class="team-filter active" onclick="filterTeamLevel('all',this)">Tous</button>
+  <button class="team-filter" onclick="filterTeamLevel('A',this)">A</button>
+  <button class="team-filter" onclick="filterTeamLevel('B',this)">B</button>
+  <button class="team-filter" onclick="filterTeamLevel('C',this)">C</button>
+  <button class="team-filter" onclick="filterTeamLevel('D',this)">D</button>
+</div>
+<div id="teamList" class="team-list"><div class="team-message">Chargement de votre équipe...</div></div>
+<div class="team-rules">
+  <h3>Règles des commissions</h3>
+  <div class="team-rule"><b>A — 10 %</b><span>Commission sur les dépôts validés des membres directement parrainés.</span></div>
+  <div class="team-rule"><b>B — 3 %</b><span>Commission sur les dépôts validés du deuxième niveau.</span></div>
+  <div class="team-rule"><b>C — 1 %</b><span>Commission sur les dépôts validés du troisième niveau.</span></div>
+  <div class="team-rule"><b>D — 1 %</b><span>Commission sur les dépôts validés du quatrième niveau.</span></div>
+  <p class="team-rule-note">Important : une commission est déclenchée uniquement lorsqu'un dépôt réel est validé par l'administration. L'achat d'un produit n'est pas une condition pour recevoir une commission. Une demande en attente ou rejetée ne génère aucune commission.</p>
+</div>
+<button class="copy-button" onclick="loadTeam()">Actualiser mon équipe</button>
+</section>
+
+<section id="mePage" class="page">
+<div class="profile-top">
+<div>👤 <span id="memberPhone">Mon compte</span></div>
+<div class="vip" id="vipStatus">💎 Membre</div>
+</div>
+<div class="wallet-grid">
+<div class="wallet-card"><h3>Balance portefeuille</h3><strong id="walletBalance">0 FC</strong></div>
+<div class="wallet-card"><h3>Portefeuille de recharge</h3><strong id="rechargeBalance">0 FC</strong></div>
+</div>
+<h2 class="section-title">Panneau de données</h2>
+<div class="stats-grid">
+<div class="stat-card"><p>Recharge totale</p><strong id="totalRecharge">0 FC</strong></div>
+<div class="stat-card"><p>Retrait total</p><strong id="totalWithdraw">0 FC</strong></div>
+<div class="stat-card"><p>Revenu total</p><strong id="totalIncome">0 FC</strong></div>
+<div class="stat-card"><p>Total des actifs</p><strong id="totalAssets">0 FC</strong></div>
+<div class="stat-card"><p>Revenu d'aujourd'hui</p><strong id="todayIncome">0 FC</strong></div>
+<div class="stat-card"><p>Revenu de l'équipe</p><strong id="teamIncome">0 FC</strong></div>
+</div>
+<h2 class="section-title">Mon espace personnel</h2>
+<div class="menu-item" onclick="openMenu('activeProducts')"><div class="menu-left"><div class="menu-icon">▣</div>Mes produits actifs</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('finance')"><div class="menu-left"><div class="menu-icon">⇄</div>Détails du financement</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('password')"><div class="menu-left"><div class="menu-icon">🔒</div>Mot de passe de connexion</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('wallet')"><div class="menu-left"><div class="menu-icon">📱</div>Lier un numéro de retrait</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('support')"><div class="menu-left"><div class="menu-icon">🎧</div>Service client</div><span class="arrow">›</span></div>
+<div class="menu-item" id="adminMenu" style="display:none" onclick="openAdmin()"><div class="menu-left"><div class="menu-icon">⚙</div>Administration</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="logout()"><div class="menu-left"><div class="menu-icon">⇥</div>Se déconnecter</div><span class="arrow">›</span></div>
+</section>
+
+<section id="subPage" class="page">
+<button class="back-button" onclick="goBack()">← Retour</button>
+<h2 id="subTitle" class="section-title"></h2>
+<div class="sub-box" id="subContent"></div>
+</section>
+
+<section id="adminPage" class="page">
+<button class="back-button" onclick="goBack()">← Retour</button>
+<h2 class="section-title">⚙ Administration GOLD'S</h2>
+<div class="admin-card">
+<strong style="color:var(--navy)">Tableau de bord administrateur</strong>
+<p class="admin-note" style="margin-top:6px">Les validations financières et les changements de soldes doivent passer par des fonctions SQL sécurisées côté serveur.</p>
+</div>
+<div class="admin-stats">
+<div class="admin-stat"><span>Total membres</span><strong id="dashMembers">0</strong></div>
+<div class="admin-stat"><span>Dépôts en attente</span><strong id="dashDeposits">0</strong></div>
+<div class="admin-stat"><span>Retraits en attente</span><strong id="dashWithdrawals">0</strong></div>
+<div class="admin-stat"><span>Activations VIP</span><strong id="dashVip">0</strong></div>
+<div class="admin-stat"><span>Total déposé validé</span><strong id="dashDeposited">0 FC</strong></div>
+<div class="admin-stat"><span>Total retiré payé</span><strong id="dashWithdrawn">0 FC</strong></div>
+<div class="admin-stat"><span>Dépôts validés aujourd'hui</span><strong id="dashDepositedToday">0 FC</strong></div>
+<div class="admin-stat"><span>Retraits payés aujourd'hui</span><strong id="dashWithdrawnToday">0 FC</strong></div>
+<div class="admin-stat"><span>Solde total des portefeuilles</span><strong id="dashWallets">0 FC</strong></div>
+</div>
+<button class="main-button" onclick="loadAdminDashboard()">Actualiser le tableau de bord</button>
+<div id="adminStatus" class="info-box">Chargement des données administratives...</div>
+<div class="admin-tabs">
+<button class="active" onclick="showAdminTab('adminOverview',this)">Tableau</button>
+<button onclick="showAdminTab('adminMembers',this)">Membres</button>
+<button onclick="showAdminTab('adminDeposits',this)">Dépôts</button>
+<button onclick="showAdminTab('adminWithdrawals',this)">Retraits</button>
+<button onclick="showAdminTab('adminVip',this)">VIP</button>
+<button onclick="showAdminTab('adminProducts',this)">Produits</button>
+<button onclick="showAdminTab('adminTransactions',this)">Transactions</button>
+<button onclick="showAdminTab('adminGifts',this)">Codes cadeaux</button>
+<button onclick="showAdminTab('adminSettings',this)">Publication</button>
+</div>
+
+<div id="adminOverview" class="admin-section active">
+<div class="admin-card"><h3>Résumé financier</h3><p class="admin-note">Vérifiez le paiement réel avant de valider un dépôt. Pour un retrait, vérifiez le dossier et effectuez réellement le paiement avant de le marquer comme payé.</p></div>
+<div class="admin-card">
+<h3>Créditer ou débiter un portefeuille</h3>
+<div class="field"><label>Identifiant UUID du membre</label><input id="adminCreditUser" placeholder="Identifiant du membre"></div>
+<div class="field"><label>Montant en FC</label><input id="adminCreditAmount" type="number" min="1" step="1" placeholder="Montant"></div>
+<div class="field"><label>Opération</label><select id="adminCreditOperation"><option value="credit">Ajouter au solde</option><option value="debit">Réduire le solde</option></select></div>
+<div class="field"><label>Motif obligatoire</label><input id="adminCreditDescription" placeholder="Justification de l'opération"></div>
+<button class="main-button" onclick="adminAdjustWallet()">Confirmer l'opération</button>
+</div>
+</div>
+
+<div id="adminMembers" class="admin-section">
+<div class="admin-card"><h3>Gestion des membres</h3><input id="adminMemberSearch" placeholder="Rechercher nom, téléphone ou code..." oninput="renderAdminMembers()"><div id="adminMembersList"></div></div>
+</div>
+
+<div id="adminDeposits" class="admin-section">
+<div class="admin-card">
+<h3>Demandes de dépôt</h3>
+<p class="admin-note">Les demandes sont chargées par une fonction SQL sécurisée réservée à l'administrateur. Appuyez sur « Détails » pour consulter les informations du transfert.</p>
+<button class="main-button" onclick="loadAdminRequests()">Actualiser les dépôts et retraits</button>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Membre</th><th>Montant</th><th>Méthode</th><th>Référence</th><th>Statut</th><th>Date</th><th>Action</th></tr></thead><tbody id="adminDepositsTable"></tbody></table></div>
+</div>
+</div>
+
+<div id="adminWithdrawals" class="admin-section">
+<div class="admin-card">
+<h3>Demandes de retrait</h3>
+<p class="admin-note">Un retrait doit être marqué comme payé uniquement après exécution réelle du transfert. Appuyez sur « Détails » pour voir le titulaire et le numéro ou l'adresse à payer.</p>
+<button class="main-button" onclick="loadAdminRequests()">Actualiser les demandes</button>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Membre</th><th>Montant</th><th>Méthode</th><th>Compte / adresse</th><th>Statut</th><th>Date</th><th>Action</th></tr></thead><tbody id="adminWithdrawalsTable"></tbody></table></div>
+</div>
+</div>
+
+<div id="adminVip" class="admin-section">
+<div class="admin-card"><h3>Gestion VIP des membres</h3><p class="admin-note">Recherchez un membre dans l'onglet Membres pour attribuer ou retirer son niveau VIP.</p><button class="main-button" onclick="showAdminTab('adminMembers',document.querySelectorAll('.admin-tabs button')[1])">Ouvrir la liste des membres</button></div>
+</div>
+
+<div id="adminProducts" class="admin-section">
+<div class="admin-card">
+<h3>Catalogue des produits G1 à G7</h3>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Produit</th><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Revenu journalier</th><th>Revenu total annoncé</th><th>Durée</th><th>Actif</th></tr></thead><tbody id="adminProductsTable"></tbody></table></div>
+</div>
+</div>
+
+<div id="adminTransactions" class="admin-section">
+<div class="admin-card">
+<h3>Historique global des transactions</h3>
+<p class="admin-note">Les 100 dernières opérations de tous les membres sont chargées par une fonction SQL réservée à l'administrateur.</p>
+<button class="main-button" onclick="loadAdminTransactions()">Actualiser l'historique</button>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Membre</th><th>Téléphone</th><th>Type</th><th>Montant</th><th>Description</th><th>Date</th></tr></thead><tbody id="adminTransactionsTable"><tr><td colspan="6">Ouvrez cet onglet pour charger l'historique.</td></tr></tbody></table></div>
+</div>
+</div>
+
+<div id="adminGifts" class="admin-section">
+<div class="admin-card">
+<h3>Gestion des codes cadeaux</h3>
+<div class="field"><label>Code cadeau à créer</label><input id="adminGiftCode" placeholder="Ex. GOLDS1000"></div>
+<div class="field"><label>Valeur du cadeau en FC</label><input id="adminGiftAmount" type="number" min="1" placeholder="1000"></div>
+<div class="field"><label>Nombre d'utilisations disponibles</label><input id="adminGiftQuantity" type="number" min="1" value="1"></div>
+<div class="field"><label>Date d'expiration (facultatif)</label><input id="adminGiftExpiry" type="date"></div>
+<button class="main-button" onclick="adminCreateGiftCode()">Créer le code cadeau</button>
+<div id="adminGiftStatus" class="info-box">La création et l'utilisation des codes doivent être vérifiées par Supabase.</div>
+<hr style="border:0;border-top:1px solid #eee;margin:15px 0">
+<h3>Codes cadeaux des membres</h3>
+<div class="field"><label>Entrer un code cadeau</label><input id="memberGiftCode" placeholder="Votre code cadeau"></div>
+<button class="main-button" onclick="redeemGiftCode()">Utiliser mon code</button>
+<div id="memberGiftStatus" class="auth-message"></div>
+</div>
+</div>
+
+<div id="adminSettings" class="admin-section">
+<div class="admin-card">
+<h3>Publication générale</h3>
+<p class="admin-note">Les contenus enregistrés par l'administration seront publiés pour tous les membres lorsque la fonction SQL de publication sera installée.</p>
+<div class="field"><label>Annonce défilante</label><textarea id="settingAnnouncement"></textarea></div>
+<div class="field"><label>Titre de bienvenue</label><input id="settingWelcomeTitle"></div>
+<div class="field"><label>Texte de bienvenue</label><textarea id="settingWelcomeText"></textarea></div>
+<div class="field"><label>Photo de bienvenue (URL)</label><input id="settingWelcomeImage"></div>
+<div class="field"><label>Titre des activités</label><input id="settingActivitiesTitle"></div>
+<div class="field"><label>Texte des activités</label><textarea id="settingActivitiesText"></textarea></div>
+<div class="field"><label>Photo des activités (URL)</label><input id="settingActivitiesImage"></div>
+<div class="field"><label>Titre À propos</label><input id="settingAboutTitle"></div>
+<div class="field"><label>Texte À propos</label><textarea id="settingAboutText"></textarea></div>
+<div class="field"><label>Photo À propos (URL)</label><input id="settingAboutImage"></div>
+</div>
+
+<div class="admin-card">
+<h3>Coordonnées de paiement mobile</h3>
+<div class="field"><label>Airtel Money — Numéro</label><input id="settingAirtelNumber"></div>
+<div class="field"><label>Airtel Money — Nom</label><input id="settingAirtelName"></div>
+<div class="field"><label>M-Pesa — Numéro</label><input id="settingMpesaNumber"></div>
+<div class="field"><label>M-Pesa — Nom</label><input id="settingMpesaName"></div>
+<div class="field"><label>Orange Money — Numéro</label><input id="settingOrangeNumber"></div>
+<div class="field"><label>Orange Money — Nom</label><input id="settingOrangeName"></div>
+<div class="field"><label>Afrimoney — Numéro</label><input id="settingAfriNumber"></div>
+<div class="field"><label>Afrimoney — Nom</label><input id="settingAfriName"></div>
+</div>
+
+<div class="admin-card">
+<h3>Coordonnées crypto</h3>
+<div class="field"><label>Adresse BEP20</label><textarea id="settingBep20"></textarea></div>
+<div class="field"><label>Adresse TRC20</label><textarea id="settingTrc20"></textarea></div>
+</div>
+
+<button class="main-button" onclick="savePublicSettings()">Publier les modifications pour tous les membres</button>
+<div id="settingsMessage" class="auth-message"></div>
+</div>
+</section>
+
+<nav class="bottom-nav">
+<div class="nav-item active" onclick="navigate('homePage',this)"><span class="nav-icon">⌂</span><span>Accueil</span></div>
+<div class="nav-item" onclick="navigate('investPage',this)"><span class="nav-icon">⛏</span><span>Produits</span></div>
+<div class="nav-item" onclick="navigate('servicePage',this);loadChat()"><span class="nav-icon">🎧</span><span>Service</span></div>
+<div class="nav-item" onclick="navigate('teamPage',this);loadTeam()"><span class="nav-icon">♧</span><span>Équipe</span></div>
+<div class="nav-item" onclick="navigate('mePage',this);loadWallet()"><span class="nav-icon">♙</span><span>Moi</span></div>
+</nav>
+</div>
+
+<script>
+const SUPABASE_URL="https://uvdksdenfhueljgqevpk.supabase.co";
+const SUPABASE_KEY="sb_publishable_sow04LVRvXKZkykWc1k5Cg_UzaL4kiZ";
+
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+});
+
+let currentUser=null;
+let currentProfile=null;
+let currentReferralLink='';
+let currentSlide=0;
+let previousPage='mePage';
+let currentPaymentMode='mobile';
+let currentPaymentMethod='';
+let paymentCoordinatesCopied=false;
+let withdrawalAccounts=[];
+let withdrawalAccountsError=null;
+let adminData={members:[],products:[],transactions:[]};
+let financeEntries=[];
+let financeCurrentFilter='all';
+
+let adminPendingDeposits=[];
+let adminPendingWithdrawals=[];
+
+const DEFAULT_SETTINGS={
+announcement:"Bienvenue sur GOLD'S ! Découvrez nos informations, produits et services liés aux matières premières en RDC.",
+welcomeTitle:"Bienvenue chez GOLD'S",
+welcomeText:document.getElementById('welcomeCopy').textContent,
+welcomeImage:"https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1100&q=85",
+activitiesTitle:"Nos activités",
+activitiesText:document.getElementById('activitiesCopy').textContent,
+activitiesImage:"https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1100&q=85",
+aboutTitle:"À propos de GOLD'S et de la RDC",
+aboutText:document.getElementById('aboutCopy').textContent,
+aboutImage:"https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1100&q=85",
+airtelNumber:"0992443868",airtelName:"PASCAL KAMARAH",
+mpesaNumber:"0861823718",mpesaName:"REGINA",
+orangeNumber:"0850846927",orangeName:"Chrispin",
+afriNumber:"0905163334",afriName:"Chrispin",
+bep20:"0x8c2d2f1e78a5e71a0d7477cc68bf83a6bfde5582",
+trc20:"TMZBKfh9h32aKVYBHCx8BHX9c3vYwvomcF"
+};
+
+let publicSettings={...DEFAULT_SETTINGS};
+
+const paymentMethods={
+"Airtel Money":{type:"mobile",short:"AIRTEL",numberKey:"airtelNumber",nameKey:"airtelName",brandClass:"operator-airtel"},
+"M-Pesa / Vodacom":{type:"mobile",short:"M-PESA",numberKey:"mpesaNumber",nameKey:"mpesaName",brandClass:"operator-mpesa"},
+"Orange Money":{type:"mobile",short:"ORANGE",numberKey:"orangeNumber",nameKey:"orangeName",brandClass:"operator-orange"},
+"Afrimoney":{type:"mobile",short:"AFRI",numberKey:"afriNumber",nameKey:"afriName",brandClass:"operator-afri"},
+"BEP20":{type:"crypto",short:"BEP20",addressKey:"bep20",brandClass:"operator-bep20"},
+"TRC20 (TRX, USDT)":{type:"crypto",short:"TRC20",addressKey:"trc20",brandClass:"operator-trc20"}
+};
+
+const productPresentation=[
+{level:'G1',name:'Or brut du Kivu',image:'https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1000&q=85'},
+{level:'G2',name:'Quartz aurifère de l’Ituri',image:'https://images.unsplash.com/photo-1610375461369-d613b564f4c4?auto=format&fit=crop&w=1000&q=85'},
+{level:'G3',name:'Lingot d’or raffiné',image:'https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1000&q=85'},
+{level:'G4',name:'Cuivre cathodique du Lualaba',image:'https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1000&q=85'},
+{level:'G5',name:'Cobalt industriel du Katanga',image:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85'},
+{level:'G6',name:'Coltan stratégique de la RDC',image:'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=85'},
+{level:'G7',name:'Équipement minier professionnel',image:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85'}
+];
+
+const defaultProducts=[
+{code:'M1-1',category:'GO',level:'G1',name:productPresentation[0].name,price:15500,dailyIncome:null,totalIncome:null,durationDays:null,description:'Présentation du produit aurifère.',image:productPresentation[0].image},
+{code:'M1-2',category:'GO',level:'G2',name:productPresentation[1].name,price:61000,dailyIncome:null,totalIncome:null,durationDays:null,description:'Présentation du quartz aurifère.',image:productPresentation[1].image},
+{code:'M1-3',category:'GO',level:'G3',name:productPresentation[2].name,price:120000,dailyIncome:null,totalIncome:null,durationDays:null,description:'Présentation de l’or raffiné.',image:productPresentation[2].image},
+{code:'M1-4',category:'GO',level:'G4',name:productPresentation[3].name,price:250000,dailyIncome:null,totalIncome:null,durationDays:null,description:'Présentation du cuivre industriel.',image:productPresentation[3].image},
+{code:'M1-5',category:'GO',level:'G5',name:productPresentation[4].name,price:500000,dailyIncome:null,totalIncome:null,durationDays:null,description:'Présentation du cobalt industriel.',image:productPresentation[4].image},
+{code:'M1-6',category:'GO',level:'G6',name:productPresentation[5].name,price:1000000,dailyIncome:null,totalIncome:null,durationDays:null,description:'Présentation du coltan stratégique.',image:productPresentation[5].image},
+{code:'M1-7',category:'GO',level:'G7',name:productPresentation[6].name,price:2500000,dailyIncome:null,totalIncome:null,durationDays:null,description:'Présentation des équipements miniers.',image:productPresentation[6].image}
+];
+
+let products=defaultProducts.map(p=>({...p}));
+
+const translations={
+fr:{home:"Accueil",products:"Produits",service:"Service",team:"Équipe",me:"Moi"},
+en:{home:"Home",products:"Products",service:"Support",team:"Team",me:"Profile"},
+ln:{home:"Ndako",products:"Biloko",service:"Lisungi",team:"Ekipi",me:"Ngai"}
+};
+
+let currentLanguage=localStorage.getItem('gold_language')||'fr';
+
+function applyLanguage(){
+const dict=translations[currentLanguage]||translations.fr;
+document.documentElement.lang=currentLanguage==='ln'?'fr':currentLanguage;
+document.getElementById('languageLabel').textContent=currentLanguage.toUpperCase();
+document.querySelectorAll('.nav-item').forEach((el,i)=>{
+const span=el.querySelectorAll('span')[1];
+if(span)span.textContent=[dict.home,dict.products,dict.service,dict.team,dict.me][i];
+});
+}
+
+function toggleLanguageMenu(){
+const menu=document.getElementById('languageMenu');
+menu.style.display=menu.style.display==='block'?'none':'block';
+}
+
+function setLanguage(lang){
+if(!translations[lang])return;
+currentLanguage=lang;
+localStorage.setItem('gold_language',lang);
+applyLanguage();
+document.getElementById('languageMenu').style.display='none';
+}
+
+document.addEventListener('click',function(e){
+if(!e.target.closest('.language-area'))document.getElementById('languageMenu').style.display='none';
+});
+
+function money(value){
+const amount=Number(value||0);
+return amount.toLocaleString('fr-FR')+' FC';
+}
+
+function escapeHTML(value){
+return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+}
+
+function displayProductCodes(value){
+return String(value??'').replace(/\bM1-([1-7])\b/gi,(_,number)=>'G'+number);
+}
+
+function getReferralFromURL(){
+return(new URLSearchParams(location.search).get('ref')||'').trim().toUpperCase();
+}
+
+function normalizePhone(value){
+let n=String(value||'').replace(/\D/g,'');
+if(n.startsWith('243'))n=n.slice(3);
+if(n.startsWith('0'))n=n.slice(1);
+return '+243'+n;
+}
+
+function validPhone(phone){
+return /^\+243[0-9]{9}$/.test(phone);
+}
+
+function showMessage(message,type){
+const box=document.getElementById('authMessage');
+box.textContent=message;
+box.className='auth-message '+(type||'');
+}
+
+function setLoading(button,state){
+button.disabled=state;
+if(state){button.dataset.original=button.textContent;button.textContent='Patientez...';}
+else{button.textContent=button.dataset.original||'Valider';}
+}
+
+function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+
+function initializeReferralCode(){
+const ref=getReferralFromURL();
+const input=document.getElementById('referralCode');
+if(input&&ref){
+input.value=ref;
+input.readOnly=true;
+showAuth('register');
+}
+}
+
+function showAuth(type){
+document.getElementById('loginForm').style.display=type==='login'?'block':'none';
+document.getElementById('registerForm').style.display=type==='register'?'block':'none';
+document.getElementById('tabLogin').classList.toggle('selected',type==='login');
+document.getElementById('tabRegister').classList.toggle('selected',type==='register');
+showMessage('','');
+}
+
+async function showConnectionLoading(){
+const screen=document.getElementById('connectionScreen');
+screen.style.display='flex';
+await sleep(700);
+document.getElementById('connectionTitle').textContent='Connexion réussie !';
+document.getElementById('connectionDescription').textContent='Votre espace est prêt.';
+document.getElementById('connectionLoader').style.display='none';
+await sleep(300);
+screen.style.display='none';
+document.getElementById('connectionLoader').style.display='block';
+document.getElementById('connectionTitle').textContent='Connexion en cours...';
+}
+
+function showSuccessToast(){
+const t=document.getElementById('successToast');
+t.style.display='block';
+setTimeout(()=>t.style.display='none',3000);
+}
+
+/* INSCRIPTION */
+document.getElementById('registerForm').addEventListener('submit',async function(e){
+e.preventDefault();
+const button=this.querySelector('button');
+const phone=normalizePhone(document.getElementById('registerPhone').value);
+const password=document.getElementById('registerPassword').value;
+const confirmPassword=document.getElementById('confirmPassword').value;
+const referral=document.getElementById('referralCode').value.trim().toUpperCase();
+
+if(!validPhone(phone))return showMessage('Numéro congolais invalide.','error');
+if(!/^[0-9]{6}$/.test(password))return showMessage('Le code doit contenir exactement 6 chiffres.','error');
+if(password!==confirmPassword)return showMessage('Les deux codes ne correspondent pas.','error');
+
+setLoading(button,true);
+try{
+const {data,error}=await supabaseClient.auth.signUp({
+phone,
+password,
+options:{data:{full_name:'Membre',phone,referral_code:referral||null}}
+});
+if(error)throw error;
+
+let session=data.session;
+if(!session){
+const result=await supabaseClient.auth.signInWithPassword({phone,password});
+if(result.error)throw new Error('Compte créé, mais la connexion automatique a échoué. Vérifiez la confirmation téléphonique dans Supabase.');
+session=result.data.session;
+}
+if(!session)throw new Error('Aucune session active. Vérifiez les paramètres de confirmation Supabase.');
+
+await showConnectionLoading();
+await loadApplication(session,true);
+showSuccessToast();
+}catch(error){
+console.error(error);
+showMessage(error.message||'Erreur lors de l’inscription.','error');
+}finally{
+setLoading(button,false);
+}
+});
+
+document.getElementById('loginForm').addEventListener('submit',async function(e){
+e.preventDefault();
+const button=this.querySelector('button');
+const phone=normalizePhone(document.getElementById('loginPhone').value);
+const password=document.getElementById('loginPassword').value;
+if(!validPhone(phone))return showMessage('Numéro de téléphone invalide.','error');
+if(!/^[0-9]{6}$/.test(password))return showMessage('Le code doit contenir exactement 6 chiffres.','error');
+
+setLoading(button,true);
+try{
+const {data,error}=await supabaseClient.auth.signInWithPassword({phone,password});
+if(error)throw error;
+await showConnectionLoading();
+await loadApplication(data.session,false);
+showSuccessToast();
+}catch(error){
+showMessage(error.message||'Connexion impossible.','error');
+}finally{
+setLoading(button,false);
+}
+});
+
+async function loadMyProfile(){
+if(!currentUser)return null;
+const {data,error}=await supabaseClient.from('profiles')
+.select('id,full_name,phone,member_code,referral_code,referred_by,role,created_at,is_blocked,vip_level,vip_until')
+.eq('id',currentUser.id).maybeSingle();
+if(error)throw error;
+if(!data)throw new Error('Profil GOLD\'S introuvable.');
+if(data.is_blocked)throw new Error('Ce compte est bloqué. Contactez le service client.');
+currentProfile=data;
+return data;
+}
+
+function displayReferralLink(){
+const box=document.getElementById('myReferralLink');
+if(!box)return;
+const code=String(currentProfile?.referral_code||'').trim();
+if(!code){
+box.textContent='Code de parrainage indisponible.';
+currentReferralLink='';
+return;
+}
+currentReferralLink=location.origin+'/?ref='+encodeURIComponent(code);
+box.textContent=currentReferralLink;
+}
+
+async function copyReferralLink(){
+const message=document.getElementById('copyMessage');
+if(!currentReferralLink){
+message.textContent='Lien indisponible.';
+return;
+}
+try{
+if(navigator.clipboard&&window.isSecureContext){
+await navigator.clipboard.writeText(currentReferralLink);
+}else{
+const temporary=document.createElement('textarea');
+temporary.value=currentReferralLink;
+temporary.style.position='fixed';
+temporary.style.left='-9999px';
+document.body.appendChild(temporary);
+temporary.select();
+const ok=document.execCommand('copy');
+temporary.remove();
+if(!ok)throw new Error('Copie non disponible');
+}
+message.textContent='Lien copié !';
+message.style.color='var(--green)';
+}catch(e){
+message.textContent='Copiez le lien affiché en maintenant votre doigt dessus.';
+message.style.color='var(--red)';
+}
+}
+
+let cachedTeamMembers=[];
+let currentTeamFilter='all';
+
+function filterTeamLevel(level,button){
+ currentTeamFilter=level;
+ document.querySelectorAll('.team-filter').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ renderTeamMembers();
+}
+
+function renderTeamMembers(){
+ const list=document.getElementById('teamList');
+ if(!list)return;
+ const members=currentTeamFilter==='all'?cachedTeamMembers:cachedTeamMembers.filter(m=>String(m.level_code||'').toUpperCase()===currentTeamFilter);
+ if(!members.length){
+  list.innerHTML='<div class="team-message">'+(cachedTeamMembers.length?'Aucun membre dans ce niveau.':'Aucun membre pour le moment. Partagez votre lien d’invitation.')+'</div>';
+  return;
+ }
+ list.innerHTML='';
+ members.forEach(member=>{
+  const item=document.createElement('div');item.className='team-member';
+  const left=document.createElement('div');
+  const title=document.createElement('strong');title.textContent=member.full_name&&member.full_name!=='Membre'?member.full_name:(member.phone||"Membre GOLD'S");
+  const phone=document.createElement('small');phone.textContent=(member.phone||'Téléphone non disponible')+' • Inscription : '+(member.created_at?new Date(member.created_at).toLocaleDateString('fr-FR'):'—');
+  left.append(title,phone);
+  const badge=document.createElement('span');badge.className='team-level';badge.textContent='Niveau '+String(member.level_code||'?')+' • '+(member.status||'Actif');
+  item.append(left,badge);list.appendChild(item);
+ });
+}
+
+async function loadTeam(){
+ const list=document.getElementById('teamList');
+ if(!list||!currentUser)return;
+ list.innerHTML='<div class="team-message">Chargement de votre équipe...</div>';
+ try{
+  const {data,error}=await supabaseClient.rpc('gold_get_team_4_levels');
+  if(error)throw error;
+  cachedTeamMembers=Array.isArray(data)?data:[];
+  const counts={A:0,B:0,C:0,D:0};
+  cachedTeamMembers.forEach(m=>{const level=String(m.level_code||'').toUpperCase();if(Object.prototype.hasOwnProperty.call(counts,level))counts[level]++;});
+  Object.entries(counts).forEach(([level,count])=>{const el=document.getElementById('teamCount'+level);if(el)el.textContent=count;});
+  document.getElementById('teamCountTotal').textContent=cachedTeamMembers.length;
+  document.getElementById('teamCountDirect').textContent=counts.A;
+  currentTeamFilter='all';
+  document.querySelectorAll('.team-filter').forEach((b,i)=>b.classList.toggle('active',i===0));
+  renderTeamMembers();
+  // Ces montants proviennent uniquement des commissions déjà inscrites dans le portefeuille du membre connecté.
+  const {data:transactions,error:txError}=await supabaseClient.from('aigolci_wallet_transactions')
+   .select('transaction_type,amount_cdf,created_at').eq('user_id',currentUser.id).eq('transaction_type','referral_commission');
+  if(txError)throw txError;
+  const rows=Array.isArray(transactions)?transactions:[];
+  const total=rows.reduce((sum,r)=>sum+Number(r.amount_cdf||0),0);
+  const today=rows.filter(r=>isToday(r.created_at)).reduce((sum,r)=>sum+Number(r.amount_cdf||0),0);
+  document.getElementById('teamCommissionTotal').textContent=money(total);
+  document.getElementById('teamCommissionToday').textContent=money(today);
+ }catch(error){
+  console.error("Chargement équipe GOLD\'S :",error);
+  document.getElementById('teamCountTotal').textContent='—';
+  document.getElementById('teamCountDirect').textContent='—';
+  ['A','B','C','D'].forEach(level=>{const el=document.getElementById('teamCount'+level);if(el)el.textContent='—';});
+  document.getElementById('teamCommissionTotal').textContent='—';
+  document.getElementById('teamCommissionToday').textContent='—';
+  list.innerHTML='<div class="team-message">Impossible de charger votre équipe. Vérifiez que la fonction SQL gold_get_team_4_levels est bien installée. Détail : '+escapeHTML(error.message)+'</div>';
+ }
+}
+
+function normalizedStatus(value){
+return String(value||'').trim().toLowerCase();
+}
+
+function isSuccessfulStatus(value){
+return ['approved','accepted','success','successful','paid','completed','validated','confirmed','succes','succès'].includes(normalizedStatus(value));
+}
+
+function sumAmounts(rows,field){
+return (rows||[]).reduce((total,row)=>{
+const value=Number(row?.[field]||0);
+return total+(Number.isFinite(value)?value:0);
+},0);
+}
+
+function isPersonalIncomeTransaction(type){
+const value=normalizedStatus(type);
+return ['income','daily_income','revenue','earning','earnings','profit','daily_profit','product_income'].includes(value);
+}
+
+function isTeamCommissionTransaction(type){
+const value=normalizedStatus(type);
+return ['commission','team_commission','referral_commission','team_income','referral_income'].includes(value);
+}
+
+function isToday(dateValue){
+if(!dateValue)return false;
+const date=new Date(dateValue);
+if(Number.isNaN(date.getTime()))return false;
+const now=new Date();
+return date.getFullYear()===now.getFullYear()&&date.getMonth()===now.getMonth()&&date.getDate()===now.getDate();
+}
+
+function setStat(id,value){
+const element=document.getElementById(id);
+if(element)element.textContent=value;
+}
+
+async function loadWallet(){
+if(!currentUser)return;
+try{
+const {data,error}=await supabaseClient.from('aigolci_wallets')
+.select('balance_cdf')
+.eq('user_id',currentUser.id)
+.maybeSingle();
+if(error)throw error;
+const balance=Number(data?.balance_cdf||0);
+setStat('walletBalance',money(balance));
+setStat('rechargeBalance',money(balance));
+}catch(error){
+console.error('Portefeuille :',error);
+setStat('walletBalance','Indisponible');
+setStat('rechargeBalance','Indisponible');
+}
+await loadPersonalDashboard();
+}
+
+async function loadPersonalDashboard(){
+if(!currentUser)return;
+const ids=['totalRecharge','totalWithdraw','totalIncome','totalAssets','todayIncome','teamIncome'];
+ids.forEach(id=>setStat(id,'Chargement...'));
+
+const results=await Promise.all([
+supabaseClient.from('deposits').select('amount,status').eq('user_id',currentUser.id),
+supabaseClient.from('withdrawals').select('amount,status').eq('user_id',currentUser.id),
+supabaseClient.from('aigolci_purchases').select('price_paid_cdf,status').eq('user_id',currentUser.id),
+supabaseClient.from('aigolci_wallet_transactions').select('transaction_type,amount_cdf,created_at').eq('user_id',currentUser.id)
+]);
+
+const [depositsResult,withdrawalsResult,purchasesResult,transactionsResult]=results;
+
+if(depositsResult.error){
+console.error('Statistique dépôts :',depositsResult.error);
+setStat('totalRecharge','Indisponible');
+}else{
+const validDeposits=(depositsResult.data||[]).filter(row=>isSuccessfulStatus(row.status));
+setStat('totalRecharge',money(sumAmounts(validDeposits,'amount')));
+}
+
+if(withdrawalsResult.error){
+console.error('Statistique retraits :',withdrawalsResult.error);
+setStat('totalWithdraw','Indisponible');
+}else{
+const validWithdrawals=(withdrawalsResult.data||[]).filter(row=>isSuccessfulStatus(row.status));
+setStat('totalWithdraw',money(sumAmounts(validWithdrawals,'amount')));
+}
+
+if(purchasesResult.error){
+console.error('Statistique investissements :',purchasesResult.error);
+setStat('totalAssets','Indisponible');
+}else{
+const activePurchases=(purchasesResult.data||[]).filter(row=>normalizedStatus(row.status)==='active');
+setStat('totalAssets',money(sumAmounts(activePurchases,'price_paid_cdf')));
+}
+
+if(transactionsResult.error){
+console.error('Statistique transactions :',transactionsResult.error);
+setStat('totalIncome','Indisponible');
+setStat('todayIncome','Indisponible');
+setStat('teamIncome','Indisponible');
+}else{
+const transactions=transactionsResult.data||[];
+const personalIncome=transactions.filter(row=>isPersonalIncomeTransaction(row.transaction_type));
+const todaysIncome=personalIncome.filter(row=>isToday(row.created_at));
+const teamCommissions=transactions.filter(row=>isTeamCommissionTransaction(row.transaction_type));
+setStat('totalIncome',money(sumAmounts(personalIncome,'amount_cdf')));
+setStat('todayIncome',money(sumAmounts(todaysIncome,'amount_cdf')));
+setStat('teamIncome',money(sumAmounts(teamCommissions,'amount_cdf')));
+}
+}
+
+async function applySignupBonus(){
+try{
+const {data,error}=await supabaseClient.rpc('gold_apply_signup_bonus');
+if(error)throw error;
+console.log('Bonus de bienvenue traité par Supabase :',data);
+}catch(error){
+console.warn('Le bonus de bienvenue doit être activé par sa fonction SQL sécurisée :',error.message);
+}
+}
+
+function getVisibleProductName(code,index=0){
+const value=String(code||'');
+const match=value.match(/M1-(\d+)/i);
+if(match)return 'G'+match[1];
+const direct=value.match(/^G(\d+)$/i);
+if(direct)return 'G'+direct[1];
+return 'G'+(index+1);
+}
+
+function getProductDatabaseCode(level){
+const match=String(level||'').match(/^G([1-7])$/i);
+return match?'M1-'+match[1]:null;
+}
+
+function getProductPresentation(code,index=0){
+const level=getVisibleProductName(code,index);
+const number=Number(level.replace('G',''));
+return productPresentation[number-1]||productPresentation[0];
+}
+
+async function loadProductCatalog(){
+products=defaultProducts.map(p=>({...p}));
+try{
+const {data,error}=await supabaseClient.from('aigolci_products').select('*').order('id',{ascending:true});
+if(error)throw error;
+const rows=Array.isArray(data)?data:[];
+if(!rows.length){
+renderProducts();
+return;
+}
+products=defaultProducts.map((fallback,index)=>{
+const row=rows.find(item=>String(item.product_code||'').toUpperCase()===fallback.code.toUpperCase())||rows[index]||{};
+const presentation=getProductPresentation(fallback.code,index);
+return {
+...fallback,
+name:presentation.name,
+image:presentation.image,
+price:row.price_cdf!==undefined&&row.price_cdf!==null?Number(row.price_cdf):fallback.price,
+dailyIncome:row.daily_income_cdf!==undefined&&row.daily_income_cdf!==null?Number(row.daily_income_cdf):fallback.dailyIncome,
+totalIncome:row.advertised_total_cdf!==undefined&&row.advertised_total_cdf!==null?Number(row.advertised_total_cdf):fallback.totalIncome,
+durationDays:row.duration_days!==undefined&&row.duration_days!==null?Number(row.duration_days):fallback.durationDays,
+active:row.is_active===undefined?true:row.is_active!==false,
+level:'G'+(index+1),
+category:'GO'
+};
+}).filter(product=>product.active);
+}catch(error){
+console.warn('Catalogue Supabase non chargé, affichage des fiches locales :',error.message);
+products=defaultProducts.map(p=>({...p}));
+}
+renderProducts();
+}
+
+async function loadApplication(session,isNewRegistration=false){
+if(!session){
+showAuthScreen();
+return;
+}
+currentUser=session.user;
+document.getElementById('loading').style.display='none';
+document.getElementById('auth').style.display='none';
+document.getElementById('app').style.display='block';
+document.getElementById('appHeader').style.display='none';
+document.getElementById('memberPhone').textContent=session.user.phone||'Mon compte';
+document.getElementById('adminMenu').style.display='none';
+document.getElementById('homeAdminButton').style.display='none';
+
+try{
+await loadMyProfile();
+displayReferralLink();
+if(String(currentProfile.role||'').toLowerCase()==='admin'){
+document.getElementById('adminMenu').style.display='flex';
+document.getElementById('homeAdminButton').style.display='block';
+}
+document.getElementById('vipStatus').textContent=Number(currentProfile.vip_level||0)>0?'💎 VIP '+currentProfile.vip_level:'💎 Membre';
+if(isNewRegistration)await applySignupBonus();
+await loadPublicSettings();
+await loadProductCatalog();
+await loadWallet();
+navigate('homePage',document.querySelector('.nav-item'));
+}catch(error){
+console.error(error);
+alert(error.message);
+await supabaseClient.auth.signOut();
+showAuthScreen();
+}
+}
+
+function showAuthScreen(){
+currentUser=null;
+currentProfile=null;
+currentReferralLink='';
+withdrawalAccounts=[];
+withdrawalAccountsError=null;
+adminPendingDeposits=[];
+adminPendingWithdrawals=[];
+document.getElementById('loading').style.display='none';
+document.getElementById('app').style.display='none';
+document.getElementById('auth').style.display='block';
+document.getElementById('appHeader').style.display='none';
+document.getElementById('adminMenu').style.display='none';
+document.getElementById('homeAdminButton').style.display='none';
+initializeReferralCode();
+}
+
+function navigate(page,element){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(page).classList.add('active');
+document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+if(element)element.classList.add('active');
+document.getElementById('appHeader').style.display=page==='homePage'?'flex':'none';
+window.scrollTo(0,0);
+if(page==='mePage')loadWallet();
+if(page==='servicePage')loadChat();
+if(page==='teamPage')loadTeam();
+}
+
+function showProductCategory(category,button){
+document.querySelectorAll('.product-tab').forEach(t=>t.classList.remove('active'));
+button.classList.add('active');
+const productsBox=document.getElementById('GOProducts');
+const placeholder=document.getElementById('otherCategoryPlaceholder');
+if(category==='GO'){
+productsBox.style.display='flex';
+placeholder.style.display='none';
+}else{
+productsBox.style.display='none';
+placeholder.style.display='block';
+}
+}
+
+function renderProducts(){
+const box=document.getElementById('GOProducts');
+if(!box)return;
+box.innerHTML='';
+if(!products.length){
+box.innerHTML='<div class="empty-card">Aucun produit G1 à G7 actif pour le moment.</div>';
+return;
+}
+products.forEach((product,index)=>{
+const card=document.createElement('div');
+card.className='product-card';
+const level=getVisibleProductName(product.code,index);
+const daily=product.dailyIncome===null||product.dailyIncome===undefined?'Non configuré':money(product.dailyIncome);
+const total=product.totalIncome===null||product.totalIncome===undefined?'Non configuré':money(product.totalIncome);
+const duration=product.durationDays===null||product.durationDays===undefined?'Non configurée':product.durationDays+' jours';
+card.innerHTML=`
+<img class="product-photo" src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
+<div class="product-content">
+<span class="product-category-badge">GO • ${escapeHTML(level)}</span>
+<h3 class="product-name">${escapeHTML(product.name)}</h3>
+<div class="product-price">Prix : ${money(product.price)}</div>
+<div class="product-details">
+<div class="product-detail"><span>Revenu journalier</span><strong>${escapeHTML(daily)}</strong></div>
+<div class="product-detail"><span>Revenu total annoncé</span><strong>${escapeHTML(total)}</strong></div>
+<div class="product-detail"><span>Durée du produit</span><strong>${escapeHTML(duration)}</strong></div>
+<div class="product-detail"><span>Référence</span><strong>${escapeHTML(level)}</strong></div>
+</div>
+<button class="buy-button" onclick="buyProduct('${escapeHTML(product.code)}')">Commander</button>
+</div>`;
+box.appendChild(card);
+});
+}
+
+async function buyProduct(code){
+const product=products.find(p=>p.code===code);
+if(!product||!currentUser)return;
+if(!confirm('Confirmer la commande de '+product.name+' au prix de '+money(product.price)+' ?'))return;
+try{
+const {data,error}=await supabaseClient.rpc('aigolci_buy_product',{p_product_code:code});
+if(error)throw error;
+await loadWallet();
+alert('Commande envoyée. Référence : '+String(data??'enregistrée'));
+}catch(error){
+alert(error.message||'Commande impossible. Vérifiez votre solde et la configuration du produit.');
+}
+}
+
+const menuNames={
+finance:'Détails du financement',
+activeProducts:'Mes produits actifs',
+withdraw:'Demande de retrait',
+password:'Mot de passe de connexion',
+wallet:'Lier un numéro de retrait',
+support:'Service client',
+recharge:'Recharge du compte',
+referral:'Parrainage',
+agent:'Agent VIP',
+lottery:'Roue de Fortune',
+coupons:'Code cadeaux',
+about:'À propos de GOLD\'S'
+};
+
+function openMenu(name){
+if(name==='products'){
+navigate('investPage',document.querySelectorAll('.nav-item')[1]);
+return;
+}
+previousPage=document.querySelector('.page.active')?.id||'mePage';
+document.getElementById('subTitle').textContent=menuNames[name]||"GOLD'S";
+const content=document.getElementById('subContent');
+content.innerHTML='<p>Chargement...</p>';
+
+if(name==='support')renderSupport();
+else if(name==='recharge')renderRecharge();
+else if(name==='withdraw')renderWithdraw();
+else if(name==='wallet')renderLinkedWithdrawalAccount();
+else if(name==='lottery')renderLottery();
+else if(name==='finance')renderFinance();
+else if(name==='activeProducts')renderActiveProducts();
+else if(name==='coupons')renderCoupons();
+else if(name==='agent'){
+content.innerHTML=`<h3>Agent VIP</h3><p>Les informations concernant les agents et les niveaux VIP doivent être confirmées par l'administration.</p><div class="info-box">Aucune activation VIP ne doit être considérée comme effective avant son enregistrement dans Supabase.</div>`;
+}else if(name==='password'){
+content.innerHTML=`
+<h3>Modifier mon mot de passe</h3>
+<p style="color:#666;margin:8px 0 14px;line-height:1.6">Pour sécuriser votre compte, saisissez votre ancien mot de passe, puis votre nouveau code à six chiffres.</p>
+<div class="field"><label>Ancien mot de passe (6 chiffres)</label><input id="oldPassword" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="Saisir l'ancien code" autocomplete="current-password"></div>
+<div class="field"><label>Nouveau mot de passe (6 chiffres)</label><input id="newPassword" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="Créer un nouveau code" autocomplete="new-password"></div>
+<div class="field"><label>Confirmer le nouveau mot de passe</label><input id="confirmNewPassword" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="Confirmer le nouveau code" autocomplete="new-password"></div>
+<button class="main-button" onclick="changeLoginPassword()">Enregistrer le nouveau mot de passe</button>
+<p id="passwordMessage" class="auth-message"></p>`;
+}else if(name==='about'){
+content.innerHTML=`<h3>À propos de GOLD'S et de la RDC</h3><img src="${escapeHTML(publicSettings.aboutImage)}" style="width:100%;height:170px;object-fit:cover;border-radius:9px;margin:10px 0"><p style="white-space:pre-line">${escapeHTML(publicSettings.aboutText)}</p>`;
+}else if(name==='referral'){
+content.innerHTML=`<h3>Programme de parrainage</h3><p>Partagez votre lien personnel pour inviter vos connaissances.</p><div class="referral-link">${escapeHTML(currentReferralLink||'Lien non disponible')}</div><p>Les commissions admissibles sont calculées côté serveur après validation effective du dépôt correspondant.</p><button class="copy-button" onclick="copyReferralLink()">Copier mon lien</button>`;
+}else{
+content.innerHTML='<p>Cette rubrique sera disponible après configuration.</p>';
+}
+navigate('subPage',null);
+}
+
+function goBack(){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+const destination=document.getElementById(previousPage)||document.getElementById('mePage');
+destination.classList.add('active');
+document.getElementById('appHeader').style.display=previousPage==='homePage'?'flex':'none';
+const pageToNav={homePage:0,investPage:1,servicePage:2,teamPage:3,mePage:4};
+document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+if(pageToNav[previousPage]!==undefined)document.querySelectorAll('.nav-item')[pageToNav[previousPage]].classList.add('active');
+window.scrollTo(0,0);
+}
+
+function getOperatorLogo(method){
+const item=paymentMethods[method];
+if(!item)return '';
+return `<span class="operator-logo ${item.brandClass}">${escapeHTML(item.short)}</span>`;
+}
+
+function getPaymentInformation(method){
+const item=paymentMethods[method];
+if(!item)return 'Méthode inconnue.';
+if(item.type==='mobile'){
+const number=publicSettings[item.numberKey]||'';
+const name=publicSettings[item.nameKey]||'';
+return `<strong>${escapeHTML(method)}</strong><br>Numéro : <strong>${escapeHTML(number)}</strong><br>Nom du bénéficiaire : <strong>${escapeHTML(name)}</strong>`;
+}
+const address=publicSettings[item.addressKey]||'';
+return `<strong>${escapeHTML(method)}</strong><br>Adresse de réception :<br><strong>${escapeHTML(address)}</strong><br><span style="color:#a11">Vérifiez le réseau avant tout transfert.</span>`;
+}
+
+function renderRecharge(){
+const content=document.getElementById('subContent');
+paymentCoordinatesCopied=false;
+currentPaymentMethod='';
+content.innerHTML=`
+<h3>Choisissez votre mode de paiement</h3>
+<div class="payment-choice">
+<button class="payment-option active" id="mobileOption" onclick="selectPaymentMode('mobile')">GOLD'S-1<br>MOBILE MONEY</button>
+<button class="payment-option" id="cryptoOption" onclick="selectPaymentMode('crypto')">GOLD'S-2<br>CRYPTO-MONNAIE</button>
+</div>
+<div id="paymentMethods" class="payment-list"></div>
+<h3 style="margin-top:14px">Coordonnées de paiement</h3>
+<div id="paymentInstructions" class="info-box">Sélectionnez un opérateur pour afficher immédiatement son numéro ou son adresse.</div>
+<div id="paymentCopyMessage" class="auth-message"></div>
+<div id="rechargeFields" style="display:none">
+<hr style="border:0;border-top:1px solid #eee;margin:16px 0">
+<h3>Informations de votre transfert</h3>
+<div class="field"><label>Montant à recharger (FC)</label><input id="rechargeAmount" type="number" min="15500" step="1" placeholder="Saisir le montant" required></div>
+<div class="field"><label id="senderNumberLabel">Numéro qui va envoyer l'argent</label><input id="senderNumber" type="text" maxlength="100" placeholder="Numéro utilisé pour l'envoi" required></div>
+<div class="field"><label>ID de transaction ou SMS reçu de l'opérateur</label><textarea id="rechargeReference" maxlength="250" placeholder="Saisissez l'ID de transaction ou les informations du SMS reçu" required></textarea></div>
+<button class="main-button" onclick="submitRecharge()">Soumettre la demande</button>
+<p id="rechargeMessage" class="auth-message"></p>
+</div>`;
+selectPaymentMode('mobile');
+}
+
+function selectPaymentMode(mode){
+currentPaymentMode=mode;
+currentPaymentMethod='';
+paymentCoordinatesCopied=false;
+document.getElementById('mobileOption').classList.toggle('active',mode==='mobile');
+document.getElementById('cryptoOption').classList.toggle('active',mode==='crypto');
+const methods=mode==='mobile'?['Airtel Money','M-Pesa / Vodacom','Orange Money','Afrimoney']:['BEP20','TRC20 (TRX, USDT)'];
+const box=document.getElementById('paymentMethods');
+box.innerHTML='';
+methods.forEach(method=>{
+const button=document.createElement('button');
+button.className='payment-method';
+button.innerHTML=getOperatorLogo(method)+'<span>'+escapeHTML(method)+'</span>';
+button.onclick=()=>selectPaymentMethod(method,button);
+box.appendChild(button);
+});
+document.getElementById('paymentInstructions').innerHTML='<strong>Coordonnées officielles</strong><br>Sélectionnez un opérateur ci-dessus pour afficher son numéro ou son adresse. Cette zone restera affichée pendant votre recharge.';
+document.getElementById('paymentCopyMessage').textContent='';
+document.getElementById('rechargeFields').style.display='none';
+}
+
+function selectPaymentMethod(method,button){
+currentPaymentMethod=method;
+paymentCoordinatesCopied=false;
+document.querySelectorAll('.payment-method').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.getElementById('paymentInstructions').innerHTML=getPaymentInformation(method)+'<button type="button" class="copy-button" onclick="copyPaymentCoordinates()">Copier le numéro / l’adresse de paiement</button>';
+document.getElementById('paymentCopyMessage').textContent='';
+const item=paymentMethods[method];
+const senderLabel=document.getElementById('senderNumberLabel');
+const senderInput=document.getElementById('senderNumber');
+if(item.type==='crypto'){
+senderLabel.textContent='Adresse du portefeuille qui va envoyer les fonds';
+senderInput.placeholder='Adresse du portefeuille expéditeur';
+}else{
+senderLabel.textContent="Numéro qui va envoyer l'argent";
+senderInput.placeholder='Numéro mobile utilisé pour l’envoi';
+}
+document.getElementById('rechargeFields').style.display='block';
+}
+
+async function copyPaymentCoordinates(){
+const message=document.getElementById('paymentCopyMessage');
+const item=paymentMethods[currentPaymentMethod];
+if(!item){
+message.textContent='Choisissez d’abord un moyen de paiement.';
+message.className='auth-message error';
+return;
+}
+let coordinates=item.type==='mobile'?String(publicSettings[item.numberKey]||'').trim():String(publicSettings[item.addressKey]||'').trim();
+if(!coordinates){
+message.textContent='Les coordonnées de ce moyen de paiement ne sont pas disponibles. Contactez le service client.';
+message.className='auth-message error';
+return;
+}
+let copied=false;
+try{
+if(navigator.clipboard&&window.isSecureContext){
+await navigator.clipboard.writeText(coordinates);
+copied=true;
+}else{
+const temporary=document.createElement('textarea');
+temporary.value=coordinates;
+temporary.setAttribute('readonly','');
+temporary.style.position='fixed';
+temporary.style.opacity='0';
+temporary.style.left='-9999px';
+document.body.appendChild(temporary);
+temporary.select();
+temporary.setSelectionRange(0,temporary.value.length);
+copied=document.execCommand('copy');
+temporary.remove();
+}
+}catch(error){
+console.warn('Copie des coordonnées impossible :',error);
+}
+if(!copied){
+message.textContent='Copie impossible sur cet appareil. Vous pouvez sélectionner le numéro affiché.';
+message.className='auth-message error';
+return;
+}
+paymentCoordinatesCopied=true;
+message.textContent='Coordonnées copiées. Le numéro et les informations restent affichés ci-dessus.';
+message.className='auth-message success';
+}
+
+async function submitRecharge(){
+const msg=document.getElementById('rechargeMessage');
+if(!currentPaymentMethod){
+msg.textContent='Sélectionnez d’abord un opérateur de paiement.';
+msg.className='auth-message error';
+return;
+}
+const amount=Number(document.getElementById('rechargeAmount').value);
+const sender=document.getElementById('senderNumber').value.trim();
+const transactionReference=document.getElementById('rechargeReference').value.trim();
+
+if(!Number.isSafeInteger(amount)||amount<15500){
+msg.textContent='Montant invalide. Le minimum est de 15 500 FC.';
+msg.className='auth-message error';
+return;
+}
+if(sender.length<6){
+msg.textContent='Renseignez le numéro ou l’adresse depuis lequel le transfert a été effectué.';
+msg.className='auth-message error';
+return;
+}
+if(transactionReference.length<3){
+msg.textContent='Renseignez l’ID de transaction ou les informations du SMS reçu.';
+msg.className='auth-message error';
+return;
+}
+
+const reference='Expéditeur : '+sender+' | Transaction / SMS : '+transactionReference;
+msg.textContent='Envoi de la demande...';
+msg.className='auth-message';
+
+try{
+const {data,error}=await supabaseClient.rpc('gold_submit_deposit',{
+p_amount:amount,
+p_payment_method:currentPaymentMethod,
+p_reference:reference
+});
+if(error)throw error;
+
+msg.textContent='Demande de recharge envoyée. Elle sera traitée après vérification du paiement.';
+msg.className='auth-message success';
+document.getElementById('rechargeAmount').value='';
+document.getElementById('senderNumber').value='';
+document.getElementById('rechargeReference').value='';
+paymentCoordinatesCopied=false;
+document.getElementById('rechargeFields').style.display='none';
+document.getElementById('paymentCopyMessage').textContent='Votre demande a été envoyée. Les coordonnées de paiement restent affichées.';
+}catch(error){
+console.error(error);
+msg.textContent='Demande non envoyée : '+error.message;
+msg.className='auth-message error';
+}
+}
+
+/* CHARGEMENT DU COMPTE DE RETRAIT */
+async function loadWithdrawalAccounts(){
+withdrawalAccounts=[];
+withdrawalAccountsError=null;
+try{
+const {data,error}=await supabaseClient.rpc('gold_get_withdrawal_accounts');
+if(error)throw error;
+withdrawalAccounts=Array.isArray(data)?data:[];
+return withdrawalAccounts;
+}catch(error){
+withdrawalAccountsError=error;
+console.error('Lecture des coordonnées de retrait :',error);
+return [];
+}
+}
+
+/* ESPACE MEMBRE : UN SEUL COMPTE DE RETRAIT EST AUTORISÉ PAR MEMBRE */
+async function renderLinkedWithdrawalAccount(){
+const content=document.getElementById('subContent');
+content.innerHTML='<div class="team-message">Chargement de vos coordonnées...</div>';
+
+await loadWithdrawalAccounts();
+
+if(withdrawalAccountsError){
+content.innerHTML=`
+<h3>Lier un numéro de retrait</h3>
+<div class="info-box">Impossible de charger vos coordonnées pour le moment. Veuillez réessayer.</div>
+<button class="secondary-button" onclick="renderLinkedWithdrawalAccount()">Réessayer</button>`;
+return;
+}
+
+const saved=withdrawalAccounts.filter(Boolean);
+
+if(saved.length){
+const savedHTML=saved.map(account=>`
+<div class="admin-member-card">
+<p><strong>Moyen de retrait :</strong> ${escapeHTML(account.payment_method||'Non renseigné')}</p>
+<p><strong>Nom du titulaire :</strong> ${escapeHTML(account.account_name||'Non renseigné')}</p>
+<p><strong>Numéro / adresse :</strong> ${escapeHTML(account.account_number||'Non renseigné')}</p>
+<p style="margin-top:8px"><span class="locked-label">Coordonnées verrouillées</span></p>
+</div>`).join('');
+
+content.innerHTML=`
+<h3>Vos coordonnées de retrait</h3>
+<div class="info-box">
+<span class="locked-label">✓ Enregistrement permanent</span><br><br>
+Votre compte de retrait est déjà enregistré. Il est verrouillé et ne peut pas être modifié depuis votre espace personnel.
+<br><br>
+<strong>Pour toute modification du numéro ou du moyen de retrait, contactez uniquement le service technique GOLD'S.</strong>
+</div>
+${savedHTML}
+<a class="support-link" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener">✈ Contacter le service technique GOLD'S</a>`;
+return;
+}
+
+content.innerHTML=`
+<h3>Lier un numéro de retrait</h3>
+<div class="info-box">
+Aucun compte de retrait n'est encore enregistré.
+<br><br>
+Vérifiez attentivement le moyen de retrait, le nom du titulaire et le numéro ou l'adresse avant de confirmer. L'enregistrement est permanent.
+<br><br>
+<strong>Pour toute modification après l'enregistrement, contactez uniquement le service technique GOLD'S.</strong>
+</div>
+<div class="field">
+<label>Choisir le moyen de retrait</label>
+<select id="linkedPaymentMethod">
+<option value="">Sélectionner un moyen de retrait</option>
+<option value="Airtel Money">Airtel Money</option>
+<option value="M-Pesa / Vodacom">M-Pesa / Vodacom</option>
+<option value="Orange Money">Orange Money</option>
+<option value="Afrimoney">Afrimoney</option>
+<option value="BEP20">BEP20</option>
+<option value="TRC20 (TRX, USDT)">TRC20 (TRX, USDT)</option>
+</select>
+</div>
+<div class="field">
+<label>Nom du titulaire / propriétaire</label>
+<input id="linkedAccountName" type="text" maxlength="100" placeholder="Nom et prénom du titulaire">
+</div>
+<div class="field">
+<label>Numéro de retrait ou adresse du portefeuille</label>
+<input id="linkedAccountNumber" type="text" maxlength="160" placeholder="Numéro mobile ou adresse crypto">
+</div>
+<button class="main-button" onclick="saveLinkedWithdrawalAccount()">Enregistrer définitivement</button>
+<p id="linkedAccountMessage" class="auth-message"></p>`;
+}
+
+/* ENREGISTREMENT SANS AFFICHER L'ANCIEN MESSAGE D'ERREUR */
+async function saveLinkedWithdrawalAccount(){
+const method=document.getElementById('linkedPaymentMethod')?.value;
+const name=document.getElementById('linkedAccountName')?.value.trim();
+const account=document.getElementById('linkedAccountNumber')?.value.trim();
+const message=document.getElementById('linkedAccountMessage');
+
+if(!message)return;
+
+if(!method||!name||!account){
+message.textContent='Choisissez un moyen de retrait et remplissez le nom ainsi que le numéro ou l’adresse.';
+message.className='auth-message error';
+return;
+}
+
+if(name.length<2||account.length<5){
+message.textContent='Vérifiez le nom et le numéro ou l’adresse saisis.';
+message.className='auth-message error';
+return;
+}
+
+/* Vérification préalable : si un compte existe déjà, aucun remplacement n'est tenté. */
+message.textContent='Vérification de votre compte...';
+message.className='auth-message';
+
+await loadWithdrawalAccounts();
+
+if(withdrawalAccountsError){
+message.textContent='Impossible de vérifier votre compte pour le moment. Réessayez ultérieurement.';
+message.className='auth-message error';
+return;
+}
+
+if(withdrawalAccounts.length){
+await renderLinkedWithdrawalAccount();
+alert('Votre compte de retrait est déjà enregistré. Pour toute modification, contactez uniquement le service technique GOLD\'S.');
+return;
+}
+
+message.textContent='Enregistrement sécurisé en cours...';
+message.className='auth-message';
+
+try{
+const {data,error}=await supabaseClient.rpc('gold_save_withdrawal_account',{
+p_payment_method:method,
+p_account_name:name,
+p_account_number:account
+});
+
+if(error)throw error;
+
+/* On recharge les données pour vérifier ce qui est réellement enregistré. */
+await loadWithdrawalAccounts();
+
+if(withdrawalAccountsError){
+message.textContent='Votre demande a été transmise. Vérifiez vos coordonnées en actualisant cette rubrique.';
+message.className='auth-message';
+return;
+}
+
+const saved=withdrawalAccounts.find(item=>
+String(item.payment_method||'')===method&&
+String(item.account_name||'').trim()===name&&
+String(item.account_number||'').trim()===account
+);
+
+if(saved){
+await renderLinkedWithdrawalAccount();
+alert('Vos coordonnées de retrait ont été enregistrées définitivement.');
+}else{
+await renderLinkedWithdrawalAccount();
+alert('Un compte de retrait était déjà enregistré. Pour toute modification, contactez uniquement le service technique GOLD\'S.');
+}
+
+}catch(error){
+console.error('Enregistrement du compte de retrait :',error);
+message.textContent='Enregistrement temporairement impossible. Veuillez réessayer ou contacter le service technique GOLD\'S.';
+message.className='auth-message error';
+}
+}
+
+/* DEMANDE DE RETRAIT : SEUL LE MOYEN DÉJÀ ENREGISTRÉ EST PROPOSÉ */
+async function renderWithdraw(){
+const content=document.getElementById('subContent');
+
+content.innerHTML=`
+<h3>Demande de retrait</h3>
+<p style="margin:8px 0">Solde disponible : <strong id="withdrawBalance">Chargement...</strong></p>
+<div class="field">
+<label>Mode de retrait enregistré</label>
+<select id="withdrawMethod" onchange="onWithdrawMethodChange()">
+<option value="">Chargement des coordonnées...</option>
+</select>
+</div>
+<div id="withdrawAccountArea"><div class="info-box">Chargement de vos coordonnées de retrait...</div></div>
+<div class="field">
+<label>Montant à retirer (FC)</label>
+<input id="withdrawAmount" type="number" min="5000" step="1" placeholder="Montant en FC">
+</div>
+<div class="field">
+<label>Mot de passe de connexion (6 chiffres)</label>
+<input id="withdrawPassword" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="Confirmez votre identité">
+</div>
+<button class="main-button" onclick="submitWithdrawal()">Confirmer et envoyer la demande</button>
+<p id="withdrawMessage" class="auth-message"></p>`;
+
+await loadWithdrawalAccounts();
+
+const methodSelect=document.getElementById('withdrawMethod');
+const area=document.getElementById('withdrawAccountArea');
+
+if(withdrawalAccountsError){
+methodSelect.innerHTML='<option value="">Coordonnées indisponibles</option>';
+methodSelect.disabled=true;
+area.innerHTML='<div class="info-box">Impossible de charger vos coordonnées de retrait. Réessayez plus tard.</div>';
+}else if(!withdrawalAccounts.length){
+methodSelect.innerHTML='<option value="">Aucun compte enregistré</option>';
+methodSelect.disabled=true;
+area.innerHTML=`
+<div class="info-box">
+Vous devez d'abord enregistrer un compte de retrait dans la rubrique « Moi » puis « Lier un numéro de retrait ».
+<br><br>
+Après l'enregistrement, le moyen de retrait et les coordonnées seront verrouillés.
+Pour toute modification, contactez uniquement le service technique GOLD'S.
+</div>
+<button class="secondary-button" onclick="openMenu('wallet')">Enregistrer mes coordonnées de retrait</button>`;
+}else{
+methodSelect.disabled=false;
+methodSelect.innerHTML='<option value="">Choisir votre compte enregistré</option>';
+withdrawalAccounts.forEach(account=>{
+const option=document.createElement('option');
+option.value=account.payment_method||'';
+option.textContent=account.payment_method||'Moyen de retrait enregistré';
+methodSelect.appendChild(option);
+});
+}
+
+await loadWallet();
+const balance=document.getElementById('withdrawBalance');
+if(balance)balance.textContent=document.getElementById('walletBalance').textContent;
+}
+
+function onWithdrawMethodChange(){
+const method=document.getElementById('withdrawMethod').value;
+const area=document.getElementById('withdrawAccountArea');
+
+if(!method){
+area.innerHTML='<div class="info-box">Choisissez votre compte de retrait enregistré.</div>';
+return;
+}
+
+const account=withdrawalAccounts.find(a=>a.payment_method===method);
+
+if(account){
+area.innerHTML=`
+<div class="info-box">
+<span class="locked-label">✓ Coordonnées enregistrées et verrouillées</span>
+<br><br>
+<strong>${escapeHTML(method)}</strong>
+<br>Nom du titulaire : <strong>${escapeHTML(account.account_name||'Non renseigné')}</strong>
+<br>Numéro / adresse : <strong>${escapeHTML(account.account_number||'Non renseigné')}</strong>
+<br><br>
+Pour toute modification du numéro ou du moyen de retrait, contactez uniquement le service technique GOLD'S.
+</div>`;
+}else{
+area.innerHTML=`
+<div class="info-box">
+Le moyen sélectionné ne correspond pas à votre compte de retrait enregistré.
+<br><br>
+Pour toute modification du numéro ou du moyen de retrait, contactez uniquement le service technique GOLD'S.
+</div>`;
+}
+}
+
+async function submitWithdrawal(){
+const msg=document.getElementById('withdrawMessage');
+const amount=Number(document.getElementById('withdrawAmount').value);
+const password=document.getElementById('withdrawPassword').value;
+const method=document.getElementById('withdrawMethod').value;
+
+if(!method){
+msg.textContent='Sélectionnez votre compte de retrait enregistré.';
+msg.className='auth-message error';
+return;
+}
+
+const account=withdrawalAccounts.find(a=>a.payment_method===method);
+
+if(!account){
+msg.textContent='Aucun compte correspondant. Pour toute modification, contactez uniquement le service technique GOLD\'S.';
+msg.className='auth-message error';
+return;
+}
+
+if(!Number.isSafeInteger(amount)||amount<5000){
+msg.textContent='Le retrait minimum est de 5 000 FC.';
+msg.className='auth-message error';
+return;
+}
+
+if(!/^[0-9]{6}$/.test(password)){
+msg.textContent='Entrez votre mot de passe de 6 chiffres.';
+msg.className='auth-message error';
+return;
+}
+
+msg.textContent='Vérification du mot de passe...';
+msg.className='auth-message';
+
+try{
+const phone=currentUser?.phone;
+if(!phone)throw new Error('Numéro du compte introuvable.');
+
+const {error:authError}=await supabaseClient.auth.signInWithPassword({phone,password});
+if(authError)throw new Error('Mot de passe incorrect.');
+
+msg.textContent='Envoi sécurisé de la demande...';
+
+const {data,error}=await supabaseClient.rpc('gold_submit_withdrawal',{
+p_amount:amount,
+p_payment_method:method
+});
+
+if(error)throw error;
+
+msg.textContent='Votre demande de retrait a été enregistrée. Elle est en attente de traitement par l’administration.';
+msg.className='auth-message success';
+document.getElementById('withdrawAmount').value='';
+document.getElementById('withdrawPassword').value='';
+await loadWallet();
+document.getElementById('withdrawBalance').textContent=document.getElementById('walletBalance').textContent;
+
+}catch(error){
+console.error(error);
+msg.textContent='Retrait non envoyé : '+error.message;
+msg.className='auth-message error';
+}
+}
+
+function renderSupport(){
+const content=document.getElementById('subContent');
+content.innerHTML=`
+<h3>Assistance GOLD'S</h3>
+<p style="margin:8px 0;color:#666">Retrouvez le contact officiel de notre service technique.</p>
+<a class="support-link" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener">✈ Contacter le service technique GOLD'S</a>
+<a class="support-link" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener">✈ Communauté Telegram GOLD'S</a>
+<p class="amount-note">Pour toute modification du numéro ou du moyen de retrait, contactez uniquement le service technique GOLD'S.</p>
+<button class="main-button" onclick="navigate('servicePage',document.querySelectorAll('.nav-item')[2]);loadChat()">Ouvrir le chat direct</button>`;
+}
+
+function renderLottery(){
+const content=document.getElementById('subContent');
+content.innerHTML=`
+<h3>🎡 Roue de Fortune</h3>
+<div class="wheel-area">
+<div class="wheel" id="fortuneWheel">GOLD'S</div>
+<p>Le résultat doit être généré par Supabase afin d'éviter toute manipulation du tirage.</p>
+<button class="main-button" onclick="spinFortuneWheel()">Lancer la roue</button>
+<p id="wheelResult" class="auth-message"></p>
+</div>`;
+}
+
+async function spinFortuneWheel(){
+const result=document.getElementById('wheelResult');
+result.textContent='Vérification du tirage...';
+result.className='auth-message';
+try{
+const {data,error}=await supabaseClient.rpc('gold_spin_wheel');
+if(error)throw error;
+result.textContent='Résultat : '+String(data?.message||data?.reward||data||'Tirage enregistré.');
+result.className='auth-message success';
+}catch(error){
+result.textContent='La roue doit être reliée à une fonction SQL de tirage sécurisée : '+error.message;
+result.className='auth-message error';
+}
+}
+
+function renderCoupons(){
+const content=document.getElementById('subContent');
+content.innerHTML=`
+<h3>🎁 Code cadeaux</h3>
+<p>Entrez un code cadeau qui vous a été remis par l'administration.</p>
+<div class="field"><label>Votre code cadeau</label><input id="memberGiftCodeSub" placeholder="Entrez votre code"></div>
+<button class="main-button" onclick="redeemGiftCode('memberGiftCodeSub','giftSubMessage')">Valider mon code</button>
+<p id="giftSubMessage" class="auth-message"></p>`;
+}
+
+async function redeemGiftCode(inputId='memberGiftCode',messageId='memberGiftStatus'){
+const input=document.getElementById(inputId);
+const message=document.getElementById(messageId);
+const code=input?.value.trim().toUpperCase();
+if(!code){
+message.textContent='Entrez un code cadeau.';
+message.className='auth-message error';
+return;
+}
+try{
+const {data,error}=await supabaseClient.rpc('gold_redeem_gift_code',{p_code:code});
+if(error)throw error;
+message.textContent='Code traité : '+String(data?.message||data||'Opération enregistrée.');
+message.className='auth-message success';
+input.value='';
+await loadWallet();
+}catch(error){
+message.textContent='Code non traité : '+error.message+'. La fonction SQL sécurisée doit être installée.';
+message.className='auth-message error';
+}
+}
+
+async function adminCreateGiftCode(){
+const code=document.getElementById('adminGiftCode').value.trim().toUpperCase();
+const amount=Number(document.getElementById('adminGiftAmount').value);
+const quantity=Number(document.getElementById('adminGiftQuantity').value);
+const expiry=document.getElementById('adminGiftExpiry').value||null;
+const status=document.getElementById('adminGiftStatus');
+
+if(!code||!/^[A-Z0-9-]{4,40}$/.test(code)){
+status.textContent='Code invalide. Utilisez 4 à 40 caractères alphanumériques ou des tirets.';
+return;
+}
+if(!Number.isSafeInteger(amount)||amount<=0||!Number.isSafeInteger(quantity)||quantity<=0){
+status.textContent='Vérifiez la valeur et la quantité.';
+return;
+}
+try{
+const {data,error}=await supabaseClient.rpc('gold_admin_create_gift_code',{
+p_code:code,p_amount:amount,p_quantity:quantity,p_expires_at:expiry
+});
+if(error)throw error;
+status.textContent='Code cadeau créé : '+String(data?.message||data||code);
+document.getElementById('adminGiftCode').value='';
+document.getElementById('adminGiftAmount').value='';
+}catch(error){
+status.textContent='Création impossible : '+error.message+'. La fonction SQL sécurisée doit être installée.';
+}
+}
+
+function financeStatus(status){
+const value=String(status||'pending').toLowerCase();
+if(['approved','accepted','success','paid','completed','validated','successful'].includes(value))return '<span class="finance-status good">Succès</span>';
+if(['rejected','refused','failed','cancelled','canceled','declined'].includes(value))return '<span class="finance-status bad">Rejeté</span>';
+return '<span class="finance-status pending">En cours</span>';
+}
+
+function formatFinanceDate(value){
+if(!value)return 'Date non disponible';
+const date=new Date(value);
+if(Number.isNaN(date.getTime()))return 'Date non disponible';
+return date.toLocaleString('fr-FR');
+}
+
+function getWalletTransactionCategory(type){
+const value=String(type||'').toLowerCase();
+if(value.includes('deposit')||value.includes('recharge')||value.includes('depot'))return null;
+if(value.includes('withdraw')||value.includes('retrait'))return null;
+if(value.includes('bonus')||value.includes('gift')||value.includes('signup'))return {key:'bonus',label:'Bonus'};
+if(value.includes('commission')||value.includes('referral')||value.includes('team'))return {key:'commission',label:'Commission'};
+if(value.includes('income')||value.includes('revenue')||value.includes('profit')||value.includes('earning')||value.includes('daily'))return {key:'income',label:'Revenu gagné'};
+return {key:'other',label:'Autre transaction'};
+}
+
+async function renderFinance(){
+const content=document.getElementById('subContent');
+content.innerHTML=`
+<h3>Détails du financement</h3>
+<p style="color:#666;margin-top:6px">Consultez séparément vos dépôts, retraits, bonus, commissions et revenus gagnés.</p>
+<div class="finance-filters">
+<button class="finance-filter active" data-filter="all" onclick="filterFinance('all',this)">Tout</button>
+<button class="finance-filter" data-filter="deposit" onclick="filterFinance('deposit',this)">Dépôts</button>
+<button class="finance-filter" data-filter="withdrawal" onclick="filterFinance('withdrawal',this)">Retraits</button>
+<button class="finance-filter" data-filter="bonus" onclick="filterFinance('bonus',this)">Bonus</button>
+<button class="finance-filter" data-filter="commission" onclick="filterFinance('commission',this)">Commissions</button>
+<button class="finance-filter" data-filter="income" onclick="filterFinance('income',this)">Revenus gagnés</button>
+</div>
+<button class="secondary-button" onclick="loadFinanceHistory()">Actualiser l'historique</button>
+<div id="financeHistory" style="margin-top:12px"><div class="team-message">Chargement...</div></div>`;
+await loadFinanceHistory();
+}
+
+function filterFinance(filter,button){
+financeCurrentFilter=filter;
+document.querySelectorAll('.finance-filter').forEach(item=>item.classList.remove('active'));
+if(button)button.classList.add('active');
+renderFinanceEntries();
+}
+
+function renderFinanceEntries(){
+const box=document.getElementById('financeHistory');
+if(!box)return;
+const filtered=financeCurrentFilter==='all'?financeEntries:financeEntries.filter(entry=>entry.category===financeCurrentFilter);
+if(!filtered.length){
+box.innerHTML='<div class="team-message">Aucune transaction dans cette catégorie.</div>';
+return;
+}
+box.innerHTML=filtered.map(entry=>`
+<div class="finance-entry ${escapeHTML(entry.category)}">
+<div class="finance-entry-top"><span class="finance-entry-type">${escapeHTML(entry.label)}</span>${financeStatus(entry.status)}</div>
+<div class="finance-entry-amount">${money(entry.amount)}</div>
+${entry.method?`<p class="finance-entry-description"><strong>Moyen :</strong> ${escapeHTML(entry.method)}</p>`:''}
+${entry.description?`<p class="finance-entry-description">${escapeHTML(entry.description)}</p>`:''}
+<div class="finance-entry-date">${escapeHTML(formatFinanceDate(entry.date))}</div>
+</div>`).join('');
+}
+
+async function loadFinanceHistory(){
+const box=document.getElementById('financeHistory');
+if(!box||!currentUser)return;
+box.innerHTML='<div class="team-message">Chargement des opérations...</div>';
+financeEntries=[];
+
+try{
+const [depositsResult,withdrawalsResult,transactionsResult]=await Promise.all([
+supabaseClient.from('deposits').select('id,amount,payment_method,reference,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(200),
+supabaseClient.from('withdrawals').select('id,amount,payment_method,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(200),
+supabaseClient.from('aigolci_wallet_transactions').select('id,transaction_type,amount_cdf,description,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(300)
+]);
+
+if(depositsResult.error)throw new Error('Dépôts : '+depositsResult.error.message);
+if(withdrawalsResult.error)throw new Error('Retraits : '+withdrawalsResult.error.message);
+if(transactionsResult.error)throw new Error('Portefeuille : '+transactionsResult.error.message);
+
+const entries=[];
+
+(depositsResult.data||[]).forEach(item=>entries.push({
+id:'deposit-'+item.id,
+category:'deposit',
+label:'Dépôt',
+amount:item.amount,
+method:item.payment_method,
+description:item.reference||'Demande de recharge',
+status:item.status||'pending',
+date:item.created_at
+}));
+
+(withdrawalsResult.data||[]).forEach(item=>entries.push({
+id:'withdrawal-'+item.id,
+category:'withdrawal',
+label:'Retrait',
+amount:item.amount,
+method:item.payment_method,
+description:'Demande de retrait',
+status:item.status||'pending',
+date:item.created_at
+}));
+
+(transactionsResult.data||[]).forEach(item=>{
+const category=getWalletTransactionCategory(item.transaction_type);
+if(!category)return;
+entries.push({
+id:'wallet-'+item.id,
+category:category.key,
+label:category.label,
+amount:item.amount_cdf,
+method:'',
+description:item.description||item.transaction_type||'Opération du portefeuille',
+status:'approved',
+date:item.created_at
+});
+});
+
+entries.sort((a,b)=>new Date(b.date||0).getTime()-new Date(a.date||0).getTime());
+financeEntries=entries;
+financeCurrentFilter='all';
+document.querySelectorAll('.finance-filter').forEach(button=>button.classList.toggle('active',button.dataset.filter==='all'));
+renderFinanceEntries();
+
+}catch(error){
+console.error('Historique financier :',error);
+box.innerHTML='<div class="team-message">Historique indisponible : '+escapeHTML(error.message)+'</div>';
+}
+}
+
+async function renderActiveProducts(){
+const content=document.getElementById('subContent');
+content.innerHTML=`
+<h3>Mes produits actifs</h3>
+<div class="active-product-note">Cette rubrique affiche les produits achetés et encore actifs dans votre compte.</div>
+<button class="secondary-button" onclick="loadMyActiveProducts()">Actualiser mes produits</button>
+<div id="activeProductsList" style="margin-top:12px"><div class="team-message">Chargement de vos produits actifs...</div></div>`;
+await loadMyActiveProducts();
+}
+
+function calculateProductEndDate(startValue,durationDays){
+if(!startValue||durationDays===null||durationDays===undefined)return null;
+const start=new Date(startValue);
+if(Number.isNaN(start.getTime()))return null;
+const days=Number(durationDays);
+if(!Number.isFinite(days)||days<=0)return null;
+start.setDate(start.getDate()+days);
+return start.toISOString();
+}
+
+async function loadMyActiveProducts(){
+const box=document.getElementById('activeProductsList');
+if(!box||!currentUser)return;
+box.innerHTML='<div class="team-message">Chargement de vos produits actifs...</div>';
+
+try{
+const {data:purchases,error:purchasesError}=await supabaseClient
+.from('aigolci_purchases')
+.select('id,user_id,product_id,status,purchased_at,activated_at,completed_at,created_at,price_paid_cdf')
+.eq('user_id',currentUser.id)
+.order('purchased_at',{ascending:false});
+
+if(purchasesError)throw new Error('Lecture des achats : '+purchasesError.message);
+
+const activePurchases=(purchases||[]).filter(item=>normalizedStatus(item.status)==='active');
+
+if(!activePurchases.length){
+box.innerHTML='<div class="empty-card">Vous n’avez aucun produit actif pour le moment.<br>Les produits achetés et encore actifs apparaîtront ici.</div>';
+return;
+}
+
+const productIds=[...new Set(activePurchases.map(item=>item.product_id).filter(id=>id!==null&&id!==undefined))];
+let catalog=[];
+
+if(productIds.length){
+const {data:catalogData,error:catalogError}=await supabaseClient
+.from('aigolci_products')
+.select('id,product_code,product_name,category,price_cdf,daily_income_cdf,duration_days,advertised_total_cdf,is_active')
+.in('id',productIds);
+if(catalogError)throw new Error('Lecture du catalogue : '+catalogError.message);
+catalog=catalogData||[];
+}
+
+const catalogById={};
+catalog.forEach(product=>{catalogById[String(product.id)]=product;});
+
+const displayRows=activePurchases.map((purchase,index)=>{
+const product=catalogById[String(purchase.product_id)]||{};
+const code=product.product_code||'';
+const level=code?getVisibleProductName(code,index):'Produit';
+const presentation=code?getProductPresentation(code,index):productPresentation[index%productPresentation.length];
+const name=product.product_name||presentation.name||'Produit acheté';
+const purchasePrice=purchase.price_paid_cdf!==null&&purchase.price_paid_cdf!==undefined?Number(purchase.price_paid_cdf):Number(product.price_cdf||0);
+const start=purchase.activated_at||purchase.purchased_at||purchase.created_at;
+const end=purchase.completed_at||calculateProductEndDate(start,product.duration_days);
+
+return {
+purchaseId:purchase.id,code,level,name,image:presentation.image,price:purchasePrice,
+daily:product.daily_income_cdf,total:product.advertised_total_cdf,
+duration:product.duration_days,start,end,status:purchase.status
+};
+});
+
+box.innerHTML=displayRows.map(item=>`
+<div class="product-card">
+<img class="product-photo" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
+<div class="product-content">
+<span class="product-category-badge">ACTIF • ${escapeHTML(item.level)}</span>
+<h3 class="product-name">${escapeHTML(item.name)}</h3>
+<div class="product-price">Prix d'achat : ${money(item.price)}</div>
+<div class="product-details">
+${item.daily!==null&&item.daily!==undefined?`<div class="product-detail"><span>Revenu journalier annoncé</span><strong>${money(item.daily)}</strong></div>`:''}
+${item.total!==null&&item.total!==undefined?`<div class="product-detail"><span>Revenu total annoncé</span><strong>${money(item.total)}</strong></div>`:''}
+${item.duration!==null&&item.duration!==undefined?`<div class="product-detail"><span>Durée</span><strong>${escapeHTML(item.duration)} jours</strong></div>`:''}
+${item.start?`<div class="product-detail"><span>Date d'achat / activation</span><strong>${escapeHTML(formatFinanceDate(item.start))}</strong></div>`:''}
+${item.end?`<div class="product-detail"><span>Fin prévue</span><strong>${escapeHTML(formatFinanceDate(item.end))}</strong></div>`:''}
+</div>
+<div style="margin-top:12px"><span class="finance-status good">Produit actif</span></div>
+</div>
+</div>`).join('');
+
+}catch(error){
+console.error('Produits actifs :',error);
+box.innerHTML='<div class="team-message">Impossible de charger vos produits actifs : '+escapeHTML(error.message)+'. Vérifiez les autorisations de lecture de vos achats et du catalogue Supabase.</div>';
+}
+}
+
+async function changeLoginPassword(){
+const oldPassword=document.getElementById('oldPassword')?.value||'';
+const first=document.getElementById('newPassword')?.value||'';
+const second=document.getElementById('confirmNewPassword')?.value||'';
+const message=document.getElementById('passwordMessage');
+if(!message)return;
+
+if(!/^[0-9]{6}$/.test(oldPassword)){
+message.textContent='Entrez votre ancien mot de passe de 6 chiffres.';
+message.className='auth-message error';
+return;
+}
+if(!/^[0-9]{6}$/.test(first)){
+message.textContent='Le nouveau mot de passe doit contenir exactement 6 chiffres.';
+message.className='auth-message error';
+return;
+}
+if(first===oldPassword){
+message.textContent='Le nouveau mot de passe doit être différent de l’ancien.';
+message.className='auth-message error';
+return;
+}
+if(first!==second){
+message.textContent='La confirmation du nouveau mot de passe ne correspond pas.';
+message.className='auth-message error';
+return;
+}
+if(!currentUser?.phone){
+message.textContent='Votre numéro de compte est introuvable. Reconnectez-vous.';
+message.className='auth-message error';
+return;
+}
+
+message.textContent='Vérification de votre ancien mot de passe...';
+message.className='auth-message';
+
+try{
+const {error:verifyError}=await supabaseClient.auth.signInWithPassword({phone:currentUser.phone,password:oldPassword});
+if(verifyError)throw new Error('Votre ancien mot de passe est incorrect.');
+
+message.textContent='Enregistrement du nouveau mot de passe...';
+const {error:updateError}=await supabaseClient.auth.updateUser({password:first});
+if(updateError)throw updateError;
+
+message.textContent='Votre mot de passe a été modifié avec succès.';
+message.className='auth-message success';
+document.getElementById('oldPassword').value='';
+document.getElementById('newPassword').value='';
+document.getElementById('confirmNewPassword').value='';
+
+}catch(error){
+console.error(error);
+message.textContent='Modification impossible : '+error.message;
+message.className='auth-message error';
+}
+}
+
+function useQuickMessage(message){
+document.getElementById('chatInput').value=message;
+}
+
+async function loadChat(){
+const box=document.getElementById('chatMessages');
+if(!box||!currentUser)return;
+box.innerHTML='<div class="team-message">Chargement des messages...</div>';
+
+try{
+const {data,error}=await supabaseClient.from('aigolci_chat_messages')
+.select('id,user_id,message,sender_role,created_at')
+.eq('user_id',currentUser.id)
+.order('created_at',{ascending:true});
+
+if(error)throw error;
+box.innerHTML='';
+
+if(!data?.length){
+box.innerHTML='<div class="team-message">Bonjour ! Écrivez votre message pour contacter notre équipe.</div>';
+return;
+}
+
+data.forEach(message=>{
+const bubble=document.createElement('div');
+bubble.className='chat-bubble '+(message.sender_role==='admin'?'theirs':'mine');
+bubble.textContent=message.message;
+const time=document.createElement('div');
+time.className='chat-time';
+time.textContent=new Date(message.created_at).toLocaleString('fr-FR');
+bubble.appendChild(time);
+box.appendChild(bubble);
+});
+
+box.scrollTop=box.scrollHeight;
+
+}catch(error){
+box.innerHTML='<div class="team-message">Le chat doit être configuré dans Supabase avant son utilisation.</div>';
+}
+}
+
+async function sendChatMessage(){
+const input=document.getElementById('chatInput');
+const message=input.value.trim();
+if(!message||!currentUser)return;
+
+try{
+const {error}=await supabaseClient.from('aigolci_chat_messages').insert({
+user_id:currentUser.id,message,sender_role:'member'
+});
+if(error)throw error;
+input.value='';
+await loadChat();
+}catch(error){
+alert('Envoi impossible : '+error.message);
+}
+}
+
+function applyPublicSettings(){
+document.getElementById('announcementText').textContent=publicSettings.announcement||DEFAULT_SETTINGS.announcement;
+document.getElementById('welcomeTitle').textContent=publicSettings.welcomeTitle||DEFAULT_SETTINGS.welcomeTitle;
+document.getElementById('welcomeCopy').textContent=publicSettings.welcomeText||DEFAULT_SETTINGS.welcomeText;
+document.getElementById('welcomeImage').src=publicSettings.welcomeImage||DEFAULT_SETTINGS.welcomeImage;
+document.getElementById('activitiesTitle').textContent=publicSettings.activitiesTitle||DEFAULT_SETTINGS.activitiesTitle;
+document.getElementById('activitiesCopy').textContent=publicSettings.activitiesText||DEFAULT_SETTINGS.activitiesText;
+document.getElementById('activitiesImage').src=publicSettings.activitiesImage||DEFAULT_SETTINGS.activitiesImage;
+document.getElementById('aboutTitle').textContent=publicSettings.aboutTitle||DEFAULT_SETTINGS.aboutTitle;
+document.getElementById('aboutCopy').textContent=publicSettings.aboutText||DEFAULT_SETTINGS.aboutText;
+document.getElementById('aboutImage').src=publicSettings.aboutImage||DEFAULT_SETTINGS.aboutImage;
+}
+
+async function loadPublicSettings(){
+publicSettings={...DEFAULT_SETTINGS};
+
+try{
+const {data,error}=await supabaseClient.rpc('gold_get_public_content');
+if(error)throw error;
+if(data&&typeof data==='object'){
+const received=data.settings||data;
+publicSettings={...DEFAULT_SETTINGS,...received};
+}
+}catch(error){
+console.warn('Paramètres publics non chargés :',error.message);
+}
+applyPublicSettings();
+}
+
+function fillAdminSettings(){
+const map={
+settingAnnouncement:'announcement',settingWelcomeTitle:'welcomeTitle',settingWelcomeText:'welcomeText',
+settingWelcomeImage:'welcomeImage',settingActivitiesTitle:'activitiesTitle',settingActivitiesText:'activitiesText',
+settingActivitiesImage:'activitiesImage',settingAboutTitle:'aboutTitle',settingAboutText:'aboutText',
+settingAboutImage:'aboutImage',settingAirtelNumber:'airtelNumber',settingAirtelName:'airtelName',
+settingMpesaNumber:'mpesaNumber',settingMpesaName:'mpesaName',settingOrangeNumber:'orangeNumber',
+settingOrangeName:'orangeName',settingAfriNumber:'afriNumber',settingAfriName:'afriName',
+settingBep20:'bep20',settingTrc20:'trc20'
+};
+
+Object.entries(map).forEach(([id,key])=>{
+const el=document.getElementById(id);
+if(el)el.value=publicSettings[key]||'';
+});
+}
+
+async function savePublicSettings(){
+const message=document.getElementById('settingsMessage');
+
+const map={
+announcement:'settingAnnouncement',welcomeTitle:'settingWelcomeTitle',welcomeText:'settingWelcomeText',
+welcomeImage:'settingWelcomeImage',activitiesTitle:'settingActivitiesTitle',activitiesText:'settingActivitiesText',
+activitiesImage:'settingActivitiesImage',aboutTitle:'settingAboutTitle',aboutText:'settingAboutText',
+aboutImage:'settingAboutImage',airtelNumber:'settingAirtelNumber',airtelName:'settingAirtelName',
+mpesaNumber:'settingMpesaNumber',mpesaName:'settingMpesaName',orangeNumber:'settingOrangeNumber',
+orangeName:'settingOrangeName',afriNumber:'settingAfriNumber',afriName:'settingAfriName',
+bep20:'settingBep20',trc20:'settingTrc20'
+};
+
+const updated={...publicSettings};
+Object.entries(map).forEach(([key,id])=>{
+updated[key]=document.getElementById(id).value.trim();
+});
+
+for(const key of ['welcomeImage','activitiesImage','aboutImage']){
+if(updated[key]&&!/^https:\/\/.+/i.test(updated[key])){
+message.textContent='Les adresses des photos doivent commencer par https://.';
+message.className='auth-message error';
+return;
+}
+}
+
+message.textContent='Publication en cours...';
+message.className='auth-message';
+
+try{
+const {data,error}=await supabaseClient.rpc('gold_admin_publish_content',{p_settings:updated});
+if(error)throw error;
+
+publicSettings=updated;
+applyPublicSettings();
+message.textContent='Modifications publiées avec succès pour les membres.';
+message.className='auth-message success';
+
+}catch(error){
+message.textContent='Publication impossible : '+error.message+'. La fonction SQL sécurisée gold_admin_publish_content doit être installée.';
+message.className='auth-message error';
+}
+}
+
+function openAdmin(){
+if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin'){
+alert('Accès réservé à l’administration.');
+return;
+}
+previousPage='mePage';
+navigate('adminPage',null);
+fillAdminSettings();
+loadAdminDashboard();
+}
+
+function showAdminTab(id,button){
+document.querySelectorAll('.admin-section').forEach(section=>section.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.admin-tabs button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+
+if(id==='adminDeposits'||id==='adminWithdrawals')loadAdminRequests();
+if(id==='adminProducts')loadAdminProducts();
+if(id==='adminTransactions')loadAdminTransactions();
+if(id==='adminMembers')loadAdminMembers();
+if(id==='adminSettings')fillAdminSettings();
+}
+
+async function loadAdminDashboard(){
+if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin'){
+alert('Accès administrateur refusé.');
+return;
+}
+
+const status=document.getElementById('adminStatus');
+status.textContent='Chargement des statistiques...';
+
+try{
+const {data,error}=await supabaseClient.rpc('aigolci_admin_dashboard');
+if(error)throw error;
+
+const d=data||{};
+document.getElementById('dashMembers').textContent=d.total_members??0;
+document.getElementById('dashDeposits').textContent=d.pending_deposits??0;
+document.getElementById('dashWithdrawals').textContent=d.pending_withdrawals??0;
+document.getElementById('dashVip').textContent=d.active_vip??0;
+document.getElementById('dashDeposited').textContent=money(d.total_deposited);
+document.getElementById('dashWithdrawn').textContent=money(d.total_withdrawn);
+document.getElementById('dashDepositedToday').textContent=money(d.deposited_today);
+document.getElementById('dashWithdrawnToday').textContent=money(d.withdrawn_today);
+document.getElementById('dashWallets').textContent=money(d.total_wallet_balance);
+
+status.textContent='Statistiques chargées depuis Supabase.';
+await loadAdminMembers();
+
+}catch(error){
+console.error(error);
+status.textContent='Erreur de chargement : '+error.message;
+}
+}
+
+async function loadAdminMembers(){
+const box=document.getElementById('adminMembersList');
+box.innerHTML='<div class="team-message">Chargement des membres...</div>';
+
+try{
+const {data,error}=await supabaseClient.rpc('aigolci_admin_members');
+if(error)throw error;
+adminData.members=Array.isArray(data)?data:[];
+renderAdminMembers();
+
+}catch(error){
+box.innerHTML='<div class="team-message">Impossible de charger les membres : '+escapeHTML(error.message)+'</div>';
+}
+}
+
+function renderAdminMembers(){
+const search=(document.getElementById('adminMemberSearch')?.value||'').toLowerCase();
+
+const rows=adminData.members.filter(m=>
+String(m.full_name||'').toLowerCase().includes(search)||
+String(m.phone||'').toLowerCase().includes(search)||
+String(m.member_code||'').toLowerCase().includes(search)||
+String(m.referral_code||'').toLowerCase().includes(search)
+);
+
+const box=document.getElementById('adminMembersList');
+if(!box)return;
+
+if(!rows.length){
+box.innerHTML='<div class="team-message">Aucun membre trouvé.</div>';
+return;
+}
+
+box.innerHTML=rows.map(member=>{
+const blocked=!!member.is_blocked;
+const vipActive=Number(member.vip_level||0)>0&&(!member.vip_until||new Date(member.vip_until)>new Date());
+const memberId=String(member.member_id||member.id||'');
+
+return `
+<div class="admin-member-card">
+<h4>${escapeHTML(member.full_name||'Membre')} <span class="status-badge ${blocked?'bad':'good'}">${blocked?'Bloqué':'Actif'}</span></h4>
+<p><b>Téléphone :</b> ${escapeHTML(member.phone||'Non renseigné')}</p>
+<p><b>Code membre :</b> ${escapeHTML(member.member_code||'Non renseigné')}</p>
+<p><b>Identifiant :</b> ${escapeHTML(memberId||'Non disponible')}</p>
+<p><b>Rôle :</b> ${escapeHTML(member.role||'member')}</p>
+<p><b>Solde :</b> <b>${money(member.balance_cdf)}</b></p>
+<p><b>VIP :</b> ${vipActive?'VIP '+escapeHTML(member.vip_level):'Aucun VIP'}</p>
+<p><b>Parrain :</b> ${escapeHTML(member.sponsor_name||'Aucun')} ${member.sponsor_phone?'('+escapeHTML(member.sponsor_phone)+')':''}</p>
+<p><b>Filleuls directs :</b> ${escapeHTML(member.team_count||0)}</p>
+<p><b>Code de parrainage :</b> ${escapeHTML(member.referral_code||'Non renseigné')}</p>
+<p><b>Inscription :</b> ${member.created_at?escapeHTML(new Date(member.created_at).toLocaleString('fr-FR')):'-'}</p>
+<div class="admin-actions-grid">
+<button class="${blocked?'':'danger'}" onclick="adminBlockMember('${escapeHTML(memberId)}',${!blocked})">${blocked?'Débloquer':'Bloquer'}</button>
+<button onclick="adminSetVip('${escapeHTML(memberId)}',${Number(member.vip_level||0)})">Modifier VIP</button>
+<button onclick="adminAdjustMember('${escapeHTML(memberId)}','credit')">Ajouter solde</button>
+<button class="danger" onclick="adminAdjustMember('${escapeHTML(memberId)}','debit')">Réduire solde</button>
+</div>
+</div>`;
+}).join('');
+}
+
+async function adminBlockMember(memberId,block){
+const action=block?'bloquer':'débloquer';
+if(!confirm('Voulez-vous '+action+' ce membre ?'))return;
+
+try{
+const {error}=await supabaseClient.rpc('aigolci_admin_block_member',{p_member_id:memberId,p_block:block});
+if(error)throw error;
+alert('Opération effectuée.');
+await loadAdminMembers();
+}catch(error){
+alert('Opération impossible : '+error.message);
+}
+}
+
+async function adminSetVip(memberId,currentLevel){
+const levelText=prompt('Nouveau niveau VIP (0 pour retirer le VIP) :',String(currentLevel));
+if(levelText===null)return;
+
+const level=Number(levelText);
+if(!Number.isInteger(level)||level<0||level>100){
+alert('Niveau VIP invalide.');
+return;
+}
+
+let duration=null;
+
+if(level>0){
+const durationText=prompt('Durée en jours. Laisser vide pour une durée sans expiration :','30');
+if(durationText===null)return;
+if(durationText.trim()!==''){
+duration=Number(durationText);
+if(!Number.isInteger(duration)||duration<=0){
+alert('Durée invalide.');
+return;
+}
+}
+}
+
+if(!confirm('Confirmer le niveau VIP '+level+' ?'))return;
+
+try{
+const {error}=await supabaseClient.rpc('aigolci_admin_set_vip',{
+p_member_id:memberId,p_vip_level:level,p_duration_days:duration
+});
+if(error)throw error;
+alert('Niveau VIP mis à jour.');
+await loadAdminMembers();
+await loadAdminDashboard();
+}catch(error){
+alert('Modification VIP impossible : '+error.message);
+}
+}
+
+async function adminAdjustMember(memberId,operation){
+const amountText=prompt(operation==='credit'?'Montant à ajouter en FC :':'Montant à réduire en FC :');
+if(amountText===null)return;
+
+const amount=Number(amountText);
+if(!Number.isSafeInteger(amount)||amount<=0){
+alert('Montant invalide.');
+return;
+}
+
+const reason=prompt('Motif obligatoire de cette opération :');
+if(!reason||reason.trim().length<3){
+alert('Veuillez saisir un motif.');
+return;
+}
+
+if(!confirm('Confirmer '+(operation==='credit'?'l’ajout':'la réduction')+' de '+money(amount)+' ?'))return;
+
+try{
+const {data,error}=await supabaseClient.rpc('aigolci_admin_adjust_wallet',{
+p_member_id:memberId,p_amount:amount,p_operation:operation,p_reason:reason.trim()
+});
+if(error)throw error;
+alert('Opération effectuée. Nouveau solde : '+money(data));
+await loadAdminMembers();
+await loadAdminDashboard();
+}catch(error){
+alert('Modification du solde impossible : '+error.message);
+}
+}
+
+async function adminAdjustWallet(){
+const userId=document.getElementById('adminCreditUser').value.trim();
+const amount=Number(document.getElementById('adminCreditAmount').value);
+const operation=document.getElementById('adminCreditOperation').value;
+const reason=document.getElementById('adminCreditDescription').value.trim();
+
+if(!userId){
+alert('Entrez l’identifiant UUID du membre.');
+return;
+}
+if(!Number.isSafeInteger(amount)||amount<=0){
+alert('Entrez un montant entier positif.');
+return;
+}
+if(reason.length<3){
+alert('Entrez un motif détaillé.');
+return;
+}
+if(!confirm('Confirmer cette opération de '+money(amount)+' ?'))return;
+
+try{
+const {data,error}=await supabaseClient.rpc('aigolci_admin_adjust_wallet',{
+p_member_id:userId,p_amount:amount,p_operation:operation,p_reason:reason
+});
+if(error)throw error;
+alert('Opération enregistrée. Nouveau solde : '+money(data));
+document.getElementById('adminCreditAmount').value='';
+document.getElementById('adminCreditUser').value='';
+await loadAdminDashboard();
+await loadAdminMembers();
+}catch(error){
+alert('Opération impossible : '+error.message);
+}
+}
+
+function statusHTML(status){
+const value=String(status||'pending').toLowerCase();
+if(['approved','accepted','success','paid','completed','validated'].includes(value))return '<span class="status-text good">Succès</span>';
+if(['rejected','refused','failed','cancelled'].includes(value))return '<span class="status-text bad">Rejeté</span>';
+return '<span class="status-text pending">En attente</span>';
+}
+
+function viewRequestDetails(type,requestId){
+const list=type==='deposit'?adminPendingDeposits:adminPendingWithdrawals;
+const item=list.find(row=>String(row.id)===String(requestId));
+
+if(!item){
+alert('Les détails de cette demande ne sont plus dans la liste. Actualisez les demandes.');
+return;
+}
+
+const memberName=item.member_name||'Membre';
+const memberPhone=item.member_phone||'Non renseigné';
+const method=item.payment_method||'Non renseigné';
+
+if(type==='deposit'){
+const reference=String(item.reference||'');
+const senderMatch=reference.match(/Expéditeur\s*:\s*([\s\S]*?)\s*\|\s*Transaction\s*\/\s*SMS\s*:/i);
+const transactionMatch=reference.match(/Transaction\s*\/\s*SMS\s*:\s*([\s\S]*)/i);
+const sender=senderMatch?senderMatch[1].trim():reference;
+const transaction=transactionMatch?transactionMatch[1].trim():'Non séparé dans les données actuelles';
+const payment=paymentMethods[method];
+
+let receiver='Coordonnées non configurées';
+
+if(payment){
+if(payment.type==='mobile'){
+receiver='Numéro : '+(publicSettings[payment.numberKey]||'non renseigné')+
+'\nTitulaire : '+(publicSettings[payment.nameKey]||'non renseigné');
+}else{
+receiver='Adresse : '+(publicSettings[payment.addressKey]||'non renseignée');
+}
+}
+
+alert(
+'DÉTAILS DU DÉPÔT\n\n'+
+'Membre : '+memberName+'\n'+
+'Téléphone du membre : '+memberPhone+'\n'+
+'Montant : '+money(item.amount)+'\n'+
+'Méthode : '+method+'\n\n'+
+'EXPÉDITEUR\n'+sender+'\n\n'+
+'ID TRANSACTION / SMS\n'+transaction+'\n\n'+
+'COORDONNÉES DE RÉCEPTION GOLD\'S\n'+receiver+'\n\n'+
+'Date : '+formatFinanceDate(item.created_at)+'\n'+
+'Statut : '+(item.status||'pending')
+);
+
+}else{
+alert(
+'DÉTAILS DU RETRAIT\n\n'+
+'Membre : '+memberName+'\n'+
+'Téléphone du membre : '+memberPhone+'\n'+
+'Montant à payer : '+money(item.amount)+'\n'+
+'Méthode : '+method+'\n'+
+'Nom du titulaire : '+(item.account_name||'Non renseigné')+'\n'+
+'Numéro / adresse à payer : '+(item.account_number||'Non renseigné')+'\n\n'+
+'Date : '+formatFinanceDate(item.created_at)+'\n'+
+'Statut : '+(item.status||'pending')
+);
+}
+}
+
+/* LISTE DES DEMANDES : RPC ADMINISTRATEURS */
+async function loadAdminRequests(){
+if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin'){
+alert('Accès administrateur refusé.');
+return;
+}
+
+const depositsTable=document.getElementById('adminDepositsTable');
+const withdrawalsTable=document.getElementById('adminWithdrawalsTable');
+
+depositsTable.innerHTML='<tr><td colspan="7">Chargement des dépôts sécurisés...</td></tr>';
+withdrawalsTable.innerHTML='<tr><td colspan="7">Chargement des retraits sécurisés...</td></tr>';
+
+try{
+const [depositsResult,withdrawalsResult]=await Promise.all([
+supabaseClient.rpc('gold_admin_list_pending_deposits'),
+supabaseClient.rpc('gold_admin_list_pending_withdrawals')
+]);
+
+if(depositsResult.error)throw new Error('Dépôts : '+depositsResult.error.message);
+if(withdrawalsResult.error)throw new Error('Retraits : '+withdrawalsResult.error.message);
+
+adminPendingDeposits=Array.isArray(depositsResult.data)?depositsResult.data:[];
+adminPendingWithdrawals=Array.isArray(withdrawalsResult.data)?withdrawalsResult.data:[];
+
+depositsTable.innerHTML=adminPendingDeposits.map(item=>{
+const status=String(item.status||'pending').toLowerCase();
+
+const actions=`
+<button class="admin-action gray" onclick="viewRequestDetails('deposit','${escapeHTML(item.id)}')">Détails</button>
+<button class="admin-action" onclick="reviewFinancialRequest('deposit','${escapeHTML(item.id)}','approved')">Valider</button>
+<button class="admin-action danger" onclick="reviewFinancialRequest('deposit','${escapeHTML(item.id)}','rejected')">Rejeter</button>`;
+
+return `<tr>
+<td>${escapeHTML(item.member_name||'Membre')}<br>${escapeHTML(item.member_phone||'')}</td>
+<td>${money(item.amount)}</td>
+<td>${escapeHTML(item.payment_method||'')}</td>
+<td>${escapeHTML(String(item.reference||'').slice(0,95))}${String(item.reference||'').length>95?'…':''}</td>
+<td>${statusHTML(status)}</td>
+<td>${escapeHTML(formatFinanceDate(item.created_at))}</td>
+<td>${actions}</td>
+</tr>`;
+}).join('')||'<tr><td colspan="7">Aucun dépôt en attente.</td></tr>';
+
+withdrawalsTable.innerHTML=adminPendingWithdrawals.map(item=>{
+const status=String(item.status||'pending').toLowerCase();
+const accountText=(item.account_number||'')+(item.account_name?' — '+item.account_name:'');
+
+const actions=`
+<button class="admin-action gray" onclick="viewRequestDetails('withdrawal','${escapeHTML(item.id)}')">Détails</button>
+<button class="admin-action" onclick="reviewFinancialRequest('withdrawal','${escapeHTML(item.id)}','approved')">Valider payé</button>
+<button class="admin-action danger" onclick="reviewFinancialRequest('withdrawal','${escapeHTML(item.id)}','rejected')">Rejeter</button>`;
+
+return `<tr>
+<td>${escapeHTML(item.member_name||'Membre')}<br>${escapeHTML(item.member_phone||'')}</td>
+<td>${money(item.amount)}</td>
+<td>${escapeHTML(item.payment_method||'')}</td>
+<td>${escapeHTML(accountText)}</td>
+<td>${statusHTML(status)}</td>
+<td>${escapeHTML(formatFinanceDate(item.created_at))}</td>
+<td>${actions}</td>
+</tr>`;
+}).join('')||'<tr><td colspan="7">Aucun retrait en attente.</td></tr>';
+
+document.getElementById('adminStatus').textContent=
+'Demandes chargées : '+adminPendingDeposits.length+' dépôt(s) et '+adminPendingWithdrawals.length+' retrait(s) en attente.';
+
+}catch(error){
+console.error('Chargement demandes administrateur :',error);
+depositsTable.innerHTML='<tr><td colspan="7">'+escapeHTML(error.message)+'</td></tr>';
+withdrawalsTable.innerHTML='<tr><td colspan="7">'+escapeHTML(error.message)+'</td></tr>';
+document.getElementById('adminStatus').textContent='Erreur de chargement des demandes : '+error.message;
+}
+}
+
+async function reviewFinancialRequest(type,requestId,decision){
+if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin'){
+alert('Accès administrateur refusé.');
+return;
+}
+
+let reason=null;
+
+if(decision==='rejected'){
+reason=prompt('Motif du rejet :');
+if(!reason||reason.trim().length<3){
+alert('Un motif de rejet est obligatoire.');
+return;
+}
+}
+
+const label=type==='deposit'?'dépôt':'retrait';
+
+if(!confirm('Confirmer cette décision pour cette demande de '+label+' ?'))return;
+
+try{
+const rpcName=type==='deposit'?'gold_admin_review_deposit':'gold_admin_review_withdrawal';
+
+const {data,error}=await supabaseClient.rpc(rpcName,{
+p_request_id:requestId,
+p_decision:decision,
+p_reason:reason
+});
+
+if(error)throw error;
+
+alert('Demande traitée : '+String(data?.message||data||decision));
+await loadAdminRequests();
+await loadAdminDashboard();
+
+}catch(error){
+alert('Traitement impossible : '+error.message+'. Vérifiez la fonction SQL sécurisée de validation.');
+}
+}
+
+async function loadAdminProducts(){
+const box=document.getElementById('adminProductsTable');
+box.innerHTML='<tr><td colspan="8">Chargement...</td></tr>';
+
+try{
+const {data,error}=await supabaseClient.from('aigolci_products').select('*').order('id',{ascending:true});
+if(error)throw error;
+
+adminData.products=data||[];
+
+box.innerHTML=adminData.products.map((product,index)=>{
+const code=getVisibleProductName(product.product_code,index);
+const presentation=getProductPresentation(product.product_code,index);
+const daily=product.daily_income_cdf===undefined||product.daily_income_cdf===null?'Non configuré':money(product.daily_income_cdf);
+const total=product.advertised_total_cdf===undefined||product.advertised_total_cdf===null?'Non configuré':money(product.advertised_total_cdf);
+const duration=product.duration_days===undefined||product.duration_days===null?'Non configurée':product.duration_days+' jours';
+
+return `<tr>
+<td><strong>${escapeHTML(code)}</strong></td>
+<td>${escapeHTML(presentation.name)}</td>
+<td>GO</td>
+<td>${money(product.price_cdf)}</td>
+<td>${escapeHTML(daily)}</td>
+<td>${escapeHTML(total)}</td>
+<td>${escapeHTML(duration)}</td>
+<td>${product.is_active===false?'Inactif':'Actif'}</td>
+</tr>`;
+}).join('')||'<tr><td colspan="8">Aucun produit trouvé.</td></tr>';
+
+}catch(error){
+box.innerHTML='<tr><td colspan="8">'+escapeHTML(error.message)+'</td></tr>';
+}
+}
+
+/* HISTORIQUE GLOBAL : UTILISE LA RPC SQL ADMINISTRATEUR INSTALLÉE */
+async function loadAdminTransactions(){
+if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin'){
+alert('Accès administrateur refusé.');
+return;
+}
+
+const box=document.getElementById('adminTransactionsTable');
+box.innerHTML='<tr><td colspan="6">Chargement de l’historique global...</td></tr>';
+
+try{
+const {data,error}=await supabaseClient.rpc('gold_admin_list_all_transactions',{
+p_limit:100,
+p_offset:0
+});
+
+if(error)throw error;
+
+adminData.transactions=Array.isArray(data)?data:[];
+
+if(!adminData.transactions.length){
+box.innerHTML='<tr><td colspan="6">Aucune transaction enregistrée.</td></tr>';
+return;
+}
+
+box.innerHTML=adminData.transactions.map(item=>`
+<tr>
+<td>${escapeHTML(item.member_name||'Membre')}<br><small>${escapeHTML(item.user_id||'')}</small></td>
+<td>${escapeHTML(item.member_phone||'Non renseigné')}</td>
+<td>${escapeHTML(item.transaction_type||'Non renseigné')}</td>
+<td><strong>${money(item.amount_cdf)}</strong></td>
+<td>${escapeHTML(item.description||'')}</td>
+<td>${escapeHTML(formatFinanceDate(item.created_at))}</td>
+</tr>
+`).join('');
+
+}catch(error){
+console.error('Historique global administrateur :',error);
+box.innerHTML='<tr><td colspan="6">Historique indisponible : '+escapeHTML(error.message)+'</td></tr>';
+}
+}
+
+async function logout(){
+if(!confirm('Voulez-vous vous déconnecter ?'))return;
+
+const {error}=await supabaseClient.auth.signOut();
+
+if(error){
+alert(error.message);
+return;
+}
+
+showAuthScreen();
+showAuth('login');
+}
+
+const track=document.getElementById('carouselTrack');
+const dots=document.querySelectorAll('#carouselDots span');
+
+function showSlide(index){
+currentSlide=index;
+track.style.transform=`translateX(-${index*100}%)`;
+dots.forEach((dot,i)=>dot.classList.toggle('active',i===index));
+}
+
+setInterval(()=>showSlide((currentSlide+1)%6),4500);
+dots.forEach((dot,index)=>dot.addEventListener('click',()=>showSlide(index)));
+
+async function initializeApp(){
+applyLanguage();
+initializeReferralCode();
+
+try{
+const {data,error}=await supabaseClient.auth.getSession();
+if(error)throw error;
+
+if(data.session)await loadApplication(data.session,false);
+else showAuthScreen();
+
+}catch(error){
+document.getElementById('loading').textContent='Erreur de connexion : '+error.message;
+}
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+if(event==='SIGNED_OUT')showAuthScreen();
+});
+
+initializeApp();
+</script>
+</body>
+</html>
