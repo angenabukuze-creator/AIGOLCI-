@@ -99,7 +99,7 @@ button{cursor:pointer}
 .buy-button{width:100%;height:43px;margin-top:12px;border:0;border-radius:9px;background:linear-gradient(120deg,var(--gold),var(--amber));color:var(--navy);font-size:14px;font-weight:bold;box-shadow:0 3px 8px #d4af3733}
 .category-placeholder{background:white;padding:25px 15px;border-radius:12px;text-align:center;color:#687386;line-height:1.7;box-shadow:var(--shadow)}
 .category-placeholder strong{display:block;color:var(--navy);font-size:15px;margin-bottom:7px}
-.home-social-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 17px}.home-social{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:9px;border-radius:12px;text-decoration:none;color:white;font-weight:bold;font-size:12px;text-align:center;box-shadow:var(--shadow)}.home-social svg{width:27px;height:27px;flex:0 0 27px}.home-social.whatsapp{background:#168b4b}.home-social.telegram{background:#229ed9}.profile-identity{display:flex;align-items:center;gap:11px;min-width:0}.profile-avatar-picker{width:58px;height:58px;position:relative;display:block;flex:0 0 58px;cursor:pointer}.profile-avatar-picker img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#eee}.avatar-edit{position:absolute;right:-2px;bottom:-2px;width:21px;height:21px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid white}.avatar-hint{display:block;font-size:10px;color:#888;font-weight:normal;margin-top:4px}.profile-top{min-height:82px}
+.home-social-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 17px}.home-social{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:9px;border-radius:12px;text-decoration:none;color:white;font-weight:bold;font-size:12px;text-align:center;box-shadow:var(--shadow)}.home-social svg{width:27px;height:27px;flex:0 0 27px}.home-social.whatsapp{background:#168b4b}.home-social.telegram{background:#229ed9}.profile-identity{display:flex;align-items:center;gap:11px;min-width:0}.profile-member-details{min-width:0}.profile-camera-button{display:inline-block;margin-top:5px;padding:5px 8px;border:1px solid var(--gold);border-radius:7px;background:#fff;color:var(--navy);font-size:10px;font-weight:bold;cursor:pointer}.profile-avatar-picker{width:58px;height:58px;position:relative;display:block;flex:0 0 58px;cursor:pointer}.profile-avatar-picker img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#eee}.avatar-edit{position:absolute;right:-2px;bottom:-2px;width:21px;height:21px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid white}.avatar-hint{display:block;font-size:10px;color:#888;font-weight:normal;margin-top:4px}.profile-top{min-height:82px}
 .profile-top{background:white;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:11px;margin-bottom:15px;font-weight:bold}
 .vip{color:#b58b17}
 .wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -184,6 +184,7 @@ button{cursor:pointer}
 .admin-note{font-size:12px;color:#777;line-height:1.6}
 .admin-member-card{background:#faf9f5;border:1px solid #e8e2d1;border-radius:10px;padding:12px;margin:10px 0}
 .admin-member-card h4{color:var(--navy);margin-bottom:8px}
+.admin-member-photo{width:64px;height:64px;border-radius:12px;object-fit:cover;border:2px solid var(--gold);background:#eee;display:block;margin:0 0 9px}.admin-member-photo-empty{width:64px;height:64px;border-radius:12px;border:2px solid var(--gold);background:#f1eee6;display:flex;align-items:center;justify-content:center;font-size:25px;margin:0 0 9px}
 .admin-member-card p{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
 .admin-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
 .admin-actions-grid button{padding:10px 5px;border:0;border-radius:7px;background:var(--navy);color:var(--gold);font-size:11px;font-weight:bold}
@@ -458,11 +459,12 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 <section id="mePage" class="page">
 <div class="profile-top">
 <div class="profile-identity">
-<label class="profile-avatar-picker" for="profilePhotoInput" title="Ajouter ou changer ma photo de profil / passeport" aria-label="Ajouter ou changer ma photo de profil ou de passeport">
+<label class="profile-avatar-picker" for="profilePhotoGalleryInput" title="Choisir une photo dans la galerie" aria-label="Choisir une photo de profil ou de passeport dans la galerie">
 <img id="profileAvatar" alt="Photo de profil" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='40' fill='%23e9e3d1'/%3E%3Ccircle cx='40' cy='29' r='14' fill='%23101D35'/%3E%3Cpath d='M14 74c2-17 12-25 26-25s24 8 26 25' fill='%23101D35'/%3E%3C/svg%3E">
 <span class="avatar-edit">✎</span></label>
-<input id="profilePhotoInput" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" capture="user" hidden onchange="uploadProfilePhoto(this)">
-<div><span id="memberPhone">Mon compte</span><small class="avatar-hint">Touchez la photo pour la modifier</small></div>
+<input id="profilePhotoGalleryInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden onchange="uploadProfilePhoto(this)">
+<input id="profilePhotoCameraInput" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden onchange="uploadProfilePhoto(this)">
+<div class="profile-member-details"><span id="memberPhone">Mon compte</span><small class="avatar-hint">Touchez la photo pour choisir dans la galerie</small><button type="button" class="profile-camera-button" onclick="document.getElementById('profilePhotoCameraInput').click()">📷 Prendre une photo</button></div>
 </div>
 <div class="vip" id="vipStatus">💎 Membre</div>
 </div>
@@ -1207,7 +1209,7 @@ try{const {data,error}=await supabaseClient.storage.from('profile-photos').creat
 async function uploadProfilePhoto(input){
 const file=input.files&&input.files[0];if(!file||!currentUser)return;
 const status=document.getElementById('profilePhotoStatus');
-if(!file.type.startsWith('image/')){status.textContent='Choisissez une image ou une photo de passeport.';status.className='auth-message error';input.value='';return;}
+if(!['image/jpeg','image/png','image/webp'].includes(file.type)){status.textContent='Choisissez une photo au format JPG, PNG ou WEBP.';status.className='auth-message error';input.value='';return;}
 if(file.size>5*1024*1024){status.textContent='La photo ne doit pas dépasser 5 Mo.';status.className='auth-message error';input.value='';return;}
 status.textContent='Enregistrement de votre photo...';status.className='auth-message';
 try{
@@ -2542,11 +2544,37 @@ try{
 const {data,error}=await supabaseClient.rpc('aigolci_admin_members');
 if(error)throw error;
 adminData.members=Array.isArray(data)?data:[];
+try{
+const {data:photoRows,error:photoError}=await supabaseClient.rpc('gold_admin_member_avatar_paths');
+if(photoError)throw photoError;
+const photoMap=new Map((photoRows||[]).map(row=>[String(row.member_id),row.avatar_path]));
+adminData.members=adminData.members.map(member=>({...member,avatar_path:photoMap.get(String(member.member_id||member.id||''))||null}));
+}catch(photoError){
+console.warn('Photos des membres non chargées :',photoError.message);
+}
 renderAdminMembers();
+await loadAdminMemberPhotos();
 
 }catch(error){
 box.innerHTML='<div class="team-message">Impossible de charger les membres : '+escapeHTML(error.message)+'</div>';
 }
+}
+
+async function loadAdminMemberPhotos(){
+const members=(adminData.members||[]).filter(member=>member.avatar_path);
+if(!members.length)return;
+try{
+const paths=[...new Set(members.map(member=>member.avatar_path))];
+const {data,error}=await supabaseClient.storage.from('profile-photos').createSignedUrls(paths,3600);
+if(error)throw error;
+const urlMap=new Map((data||[]).map(item=>[item.path,item.signedUrl]));
+members.forEach(member=>{
+const id=String(member.member_id||member.id||'');
+const img=document.getElementById('adminMemberPhoto-'+id);
+const url=urlMap.get(member.avatar_path);
+if(img&&url)img.src=url;
+});
+}catch(error){console.warn('Impossible de générer les aperçus des photos :',error.message);}
 }
 
 function renderAdminMembers(){
@@ -2574,6 +2602,7 @@ const memberId=String(member.member_id||member.id||'');
 
 return `
 <div class="admin-member-card">
+${member.avatar_path?`<img id="adminMemberPhoto-${escapeHTML(memberId)}" class="admin-member-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23eee9dc'/%3E%3Ccircle cx='32' cy='23' r='11' fill='%23101D35'/%3E%3Cpath d='M10 60c2-14 10-21 22-21s20 7 22 21' fill='%23101D35'/%3E%3C/svg%3E" alt="Photo de ${escapeHTML(member.full_name||'membre')}">`:`<div class="admin-member-photo-empty" aria-label="Aucune photo">👤</div>`}
 <h4>${escapeHTML(member.full_name||'Membre')} <span class="status-badge ${blocked?'bad':'good'}">${blocked?'Bloqué':'Actif'}</span></h4>
 <p><b>Téléphone :</b> ${escapeHTML(member.phone||'Non renseigné')}</p>
 <p><b>Code membre :</b> ${escapeHTML(member.member_code||'Non renseigné')}</p>
