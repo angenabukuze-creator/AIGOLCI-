@@ -82,24 +82,33 @@ button{cursor:pointer}
 .invest-intro{background:white;padding:15px;border-radius:12px;margin-bottom:14px;box-shadow:var(--shadow)}
 .invest-intro h2{color:var(--navy);font-size:18px;margin-bottom:7px}
 .invest-intro p{color:#666;line-height:1.5;font-size:13px}
-.product-tabs{display:flex;flex-wrap:nowrap;gap:7px;margin-bottom:14px;width:100%;overflow:hidden}.product-tabs .product-tab{flex:1 1 0;min-width:0;white-space:nowrap}
+.product-overview{background:linear-gradient(135deg,#101d35,#294c78);color:#fff;border:1px solid #d4af37;border-radius:14px;padding:18px;margin:0 0 16px;box-shadow:var(--shadow)}
+.product-overview-main{display:flex;flex-direction:column;gap:7px;padding-bottom:12px;border-bottom:1px solid #ffffff55}
+.product-overview-main strong{font-size:28px;color:#f3d36b}
+.product-overview-main span{font-size:14px;color:#f2f2f2}
+.product-overview-bottom{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:12px}
+.product-overview-bottom div{font-size:12px;color:#e8eaf0}
+.product-overview-bottom strong{display:inline-block;color:#fff;font-size:18px;margin-left:4px}
+.product-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
 .product-tab{border:0;border-radius:8px;background:white;color:#555;padding:11px 4px;font-size:13px;font-weight:bold;box-shadow:var(--shadow)}
 .product-tab.active{background:var(--navy);color:var(--gold)}
 .product-list{display:flex;flex-direction:column;gap:13px}
-.product-card{background:white;border-radius:13px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
-.product-photo{width:100%;height:175px;object-fit:cover;display:block;background:#eee}
-.product-content{padding:13px}
-.product-name{font-size:16px;font-weight:bold;color:var(--navy);margin-bottom:9px}
-.product-price{font-size:18px;font-weight:bold;color:#8B1538;margin-bottom:12px}
-.product-details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.product-detail{background:#f7f6f1;padding:10px 8px;border-radius:8px;min-height:53px}
-.product-detail span{display:block;color:#666;font-size:11px;margin-bottom:5px}
-.product-detail strong{display:block;color:#222;font-size:12px}
-.product-category-badge{display:inline-block;background:#f5f0df;color:var(--navy);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;margin-bottom:8px}
+.product-card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #d8e9e2;padding:12px;margin-bottom:15px}
+.product-card-inner{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center}
+.product-photo{width:112px;height:112px;object-fit:cover;display:block;background:#eee;border-radius:8px}
+.product-content{padding:0;min-width:0}
+.product-name{font-size:16px;font-weight:bold;color:#2452b9;margin-bottom:7px}
+.product-price{font-size:14px;font-weight:normal;color:#222;margin:0 0 5px}
+.product-details{display:flex;flex-direction:column;gap:5px}
+.product-detail{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;background:transparent;padding:0;color:#555;font-size:13px;min-height:0}
+.product-detail span{display:block;flex:1;color:#666;font-size:13px;margin:0}
+.product-detail strong{display:block;text-align:right;color:#222;font-size:13px;font-weight:normal;white-space:normal}
+.product-category-badge{display:inline-block;background:transparent;color:#16802b;padding:0;border-radius:0;font-size:13px;font-weight:bold;margin-bottom:6px}
+@media(max-width:360px){.product-card-inner{grid-template-columns:88px minmax(0,1fr);gap:8px}.product-photo{width:88px;height:100px}.product-detail{font-size:12px}.product-detail span,.product-detail strong{font-size:12px}}
 .buy-button{width:100%;height:43px;margin-top:12px;border:0;border-radius:9px;background:linear-gradient(120deg,var(--gold),var(--amber));color:var(--navy);font-size:14px;font-weight:bold;box-shadow:0 3px 8px #d4af3733}
 .category-placeholder{background:white;padding:25px 15px;border-radius:12px;text-align:center;color:#687386;line-height:1.7;box-shadow:var(--shadow)}
 .category-placeholder strong{display:block;color:var(--navy);font-size:15px;margin-bottom:7px}
-.home-social-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 17px}.home-social{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:9px;border-radius:12px;text-decoration:none;color:white;font-weight:bold;font-size:12px;text-align:center;box-shadow:var(--shadow)}.home-social svg{width:27px;height:27px;flex:0 0 27px}.home-social.whatsapp{background:#168b4b}.home-social.telegram{background:#229ed9}.profile-identity{display:flex;align-items:center;gap:11px;min-width:0}.profile-member-details{min-width:0}.profile-camera-button{display:inline-block;margin-top:5px;padding:5px 8px;border:1px solid var(--gold);border-radius:7px;background:#fff;color:var(--navy);font-size:10px;font-weight:bold;cursor:pointer}.profile-avatar-picker{width:58px;height:58px;position:relative;display:block;flex:0 0 58px;cursor:pointer}.profile-avatar-picker img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#eee}.avatar-edit{position:absolute;right:-2px;bottom:-2px;width:21px;height:21px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid white}.avatar-hint{display:block;font-size:10px;color:#888;font-weight:normal;margin-top:4px}.profile-top{min-height:82px}
+.profile-identity{display:flex;align-items:center;gap:11px;min-width:0}.profile-member-details{min-width:0}.profile-camera-button{display:inline-block;margin-top:5px;padding:5px 8px;border:1px solid var(--gold);border-radius:7px;background:#fff;color:var(--navy);font-size:10px;font-weight:bold;cursor:pointer}.profile-avatar-picker{width:58px;height:58px;position:relative;display:block;flex:0 0 58px;cursor:pointer}.profile-avatar-picker img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#eee}.avatar-edit{position:absolute;right:-2px;bottom:-2px;width:21px;height:21px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid white}.avatar-hint{display:block;font-size:10px;color:#888;font-weight:normal;margin-top:4px}.profile-top{min-height:82px}.admin-member-photo{width:64px;height:64px;border-radius:12px;object-fit:cover;border:2px solid var(--gold);background:#eee;display:block;margin:0 0 9px}.admin-member-photo-empty{width:64px;height:64px;border-radius:12px;border:2px solid var(--gold);background:#f1eee6;display:flex;align-items:center;justify-content:center;font-size:25px;margin:0 0 9px}
 .profile-top{background:white;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:11px;margin-bottom:15px;font-weight:bold}
 .vip{color:#b58b17}
 .wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -164,7 +173,7 @@ button{cursor:pointer}
 .chat-compose button{border:0;border-radius:8px;background:var(--navy);color:var(--gold);padding:0 14px;font-weight:bold}
 .quick-replies{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
 .quick-replies button{white-space:nowrap;border:1px solid #e5d8aa;background:#faf8f0;color:var(--navy);border-radius:20px;padding:7px 10px;font-size:11px}
-.admin-support-threads{display:flex;flex-direction:column;gap:7px;margin-top:10px}.admin-support-thread{width:100%;text-align:left;border:1px solid #e5e0d2;border-radius:9px;background:#fff;padding:10px;color:#333}.admin-support-thread strong{display:block;color:var(--navy);font-size:13px}.admin-support-thread small{display:block;color:#777;margin-top:4px;font-size:11px}.faq-answer{background:#f5f0df;border:1px solid #e6d69b;border-radius:10px;padding:11px;font-size:13px;line-height:1.55;max-width:92%;align-self:flex-start}.support-link{display:block;background:white;padding:13px;border-radius:9px;margin:8px 0;color:var(--navy);text-decoration:none;font-weight:bold;border:1px solid var(--border)}
+.support-link{display:block;background:white;padding:13px;border-radius:9px;margin:8px 0;color:var(--navy);text-decoration:none;font-weight:bold;border:1px solid var(--border)}
 .admin-card{background:white;padding:14px;border-radius:11px;margin:10px 0;box-shadow:var(--shadow)}
 .admin-card h3{font-size:15px;color:var(--navy);margin-bottom:10px}
 .admin-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -184,7 +193,6 @@ button{cursor:pointer}
 .admin-note{font-size:12px;color:#777;line-height:1.6}
 .admin-member-card{background:#faf9f5;border:1px solid #e8e2d1;border-radius:10px;padding:12px;margin:10px 0}
 .admin-member-card h4{color:var(--navy);margin-bottom:8px}
-.admin-member-photo{width:64px;height:64px;border-radius:12px;object-fit:cover;border:2px solid var(--gold);background:#eee;display:block;margin:0 0 9px}.admin-member-photo-empty{width:64px;height:64px;border-radius:12px;border:2px solid var(--gold);background:#f1eee6;display:flex;align-items:center;justify-content:center;font-size:25px;margin:0 0 9px}
 .admin-member-card p{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
 .admin-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
 .admin-actions-grid button{padding:10px 5px;border:0;border-radius:7px;background:var(--navy);color:var(--gold);font-size:11px;font-weight:bold}
@@ -206,13 +214,23 @@ button{cursor:pointer}
 .finance-status.pending{background:#fff4d6;color:#805b00}.finance-status.good{background:#e8f5e9;color:#075b25}.finance-status.bad{background:#ffebee;color:#b71c1c}
 .active-product-note{background:#f5f0df;border:1px solid #e6d69b;border-radius:9px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.6}
 .wheel-area{text-align:center;padding:15px 5px}
-.wheel{width:220px;height:220px;border-radius:50%;margin:15px auto;border:8px solid var(--gold);background:conic-gradient(#f2a900 0 45deg,#fff 45deg 90deg,#1769aa 90deg 135deg,#fff 135deg 180deg,#f2a900 180deg 225deg,#fff 225deg 270deg,#1769aa 270deg 315deg,#fff 315deg 360deg);display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:bold;color:var(--navy);box-shadow:0 4px 14px #0002}
+.wheel{width:220px;height:220px;border-radius:50%;margin:15px auto;border:8px solid var(--gold);background:conic-gradient(#f2a900 0 45deg,#fff 45deg 90deg,#1769aa 90deg 135deg,#fff 135deg 180deg,#f2a900 180deg 225deg,#fff 225deg 270deg,#1769aa 270deg 315deg,#fff 315deg 360deg);display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:bold;color:var(--navy);box-shadow:0 4px 14px #0002;transform:rotate(0deg)} 
+.wheel.spinning{transition:transform 4.8s cubic-bezier(.12,.72,.08,1);transform:rotate(1800deg)}
 @media(max-width:380px){
 .carousel{height:200px}.action-icon{width:45px;height:45px;font-size:24px}.action-card strong{font-size:12px}
 .wallet-card{padding:13px 9px}.wallet-card h3{font-size:12px}.product-photo{height:140px}
-.product-content{padding:10px}.product-tabs{display:flex;flex-wrap:nowrap}.product-tabs .product-tab{flex:1 1 0;min-width:0}
+.product-content{padding:10px}.product-tabs{grid-template-columns:repeat(2,1fr)}
 .logo{font-size:18px;letter-spacing:3px}.logo-mark{width:39px;height:39px;font-size:28px}
 }
+
+.apk-download-card{background:linear-gradient(135deg,#101d35,#294c78);border:1px solid #d4af37;border-radius:14px;padding:14px;margin:14px 0;box-shadow:var(--shadow);color:#fff}
+.apk-download-card strong{display:block;color:#f3d36b;font-size:15px;margin-bottom:5px}
+.apk-download-card p{font-size:12px;line-height:1.5;color:#edf0f5;margin-bottom:9px}
+.apk-download-button{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:9px;padding:12px;background:linear-gradient(120deg,var(--gold),var(--amber));color:var(--navy);font-weight:bold;font-size:14px}
+.active-product-progress{height:8px;background:#e8e8e8;border-radius:20px;overflow:hidden;margin-top:8px}
+.active-product-progress span{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#f2a900);border-radius:20px}
+.active-product-card{border:1px solid #d4af37}
+.active-product-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf7ef;color:#176b35;font-size:11px;font-weight:bold;margin-top:10px}
 </style>
 </head>
 
@@ -243,11 +261,7 @@ button{cursor:pointer}
 <div id="auth" style="display:none">
 <div class="auth-container">
 <h1 class="auth-title">Bienvenue sur GOLD'S</h1>
-<p class="auth-description">Votre espace dédié aux matières premières et équipements miniers en République démocratique du Congo.</p>
-<div class="info-box">
-<strong>Bonus de bienvenue : 1 000 FC</strong><br>
-Le bonus est crédité uniquement par le système sécurisé après création et enregistrement du compte.
-</div>
+<p class="auth-description">Connectez-vous à votre espace GOLD'S ou créez votre compte.</p>
 <div class="auth-tabs">
 <button id="tabLogin" class="selected" onclick="showAuth('login')">Connexion</button>
 <button id="tabRegister" onclick="showAuth('register')">Inscription</button>
@@ -322,13 +336,8 @@ Le bonus est crédité uniquement par le système sécurisé après création et
 <div class="service-card" onclick="openMenu('agent')"><span class="icon">🤝</span><strong>Agent VIP</strong></div>
 <div class="service-card" onclick="openMenu('lottery')"><span class="icon">🎡</span><strong>Roue de Fortune</strong></div>
 <div class="service-card" onclick="openMenu('about')"><span class="icon">🇨🇩</span><strong>À propos</strong></div>
-</div>
-
-<div class="home-social-links">
-<a class="home-social whatsapp" href="https://chat.whatsapp.com/GkAkkXBNgzQHSEpGeoUOGg?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener noreferrer" aria-label="Rejoindre le groupe WhatsApp GOLD'S">
-<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.9 3 3.1 8.78 3.1 15.9c0 2.27.6 4.49 1.75 6.44L3 29l6.83-1.79a12.9 12.9 0 0 0 6.2 1.58h.01c7.13 0 12.93-5.79 12.93-12.9A12.85 12.85 0 0 0 16.04 3Zm0 23.6h-.01a10.7 10.7 0 0 1-5.45-1.49l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.65 10.65 0 1 1 9.07 5Zm5.86-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.22-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.6-.95-.84-1.6-1.89-1.79-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.68s1.16 3.11 1.32 3.33c.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.24 1.47.2 2.02.12.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38Z"/></svg><span>Rejoindre notre groupe WhatsApp</span></a>
-<a class="home-social telegram" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener noreferrer" aria-label="Rejoindre le groupe Telegram GOLD'S">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.8 4.2 18.5 20c-.25 1.12-.9 1.4-1.82.88l-5.03-3.7-2.43 2.34c-.27.27-.5.5-1.02.5l.36-5.12 9.32-8.42c.4-.36-.09-.56-.62-.2L5.74 13.6.77 12.05c-1.08-.34-1.1-1.08.23-1.6L20.45 2.9c.9-.33 1.7.22 1.35 1.3Z"/></svg><span>Rejoindre notre groupe Telegram</span></a>
+<div class="service-card" onclick="openMenu('support')"><span class="icon">🎧</span><strong>Assistance</strong></div>
+<a class="service-card" href="https://chat.whatsapp.com/GkAkkXBNgzQHSEpGeoUOGg?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="icon">🟢</span><strong>Groupe WhatsApp</strong></a>
 </div>
 
 <div class="home-information">
@@ -384,6 +393,17 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 </section>
 
 <section id="investPage" class="page">
+<div class="invest-intro">
+<h2>Nos produits</h2>
+<p>Découvrez les produits, leurs prix, leurs revenus journaliers, leurs limites et leurs périodes de revenu. Les valeurs affichées proviennent du catalogue Supabase.</p>
+</div>
+<div class="product-overview" aria-live="polite">
+  <div class="product-overview-main"><strong id="investedSummary">0 CDF</strong><span>Montant total de l'investissement</span></div>
+  <div class="product-overview-bottom">
+    <div>Retour total <strong id="returnSummary">0 CDF</strong></div>
+    <div>Gains aujourd'hui <strong id="todaySummary">0 CDF</strong></div>
+  </div>
+</div>
 <div class="product-tabs">
 <button class="product-tab active" onclick="showProductCategory('GO',this)">GO</button>
 <button class="product-tab" onclick="showProductCategory('CU',this)">CU</button>
@@ -400,10 +420,10 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 <div style="font-weight:bold;color:var(--navy)">Assistance GOLD'S</div>
 <div style="font-size:12px;color:#777;margin-top:4px">Écrivez directement à notre équipe.</div>
 <div class="quick-replies">
-<button onclick="useQuickMessage('Besoin d’aide')">Besoin d'aide</button>
-<button onclick="useQuickMessage('Recharge')">Recharge</button>
-<button onclick="useQuickMessage('Retrait')">Retrait</button>
-<button onclick="useQuickMessage('Coordonnées')">Coordonnées</button>
+<button onclick="useQuickMessage('Bonjour, j’ai besoin d’aide.')">Besoin d'aide</button>
+<button onclick="useQuickMessage('Je souhaite vérifier ma recharge.')">Recharge</button>
+<button onclick="useQuickMessage('Je souhaite des informations sur mon retrait.')">Retrait</button>
+<button onclick="useQuickMessage('Je souhaite modifier mes coordonnées de retrait.')">Coordonnées</button>
 </div>
 <div id="chatMessages" class="chat-messages"><div class="team-message">Chargement de la conversation...</div></div>
 <div class="chat-compose">
@@ -411,6 +431,7 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 <button onclick="sendChatMessage()">Envoyer</button>
 </div>
 </div>
+<a class="support-link" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener">✈ Contacter l'assistance Telegram</a>
 </section>
 
 <section id="teamPage" class="page">
@@ -452,6 +473,7 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
   <div class="team-rule"><b>B — 3 %</b><span>Commission sur les dépôts validés du deuxième niveau.</span></div>
   <div class="team-rule"><b>C — 1 %</b><span>Commission sur les dépôts validés du troisième niveau.</span></div>
   <div class="team-rule"><b>D — 1 %</b><span>Commission sur les dépôts validés du quatrième niveau.</span></div>
+  <p class="team-rule-note">Important : une commission est déclenchée uniquement lorsqu'un dépôt réel est validé par l'administration. L'achat d'un produit n'est pas une condition pour recevoir une commission. Une demande en attente ou rejetée ne génère aucune commission.</p>
 </div>
 <button class="copy-button" onclick="loadTeam()">Actualiser mon équipe</button>
 </section>
@@ -459,7 +481,7 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 <section id="mePage" class="page">
 <div class="profile-top">
 <div class="profile-identity">
-<label class="profile-avatar-picker" for="profilePhotoGalleryInput" title="Choisir une photo dans la galerie" aria-label="Choisir une photo de profil ou de passeport dans la galerie">
+<label class="profile-avatar-picker" for="profilePhotoGalleryInput" title="Choisir une photo dans la galerie" aria-label="Choisir une photo de profil dans la galerie">
 <img id="profileAvatar" alt="Photo de profil" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='40' fill='%23e9e3d1'/%3E%3Ccircle cx='40' cy='29' r='14' fill='%23101D35'/%3E%3Cpath d='M14 74c2-17 12-25 26-25s24 8 26 25' fill='%23101D35'/%3E%3C/svg%3E">
 <span class="avatar-edit">✎</span></label>
 <input id="profilePhotoGalleryInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden onchange="uploadProfilePhoto(this)">
@@ -482,11 +504,19 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 <div class="stat-card"><p>Revenu d'aujourd'hui</p><strong id="todayIncome">0 FC</strong></div>
 <div class="stat-card"><p>Revenu de l'équipe</p><strong id="teamIncome">0 FC</strong></div>
 </div>
+<div class="menu-item" style="cursor:default"><div class="menu-left"><div class="menu-icon">📞</div><span>Mon numéro de téléphone</span></div><strong id="accountPhone" style="font-size:12px;color:var(--navy)">—</strong></div>
+<div class="apk-download-card">
+  <strong>📲 Télécharger GOLD'S sur Android</strong>
+  <p>Installez GOLD'S sur votre téléphone pour retrouver rapidement votre espace personnel.</p>
+  <button type="button" class="apk-download-button" onclick="downloadGoldAPK()">⬇ Télécharger / installer l'application</button>
+  <small id="apkDownloadHint" style="display:block;margin-top:8px;color:#e8eaf0;font-size:11px">Le lien APK sera activé dès que le fichier Android sera publié.</small>
+</div>
 <h2 class="section-title">Mon espace personnel</h2>
 <div class="menu-item" onclick="openMenu('activeProducts')"><div class="menu-left"><div class="menu-icon">▣</div>Mes produits actifs</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('finance')"><div class="menu-left"><div class="menu-icon">⇄</div>Détails du financement</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('password')"><div class="menu-left"><div class="menu-icon">🔒</div>Mot de passe de connexion</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('wallet')"><div class="menu-left"><div class="menu-icon">📱</div>Lier un numéro de retrait</div><span class="arrow">›</span></div>
+<div class="menu-item" onclick="openMenu('support')"><div class="menu-left"><div class="menu-icon">🎧</div>Service client</div><span class="arrow">›</span></div>
 <div class="menu-item" id="adminMenu" style="display:none" onclick="openAdmin()"><div class="menu-left"><div class="menu-icon">⚙</div>Administration</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="logout()"><div class="menu-left"><div class="menu-icon">⇥</div>Se déconnecter</div><span class="arrow">›</span></div>
 </section>
@@ -527,12 +557,6 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 <button onclick="showAdminTab('adminTransactions',this)">Transactions</button>
 <button onclick="showAdminTab('adminGifts',this)">Codes cadeaux</button>
 <button onclick="showAdminTab('adminSettings',this)">Publication</button>
-<button onclick="showAdminTab('adminSupport',this)">Assistance chat</button>
-</div>
-
-<div id="adminSupport" class="admin-section">
-<div class="admin-card"><h3>Conversations des membres</h3><p class="admin-note">Sélectionnez un membre pour lire ses messages et lui répondre directement.</p><button class="main-button" onclick="loadAdminSupport()">Actualiser les conversations</button><div id="adminSupportThreads" class="admin-support-threads"><div class="team-message">Appuyez sur Actualiser.</div></div></div>
-<div class="admin-card"><h3 id="adminSupportMemberTitle">Conversation sélectionnée</h3><div id="adminSupportMessages" class="chat-messages"><div class="team-message">Choisissez une conversation ci-dessus.</div></div><div class="chat-compose"><input id="adminSupportReply" maxlength="1000" placeholder="Votre réponse..." onkeydown="if(event.key==='Enter')adminSendSupportReply()"><button onclick="adminSendSupportReply()">Répondre</button></div><div id="adminSupportStatus" class="auth-message"></div></div>
 </div>
 
 <div id="adminOverview" class="admin-section active">
@@ -575,8 +599,8 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 
 <div id="adminProducts" class="admin-section">
 <div class="admin-card">
-<h3>Catalogue des produits G1 à G7</h3>
-<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Produit</th><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Revenu journalier</th><th>Revenu total annoncé</th><th>Durée</th><th>Actif</th></tr></thead><tbody id="adminProductsTable"></tbody></table></div>
+<h3>Catalogue des produits GO, CU, COB et DIA</h3>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Produit</th><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Revenu journalier</th><th>Revenu total annoncé</th><th>Durée</th><th>Limite</th><th>Actif</th></tr></thead><tbody id="adminProductsTable"></tbody></table></div>
 </div>
 </div>
 
@@ -657,6 +681,21 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 <script>
 const SUPABASE_URL="https://uvdksdenfhueljgqevpk.supabase.co";
 const SUPABASE_KEY="sb_publishable_sow04LVRvXKZkykWc1k5Cg_UzaL4kiZ";
+// À remplacer par l'URL publique réelle du fichier APK après publication.
+const GOLD_APK_DOWNLOAD_URL="";
+let goldInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();goldInstallPrompt=event;});
+
+async function downloadGoldAPK(){
+  if(GOLD_APK_DOWNLOAD_URL){window.location.href=GOLD_APK_DOWNLOAD_URL;return;}
+  if(goldInstallPrompt){
+    goldInstallPrompt.prompt();
+    try{await goldInstallPrompt.userChoice;}catch(e){}
+    goldInstallPrompt=null;
+    return;
+  }
+  alert('Le fichier APK n’est pas encore publié. Envoyez-moi son lien de téléchargement (PWABuilder, GitHub ou hébergement) pour activer ce bouton. Sur Android, vous pouvez aussi utiliser le menu du navigateur « Ajouter à l’écran d’accueil » en attendant.');
+}
 
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
 auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
@@ -719,6 +758,14 @@ const productPresentation=[
 {level:'G7',name:'Équipement minier professionnel',image:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85'}
 ];
 
+const cuProductPresentation=[
+{level:'CU1',name:'Minerai de cuivre du Katanga',image:'https://www.constructionworld.in/assets/uploads/img_33689_1775623807.webp'},
+{level:'CU2',name:'Cathodes de cuivre raffiné',image:'https://swarnametals.com/images/cathode.jpeg'},
+{level:'CU3',name:'Feuilles et barres de cuivre industriel',image:'https://cabland.ir/assets/img/portfolio/1.jpg'},
+{level:'CU4',name:'Cuivre cathodique de production',image:'https://mezometals.com/img/34.jpg'},
+{level:'CU5',name:'Cuivre électro-raffiné',image:'https://d1ymz67w5raq8g.cloudfront.net/Pictures/2000xAny/5/1/6/131516_iStock-175265325.jpg'}
+];
+
 const defaultProducts=[
 {code:'M1-1',category:'GO',level:'G1',name:productPresentation[0].name,price:15500,dailyIncome:null,totalIncome:null,durationDays:null,description:'Présentation du produit aurifère.',image:productPresentation[0].image},
 {code:'M1-2',category:'GO',level:'G2',name:productPresentation[1].name,price:61000,dailyIncome:null,totalIncome:null,durationDays:null,description:'Présentation du quartz aurifère.',image:productPresentation[1].image},
@@ -729,7 +776,31 @@ const defaultProducts=[
 {code:'M1-7',category:'GO',level:'G7',name:productPresentation[6].name,price:2500000,dailyIncome:null,totalIncome:null,durationDays:null,description:'Présentation des équipements miniers.',image:productPresentation[6].image}
 ];
 
-let products=defaultProducts.map(p=>({...p}));
+const cuDefaultProducts=[
+{code:'CU1',category:'CU',level:'CU1',name:cuProductPresentation[0].name,price:100000,dailyIncome:5000,totalIncome:275000,durationDays:55,purchaseLimit:2,description:'Minerai de cuivre du Katanga.',image:cuProductPresentation[0].image},
+{code:'CU2',category:'CU',level:'CU2',name:cuProductPresentation[1].name,price:250000,dailyIncome:13000,totalIncome:715000,durationDays:55,purchaseLimit:2,description:'Cathodes de cuivre raffiné.',image:cuProductPresentation[1].image},
+{code:'CU3',category:'CU',level:'CU3',name:cuProductPresentation[2].name,price:550000,dailyIncome:29700,totalIncome:1633500,durationDays:55,purchaseLimit:2,description:'Feuilles et barres de cuivre industriel.',image:cuProductPresentation[2].image},
+{code:'CU4',category:'CU',level:'CU4',name:cuProductPresentation[3].name,price:850000,dailyIncome:46750,totalIncome:2571250,durationDays:55,purchaseLimit:2,description:'Cuivre cathodique de production.',image:cuProductPresentation[3].image},
+{code:'CU5',category:'CU',level:'CU5',name:cuProductPresentation[4].name,price:1200000,dailyIncome:67200,totalIncome:3696000,durationDays:55,purchaseLimit:2,description:'Cuivre électro-raffiné.',image:cuProductPresentation[4].image}
+];
+
+const cobProductPresentation=[
+{code:'COB1',name:'Minerai de cobalt du Katanga',image:'https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1000&q=85'},
+{code:'COB2',name:'Concentré de cobalt industriel',image:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85'},
+{code:'COB3',name:'Coltan et minerais stratégiques',image:'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=85'},
+{code:'COB4',name:'Cobalt raffiné de production',image:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85'},
+{code:'COB5',name:'Cobalt et coltan haute pureté',image:'https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1000&q=85'}
+];
+const cobDefaultProducts=[
+{code:'COB1',category:'COB',level:'COB1',name:cobProductPresentation[0].name,price:150000,dailyIncome:6300,totalIncome:1575000,durationDays:250,purchaseLimit:3,image:cobProductPresentation[0].image,cob_maturity_only:true},
+{code:'COB2',category:'COB',level:'COB2',name:cobProductPresentation[1].name,price:350000,dailyIncome:15400,totalIncome:3850000,durationDays:250,purchaseLimit:3,image:cobProductPresentation[1].image,cob_maturity_only:true},
+{code:'COB3',category:'COB',level:'COB3',name:cobProductPresentation[2].name,price:650000,dailyIncome:29900,totalIncome:7475000,durationDays:250,purchaseLimit:3,image:cobProductPresentation[2].image,cob_maturity_only:true},
+{code:'COB4',category:'COB',level:'COB4',name:cobProductPresentation[3].name,price:1500000,dailyIncome:72000,totalIncome:18000000,durationDays:250,purchaseLimit:3,image:cobProductPresentation[3].image,cob_maturity_only:true},
+{code:'COB5',category:'COB',level:'COB5',name:cobProductPresentation[4].name,price:2600000,dailyIncome:130000,totalIncome:32500000,durationDays:250,purchaseLimit:3,image:cobProductPresentation[4].image,cob_maturity_only:true}
+];
+
+let products=[...defaultProducts,...cuDefaultProducts].map(p=>({...p}));
+let selectedProductCategory='GO';
 
 const translations={
 fr:{home:"Accueil",products:"Produits",service:"Service",team:"Équipe",me:"Moi"},
@@ -918,6 +989,24 @@ if(!data)throw new Error('Profil GOLD\'S introuvable.');
 if(data.is_blocked)throw new Error('Ce compte est bloqué. Contactez le service client.');
 currentProfile=data;
 return data;
+}
+
+async function refreshMemberProductBadge(){
+ const badge=document.getElementById('vipStatus');if(!badge||!currentUser)return;
+ try{
+  const {data:deps,error:depErr}=await supabaseClient.from('deposits').select('id,status').eq('user_id',currentUser.id).limit(100);
+  if(depErr)throw depErr;
+  const deposited=(deps||[]).some(d=>isSuccessfulStatus(d.status));
+  if(!deposited){badge.textContent='💎 Membre';return;}
+  const {data:purchases,error:pErr}=await supabaseClient.from('aigolci_purchases').select('product_id,status').eq('user_id',currentUser.id).in('status',['active','completed','paid','approved']);
+  if(pErr)throw pErr;
+  const ids=[...new Set((purchases||[]).map(x=>x.product_id).filter(x=>x!==null))];
+  if(!ids.length){badge.textContent='💎 Membre';return;}
+  const {data:catalog,error:cErr}=await supabaseClient.from('aigolci_products').select('product_code').in('id',ids);
+  if(cErr)throw cErr;
+  const codes=[...new Set((catalog||[]).map(x=>String(x.product_code||'').toUpperCase()).filter(x=>/^(G[0-9]+|CU[0-9]+|COB[0-9]+|DIA[0-9]+)$/.test(x)))];
+  badge.textContent=codes.length?'💎 '+codes.join(' • '):'💎 Membre';
+ }catch(e){console.warn('Badge membre non actualisé:',e.message);badge.textContent='💎 Membre';}
 }
 
 function displayReferralLink(){
@@ -1149,12 +1238,14 @@ console.warn('Le bonus de bienvenue doit être activé par sa fonction SQL sécu
 }
 
 function getVisibleProductName(code,index=0){
-const value=String(code||'');
-const match=value.match(/M1-(\d+)/i);
-if(match)return 'G'+match[1];
-const direct=value.match(/^G(\d+)$/i);
-if(direct)return 'G'+direct[1];
-return 'G'+(index+1);
+const value=String(code||'').toUpperCase();
+const cu=value.match(/^CU-?(\d+)$/);
+if(cu)return 'CU'+cu[1];
+const go=value.match(/^M1-(\d+)$/);
+if(go)return 'G'+go[1];
+const directGo=value.match(/^G(\d+)$/);
+if(directGo)return 'G'+directGo[1];
+return value||('Produit '+(index+1));
 }
 
 function getProductDatabaseCode(level){
@@ -1163,40 +1254,73 @@ return match?'M1-'+match[1]:null;
 }
 
 function getProductPresentation(code,index=0){
+const value=String(code||'').toUpperCase();
+const cu=value.match(/^CU-?(\d+)$/);
+if(cu){
+const number=Number(cu[1]);
+return cuProductPresentation[number-1]||cuProductPresentation[0];
+}
 const level=getVisibleProductName(code,index);
 const number=Number(level.replace('G',''));
 return productPresentation[number-1]||productPresentation[0];
 }
 
+function getProductFallbackImage(code,index=0){
+  const value=String(code||'').toUpperCase();
+  const isCopper=/^CU-?\d+$/.test(value);
+  const label=isCopper?value:'GOLD\'S';
+  const palette=isCopper?['#6b321b','#d8793c','#f3bd79']:['#4b3510','#d4af37','#f7e7a3'];
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${palette[0]}"/><stop offset=".55" stop-color="${palette[1]}"/><stop offset="1" stop-color="${palette[2]}"/></linearGradient><linearGradient id="ore" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0cf"/><stop offset=".45" stop-color="${palette[1]}"/><stop offset="1" stop-color="${palette[0]}"/></linearGradient></defs><rect width="640" height="480" fill="#172238"/><rect x="18" y="18" width="604" height="444" rx="28" fill="url(#bg)" opacity=".95"/><path d="M70 350 170 160 250 230 335 105 465 225 560 160 590 380 70 380Z" fill="url(#ore)" stroke="#fff1d6" stroke-width="8"/><path d="m160 300 75-125 55 120 75-155 90 165" fill="none" stroke="#fff4dc" stroke-width="13" opacity=".65"/><rect x="38" y="385" width="564" height="48" rx="12" fill="#101d35" opacity=".88"/><text x="320" y="418" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#f7df9b">${label} • GOLD'S</text></svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
+
+function normalizeProductCategory(row,code){
+const raw=String(row?.category||'').trim().toUpperCase();
+if(['GO','CU','COB','DIA'].includes(raw))return raw;
+return /^CU-?\d+$/i.test(String(code||''))?'CU':'GO';
+}
+
 async function loadProductCatalog(){
-products=defaultProducts.map(p=>({...p}));
+const fallbackProducts=[...defaultProducts,...cuDefaultProducts,...cobDefaultProducts];
+products=fallbackProducts.map(p=>({...p}));
 try{
 const {data,error}=await supabaseClient.from('aigolci_products').select('*').order('id',{ascending:true});
 if(error)throw error;
 const rows=Array.isArray(data)?data:[];
-if(!rows.length){
-renderProducts();
-return;
-}
-products=defaultProducts.map((fallback,index)=>{
-const row=rows.find(item=>String(item.product_code||'').toUpperCase()===fallback.code.toUpperCase())||rows[index]||{};
-const presentation=getProductPresentation(fallback.code,index);
+if(rows.length){
+const rowsByCode=new Map();
+rows.forEach(row=>{
+const code=String(row.product_code||'').trim().toUpperCase();
+if(code)rowsByCode.set(code,row);
+});
+const mappedRows=rows.filter(row=>row.product_code).map((row,index)=>{
+const code=String(row.product_code).trim().toUpperCase();
+const fallback=fallbackProducts.find(p=>p.code.toUpperCase()===code)||{};
+const presentation=getProductPresentation(code,index);
+const category=normalizeProductCategory(row,code);
 return {
 ...fallback,
-name:presentation.name,
-image:presentation.image,
-price:row.price_cdf!==undefined&&row.price_cdf!==null?Number(row.price_cdf):fallback.price,
-dailyIncome:row.daily_income_cdf!==undefined&&row.daily_income_cdf!==null?Number(row.daily_income_cdf):fallback.dailyIncome,
-totalIncome:row.advertised_total_cdf!==undefined&&row.advertised_total_cdf!==null?Number(row.advertised_total_cdf):fallback.totalIncome,
-durationDays:row.duration_days!==undefined&&row.duration_days!==null?Number(row.duration_days):fallback.durationDays,
-active:row.is_active===undefined?true:row.is_active!==false,
-level:'G'+(index+1),
-category:'GO'
+code,
+category,
+level:getVisibleProductName(code,index),
+name:row.product_name||row.name||fallback.name||presentation.name||code,
+price:row.price_cdf!==undefined&&row.price_cdf!==null&&Number.isFinite(Number(row.price_cdf))?Number(row.price_cdf):Number(fallback.price||0),
+ dailyIncome:row.daily_income_cdf!==undefined&&row.daily_income_cdf!==null&&Number.isFinite(Number(row.daily_income_cdf))?Number(row.daily_income_cdf):(fallback.dailyIncome??null),
+ totalIncome:row.advertised_total_cdf!==undefined&&row.advertised_total_cdf!==null&&Number.isFinite(Number(row.advertised_total_cdf))?Number(row.advertised_total_cdf):(fallback.totalIncome??null),
+ durationDays:row.duration_days!==undefined&&row.duration_days!==null&&Number.isFinite(Number(row.duration_days))?Number(row.duration_days):(fallback.durationDays??null),
+ purchaseLimit:(row.purchase_limit??row.purchase_limit_count??row.max_purchase??row.limit_count??row.purchase_limit_times??fallback.purchaseLimit??null),
+ image:row.image_url||row.image||fallback.image||presentation.image,
+ cobMaturityOnly:row.cob_maturity_only===true||fallback.cob_maturity_only===true||fallback.cobMaturityOnly===true,
+ active:row.is_active===undefined?true:row.is_active!==false
 };
 }).filter(product=>product.active);
+const mappedCodes=new Set(mappedRows.map(p=>p.code.toUpperCase()));
+const missingFallbacks=fallbackProducts.filter(p=>!mappedCodes.has(p.code.toUpperCase()));
+products=[...mappedRows,...missingFallbacks];
+}
 }catch(error){
 console.warn('Catalogue Supabase non chargé, affichage des fiches locales :',error.message);
-products=defaultProducts.map(p=>({...p}));
+products=fallbackProducts.map(p=>({...p}));
 }
 renderProducts();
 }
@@ -1215,10 +1339,8 @@ status.textContent='Enregistrement de votre photo...';status.className='auth-mes
 try{
 const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
 const path=currentUser.id+'/profile-'+Date.now()+'.'+ext;
-const {error:uploadError}=await supabaseClient.storage.from('profile-photos').upload(path,file,{upsert:true,contentType:file.type});
-if(uploadError)throw uploadError;
-const {error:updateError}=await supabaseClient.auth.updateUser({data:{avatar_path:path}});
-if(updateError)throw updateError;
+const {error:uploadError}=await supabaseClient.storage.from('profile-photos').upload(path,file,{upsert:true,contentType:file.type});if(uploadError)throw uploadError;
+const {error:updateError}=await supabaseClient.auth.updateUser({data:{avatar_path:path}});if(updateError)throw updateError;
 await setProfileAvatar(path);status.textContent='Photo de profil mise à jour.';status.className='auth-message success';
 }catch(error){status.textContent='Enregistrement impossible : '+error.message+' Vérifiez le bucket profile-photos dans Supabase.';status.className='auth-message error';}
 input.value='';
@@ -1236,6 +1358,7 @@ document.getElementById('app').style.display='block';
 document.getElementById('appHeader').style.display='none';
 document.getElementById('memberPhone').textContent=session.user.phone||'Mon compte';
 setProfileAvatar(session.user.user_metadata?.avatar_path||'');
+const phoneEl=document.getElementById('accountPhone');if(phoneEl)phoneEl.textContent=session.user.phone||'Non renseigné';
 document.getElementById('adminMenu').style.display='none';
 document.getElementById('homeAdminButton').style.display='none';
 
@@ -1246,7 +1369,7 @@ if(String(currentProfile.role||'').toLowerCase()==='admin'){
 document.getElementById('adminMenu').style.display='flex';
 document.getElementById('homeAdminButton').style.display='block';
 }
-document.getElementById('vipStatus').textContent=Number(currentProfile.vip_level||0)>0?'💎 VIP '+currentProfile.vip_level:'💎 Membre';
+await refreshMemberProductBadge();
 if(isNewRegistration)await applySignupBonus();
 await loadPublicSettings();
 await loadProductCatalog();
@@ -1285,21 +1408,54 @@ if(element)element.classList.add('active');
 document.getElementById('appHeader').style.display=page==='homePage'?'flex':'none';
 window.scrollTo(0,0);
 if(page==='mePage')loadWallet();
+if(page==='investPage'){loadProductOverview();loadProductCatalog();}
 if(page==='servicePage')loadChat();
 if(page==='teamPage')loadTeam();
 }
 
+async function loadProductOverview(){
+const invested=document.getElementById('investedSummary');
+const returned=document.getElementById('returnSummary');
+const today=document.getElementById('todaySummary');
+if(!invested||!returned||!today)return;
+if(!currentUser){invested.textContent='0 CDF';returned.textContent='0 CDF';today.textContent='0 CDF';return;}
+try{
+const [purchasesResult,transactionsResult]=await Promise.all([
+supabaseClient.from('aigolci_purchases').select('price_paid_cdf,status').eq('user_id',currentUser.id),
+supabaseClient.from('aigolci_wallet_transactions').select('transaction_type,amount_cdf,created_at').eq('user_id',currentUser.id)
+]);
+if(purchasesResult.error)throw purchasesResult.error;
+if(transactionsResult.error)throw transactionsResult.error;
+const purchases=purchasesResult.data||[];
+const countedPurchases=purchases.filter(row=>{
+const status=normalizedStatus(row.status);
+return ['active','completed','approved','paid','successful','success','validated','confirmed'].includes(status);
+});
+const transactions=transactionsResult.data||[];
+const income=transactions.filter(row=>isPersonalIncomeTransaction(row.transaction_type));
+const incomeToday=income.filter(row=>isToday(row.created_at));
+invested.textContent=money(sumAmounts(countedPurchases,'price_paid_cdf'));
+returned.textContent=money(sumAmounts(income,'amount_cdf'));
+today.textContent=money(sumAmounts(incomeToday,'amount_cdf'));
+}catch(error){
+console.error('Résumé des produits :',error);
+invested.textContent='—';returned.textContent='—';today.textContent='—';
+}
+}
+
 function showProductCategory(category,button){
+selectedProductCategory=String(category||'GO').toUpperCase();
 document.querySelectorAll('.product-tab').forEach(t=>t.classList.remove('active'));
-button.classList.add('active');
+if(button)button.classList.add('active');
 const productsBox=document.getElementById('GOProducts');
 const placeholder=document.getElementById('otherCategoryPlaceholder');
-if(category==='GO'){
-productsBox.style.display='flex';
-placeholder.style.display='none';
+if(['GO','CU','COB','DIA'].includes(selectedProductCategory)){
+if(productsBox)productsBox.style.display='flex';
+if(placeholder)placeholder.style.display='none';
+renderProducts();
 }else{
-productsBox.style.display='none';
-placeholder.style.display='block';
+if(productsBox)productsBox.style.display='none';
+if(placeholder)placeholder.style.display='block';
 }
 }
 
@@ -1307,31 +1463,37 @@ function renderProducts(){
 const box=document.getElementById('GOProducts');
 if(!box)return;
 box.innerHTML='';
-if(!products.length){
-box.innerHTML='<div class="empty-card">Aucun produit G1 à G7 actif pour le moment.</div>';
+const visibleProducts=products.filter(product=>String(product.category||'GO').toUpperCase()===selectedProductCategory&&product.active!==false);
+if(!visibleProducts.length){
+box.innerHTML='<div class="empty-card">Aucun produit '+escapeHTML(selectedProductCategory)+' disponible pour le moment.</div>';
 return;
 }
-products.forEach((product,index)=>{
+visibleProducts.forEach((product,index)=>{
 const card=document.createElement('div');
 card.className='product-card';
-const level=getVisibleProductName(product.code,index);
-const daily=product.dailyIncome===null||product.dailyIncome===undefined?'Non configuré':money(product.dailyIncome);
+const level=product.level||getVisibleProductName(product.code,index);
+const isCob=String(product.category||'').toUpperCase()==='COB'||product.cobMaturityOnly===true;
+ const daily=product.dailyIncome===null||product.dailyIncome===undefined?'Non configuré':money(product.dailyIncome);
+ const dailyLabel='Revenu quotidien';
 const total=product.totalIncome===null||product.totalIncome===undefined?'Non configuré':money(product.totalIncome);
 const duration=product.durationDays===null||product.durationDays===undefined?'Non configurée':product.durationDays+' jours';
+const limit=product.purchaseLimit===undefined||product.purchaseLimit===null||product.purchaseLimit===''?'—':String(product.purchaseLimit)+' fois';
 card.innerHTML=`
-<img class="product-photo" src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
+<div class="product-card-inner">
+<img class="product-photo" src="${escapeHTML(product.image||getProductPresentation(product.code,index).image)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.onerror=null;this.src=getProductFallbackImage('${escapeHTML(product.code)}',${index})">
 <div class="product-content">
-<span class="product-category-badge">GO • ${escapeHTML(level)}</span>
+<span class="product-category-badge">${escapeHTML(level)}</span>
 <h3 class="product-name">${escapeHTML(product.name)}</h3>
-<div class="product-price">Prix : ${money(product.price)}</div>
 <div class="product-details">
-<div class="product-detail"><span>Revenu journalier</span><strong>${escapeHTML(daily)}</strong></div>
-<div class="product-detail"><span>Revenu total annoncé</span><strong>${escapeHTML(total)}</strong></div>
-<div class="product-detail"><span>Durée du produit</span><strong>${escapeHTML(duration)}</strong></div>
-<div class="product-detail"><span>Référence</span><strong>${escapeHTML(level)}</strong></div>
+<div class="product-detail"><span>Prix</span><strong>${money(product.price)}</strong></div>
+<div class="product-detail"><span>${escapeHTML(dailyLabel)}</span><strong>${escapeHTML(daily)}</strong></div>
+<div class="product-detail"><span>Produit limité</span><strong>${escapeHTML(limit)}</strong></div>
+<div class="product-detail"><span>Période de revenu</span><strong>${escapeHTML(duration)}</strong></div>
+<div class="product-detail"><span>Total des revenus</span><strong>${escapeHTML(total)}</strong></div>
 </div>
-<button class="buy-button" onclick="buyProduct('${escapeHTML(product.code)}')">Commander</button>
-</div>`;
+</div>
+</div>
+<button class="buy-button" onclick="buyProduct('${escapeHTML(product.code)}')">Commander</button>`;
 box.appendChild(card);
 });
 }
@@ -1604,7 +1766,13 @@ async function loadWithdrawalAccounts(){
 withdrawalAccounts=[];
 withdrawalAccountsError=null;
 try{
-const {data,error}=await supabaseClient.rpc('gold_get_withdrawal_accounts');
+if(!currentUser)throw new Error('Session membre absente. Reconnectez-vous.');
+const {data,error}=await supabaseClient
+.from('gold_withdrawal_accounts')
+.select('id,user_id,account_name,account_number,payment_method,created_at')
+.eq('user_id',currentUser.id)
+.order('created_at',{ascending:false})
+.limit(1);
 if(error)throw error;
 withdrawalAccounts=Array.isArray(data)?data:[];
 return withdrawalAccounts;
@@ -1615,54 +1783,18 @@ return [];
 }
 }
 
-/* ESPACE MEMBRE : UN SEUL COMPTE DE RETRAIT EST AUTORISÉ PAR MEMBRE */
-async function renderLinkedWithdrawalAccount(){
+/* ESPACE MEMBRE : COORDONNÉES DE RETRAIT MODIFIABLES À TOUT MOMENT */
+function renderWithdrawalAccountForm(account={}){
 const content=document.getElementById('subContent');
-content.innerHTML='<div class="team-message">Chargement de vos coordonnées...</div>';
-
-await loadWithdrawalAccounts();
-
-if(withdrawalAccountsError){
+const hasAccount=Boolean(account && account.id);
 content.innerHTML=`
-<h3>Lier un numéro de retrait</h3>
-<div class="info-box">Impossible de charger vos coordonnées pour le moment. Veuillez réessayer.</div>
-<button class="secondary-button" onclick="renderLinkedWithdrawalAccount()">Réessayer</button>`;
-return;
-}
-
-const saved=withdrawalAccounts.filter(Boolean);
-
-if(saved.length){
-const savedHTML=saved.map(account=>`
+<h3>${hasAccount?'Modifier mes coordonnées de retrait':'Lier un numéro de retrait'}</h3>
+<div class="info-box">
+${hasAccount
+? 'Votre compte de retrait est enregistré. Vous pouvez modifier le moyen de paiement, le nom du titulaire ou le numéro quand vous le souhaitez. Les nouvelles coordonnées seront utilisées pour vos prochaines demandes de retrait.'
+: 'Enregistrez le moyen de paiement et le numéro sur lesquels vous souhaitez recevoir vos retraits. Vous pourrez modifier ces coordonnées à tout moment depuis cette rubrique.'}
+</div>
 <div class="admin-member-card">
-<p><strong>Moyen de retrait :</strong> ${escapeHTML(account.payment_method||'Non renseigné')}</p>
-<p><strong>Nom du titulaire :</strong> ${escapeHTML(account.account_name||'Non renseigné')}</p>
-<p><strong>Numéro / adresse :</strong> ${escapeHTML(account.account_number||'Non renseigné')}</p>
-<p style="margin-top:8px"><span class="locked-label">Coordonnées verrouillées</span></p>
-</div>`).join('');
-
-content.innerHTML=`
-<h3>Vos coordonnées de retrait</h3>
-<div class="info-box">
-<span class="locked-label">✓ Enregistrement permanent</span><br><br>
-Votre compte de retrait est déjà enregistré. Il est verrouillé et ne peut pas être modifié depuis votre espace personnel.
-<br><br>
-<strong>Pour toute modification du numéro ou du moyen de retrait, contactez uniquement le service technique GOLD'S.</strong>
-</div>
-${savedHTML}
-<a class="support-link" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener">✈ Contacter le service technique GOLD'S</a>`;
-return;
-}
-
-content.innerHTML=`
-<h3>Lier un numéro de retrait</h3>
-<div class="info-box">
-Aucun compte de retrait n'est encore enregistré.
-<br><br>
-Vérifiez attentivement le moyen de retrait, le nom du titulaire et le numéro ou l'adresse avant de confirmer. L'enregistrement est permanent.
-<br><br>
-<strong>Pour toute modification après l'enregistrement, contactez uniquement le service technique GOLD'S.</strong>
-</div>
 <div class="field">
 <label>Choisir le moyen de retrait</label>
 <select id="linkedPaymentMethod">
@@ -1677,93 +1809,76 @@ Vérifiez attentivement le moyen de retrait, le nom du titulaire et le numéro o
 </div>
 <div class="field">
 <label>Nom du titulaire / propriétaire</label>
-<input id="linkedAccountName" type="text" maxlength="100" placeholder="Nom et prénom du titulaire">
+<input id="linkedAccountName" type="text" maxlength="100" placeholder="Nom et prénom du titulaire" value="${escapeHTML(account.account_name||'')}">
 </div>
 <div class="field">
 <label>Numéro de retrait ou adresse du portefeuille</label>
-<input id="linkedAccountNumber" type="text" maxlength="160" placeholder="Numéro mobile ou adresse crypto">
+<input id="linkedAccountNumber" type="text" maxlength="160" placeholder="Numéro mobile ou adresse crypto" value="${escapeHTML(account.account_number||'')}">
 </div>
-<button class="main-button" onclick="saveLinkedWithdrawalAccount()">Enregistrer définitivement</button>
-<p id="linkedAccountMessage" class="auth-message"></p>`;
+<button class="main-button" onclick="saveLinkedWithdrawalAccount()">${hasAccount?'Enregistrer les modifications':'Enregistrer mes coordonnées'}</button>
+<button class="secondary-button" style="margin-top:8px" onclick="openMenu('withdraw')">Retour au retrait</button>
+<p id="linkedAccountMessage" class="auth-message"></p>
+</div>`;
+const method=document.getElementById('linkedPaymentMethod');
+if(method && account.payment_method)method.value=account.payment_method;
 }
 
-/* ENREGISTREMENT SANS AFFICHER L'ANCIEN MESSAGE D'ERREUR */
+async function renderLinkedWithdrawalAccount(){
+const content=document.getElementById('subContent');
+content.innerHTML='<div class="team-message">Chargement de vos coordonnées...</div>';
+await loadWithdrawalAccounts();
+if(withdrawalAccountsError){
+content.innerHTML=`<h3>Mes coordonnées de retrait</h3><div class="info-box">Impossible de charger vos coordonnées pour le moment. Veuillez réessayer.</div><button class="secondary-button" onclick="renderLinkedWithdrawalAccount()">Réessayer</button>`;
+return;
+}
+renderWithdrawalAccountForm(withdrawalAccounts[0]||{});
+}
+
 async function saveLinkedWithdrawalAccount(){
 const method=document.getElementById('linkedPaymentMethod')?.value;
 const name=document.getElementById('linkedAccountName')?.value.trim();
 const account=document.getElementById('linkedAccountNumber')?.value.trim();
 const message=document.getElementById('linkedAccountMessage');
-
 if(!message)return;
-
 if(!method||!name||!account){
 message.textContent='Choisissez un moyen de retrait et remplissez le nom ainsi que le numéro ou l’adresse.';
 message.className='auth-message error';
 return;
 }
-
 if(name.length<2||account.length<5){
 message.textContent='Vérifiez le nom et le numéro ou l’adresse saisis.';
 message.className='auth-message error';
 return;
 }
-
-/* Vérification préalable : si un compte existe déjà, aucun remplacement n'est tenté. */
-message.textContent='Vérification de votre compte...';
-message.className='auth-message';
-
-await loadWithdrawalAccounts();
-
-if(withdrawalAccountsError){
-message.textContent='Impossible de vérifier votre compte pour le moment. Réessayez ultérieurement.';
+if(!currentUser){
+message.textContent='Votre session a expiré. Reconnectez-vous.';
 message.className='auth-message error';
 return;
 }
-
-if(withdrawalAccounts.length){
-await renderLinkedWithdrawalAccount();
-alert('Votre compte de retrait est déjà enregistré. Pour toute modification, contactez uniquement le service technique GOLD\'S.');
-return;
-}
-
-message.textContent='Enregistrement sécurisé en cours...';
+message.textContent='Enregistrement sécurisé de vos coordonnées...';
 message.className='auth-message';
-
 try{
-const {data,error}=await supabaseClient.rpc('gold_save_withdrawal_account',{
+const {data,error}=await supabaseClient.rpc('gold_update_withdrawal_account',{
 p_payment_method:method,
 p_account_name:name,
 p_account_number:account
 });
-
 if(error)throw error;
-
-/* On recharge les données pour vérifier ce qui est réellement enregistré. */
 await loadWithdrawalAccounts();
-
-if(withdrawalAccountsError){
-message.textContent='Votre demande a été transmise. Vérifiez vos coordonnées en actualisant cette rubrique.';
-message.className='auth-message';
-return;
-}
-
+if(withdrawalAccountsError)throw withdrawalAccountsError;
 const saved=withdrawalAccounts.find(item=>
 String(item.payment_method||'')===method&&
 String(item.account_name||'').trim()===name&&
 String(item.account_number||'').trim()===account
 );
-
-if(saved){
-await renderLinkedWithdrawalAccount();
-alert('Vos coordonnées de retrait ont été enregistrées définitivement.');
-}else{
-await renderLinkedWithdrawalAccount();
-alert('Un compte de retrait était déjà enregistré. Pour toute modification, contactez uniquement le service technique GOLD\'S.');
-}
-
+if(!saved)throw new Error('Supabase n’a pas confirmé les coordonnées enregistrées. Actualisez puis vérifiez votre compte.');
+await loadWithdrawalAccounts();
+renderWithdrawalAccountForm(saved);
+const newMessage=document.getElementById('linkedAccountMessage');
+if(newMessage){newMessage.textContent='Vos coordonnées de retrait ont été enregistrées. Vous pourrez les modifier à nouveau quand vous le souhaitez.';newMessage.className='auth-message success';}
 }catch(error){
-console.error('Enregistrement du compte de retrait :',error);
-message.textContent='Enregistrement temporairement impossible. Veuillez réessayer ou contacter le service technique GOLD\'S.';
+console.error('Enregistrement des coordonnées de retrait :',error);
+message.textContent='Enregistrement impossible : '+(error.message||'Erreur Supabase')+'. Vérifiez que le script SQL de modification a été exécuté dans Supabase.';
 message.className='auth-message error';
 }
 }
@@ -1773,8 +1888,12 @@ async function renderWithdraw(){
 const content=document.getElementById('subContent');
 
 content.innerHTML=`
-<h3>Demande de retrait</h3>
-<p style="margin:8px 0">Solde disponible : <strong id="withdrawBalance">Chargement...</strong></p>
+<h3>Retrait</h3>
+<div class="info-box" style="text-align:center">
+<strong style="font-size:18px">GOLD'S</strong><br>
+<strong>Retrait</strong>
+</div>
+<p style="margin:8px 0">Solde du compte : <strong id="withdrawBalance">Chargement...</strong></p>
 <div class="field">
 <label>Mode de retrait enregistré</label>
 <select id="withdrawMethod" onchange="onWithdrawMethodChange()">
@@ -1783,14 +1902,22 @@ content.innerHTML=`
 </div>
 <div id="withdrawAccountArea"><div class="info-box">Chargement de vos coordonnées de retrait...</div></div>
 <div class="field">
-<label>Montant à retirer (FC)</label>
-<input id="withdrawAmount" type="number" min="5000" step="1" placeholder="Montant en FC">
+<label>Entrez le montant CDF :</label>
+<input id="withdrawAmount" type="number" min="3000" max="2500000" step="1" placeholder="Montant en CDF">
+<p class="amount-note">Frais Sigle : 7%</p>
+</div>
+<div class="info-box">
+<strong>Règles de retrait</strong><br>
+1. Temps de retrait : Illimité<br>
+2. Montant de retrait : Le retrait minimum est de 3 000 CDF, le retrait maximum est de 2 500 000 CDF.<br>
+3. Des frais de 7% seront facturés sur chaque retrait, taxes incluses.<br>
+4. Délai de retrait : Chaque retrait sera crédité dans les 48 heures.
 </div>
 <div class="field">
 <label>Mot de passe de connexion (6 chiffres)</label>
 <input id="withdrawPassword" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="Confirmez votre identité">
 </div>
-<button class="main-button" onclick="submitWithdrawal()">Confirmer et envoyer la demande</button>
+<button class="main-button" onclick="submitWithdrawal()">Retrait</button>
 <p id="withdrawMessage" class="auth-message"></p>`;
 
 await loadWithdrawalAccounts();
@@ -1809,8 +1936,7 @@ area.innerHTML=`
 <div class="info-box">
 Vous devez d'abord enregistrer un compte de retrait dans la rubrique « Moi » puis « Lier un numéro de retrait ».
 <br><br>
-Après l'enregistrement, le moyen de retrait et les coordonnées seront verrouillés.
-Pour toute modification, contactez uniquement le service technique GOLD'S.
+Vous pourrez modifier ces coordonnées à tout moment dans « Moi » puis « Lier un numéro de retrait ».
 </div>
 <button class="secondary-button" onclick="openMenu('wallet')">Enregistrer mes coordonnées de retrait</button>`;
 }else{
@@ -1843,20 +1969,20 @@ const account=withdrawalAccounts.find(a=>a.payment_method===method);
 if(account){
 area.innerHTML=`
 <div class="info-box">
-<span class="locked-label">✓ Coordonnées enregistrées et verrouillées</span>
+<span class="locked-label">✓ Coordonnées enregistrées</span>
 <br><br>
 <strong>${escapeHTML(method)}</strong>
 <br>Nom du titulaire : <strong>${escapeHTML(account.account_name||'Non renseigné')}</strong>
 <br>Numéro / adresse : <strong>${escapeHTML(account.account_number||'Non renseigné')}</strong>
 <br><br>
-Pour toute modification du numéro ou du moyen de retrait, contactez uniquement le service technique GOLD'S.
+Pour modifier ces coordonnées, ouvrez « Moi » puis « Lier un numéro de retrait ».
 </div>`;
 }else{
 area.innerHTML=`
 <div class="info-box">
 Le moyen sélectionné ne correspond pas à votre compte de retrait enregistré.
 <br><br>
-Pour toute modification du numéro ou du moyen de retrait, contactez uniquement le service technique GOLD'S.
+Pour modifier ces coordonnées, ouvrez « Moi » puis « Lier un numéro de retrait ».
 </div>`;
 }
 }
@@ -1881,8 +2007,8 @@ msg.className='auth-message error';
 return;
 }
 
-if(!Number.isSafeInteger(amount)||amount<5000){
-msg.textContent='Le retrait minimum est de 5 000 FC.';
+if(!Number.isSafeInteger(amount)||amount<3000||amount>2500000){
+msg.textContent='Le montant doit être compris entre 3 000 CDF et 2 500 000 CDF.';
 msg.className='auth-message error';
 return;
 }
@@ -1927,12 +2053,14 @@ msg.className='auth-message error';
 }
 
 function renderSupport(){
-// La rubrique Service client utilise uniquement le chat automatique intégré.
 const content=document.getElementById('subContent');
 content.innerHTML=`
 <h3>Assistance GOLD'S</h3>
-<p style="margin:8px 0;color:#666">Posez votre question dans le chat intégré. Les réponses courantes sont automatiques et les autres messages sont transmis à l'administration.</p>
-<button class="main-button" onclick="navigate('servicePage',document.querySelectorAll('.nav-item')[2]);loadChat()">Ouvrir le chat client</button>`;
+<p style="margin:8px 0;color:#666">Retrouvez le contact officiel de notre service technique.</p>
+<a class="support-link" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener">✈ Contacter le service technique GOLD'S</a>
+<a class="support-link" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener">✈ Communauté Telegram GOLD'S</a>
+<p class="amount-note">Pour modifier ces coordonnées, ouvrez « Moi » puis « Lier un numéro de retrait ».</p>
+<button class="main-button" onclick="navigate('servicePage',document.querySelectorAll('.nav-item')[2]);loadChat()">Ouvrir le chat direct</button>`;
 }
 
 function renderLottery(){
@@ -1949,16 +2077,40 @@ content.innerHTML=`
 
 async function spinFortuneWheel(){
 const result=document.getElementById('wheelResult');
-result.textContent='Vérification du tirage...';
+const wheel=document.getElementById('fortuneWheel');
+const button=document.querySelector('.wheel-area .main-button');
+if(!currentUser){
+result.textContent='Connectez-vous pour participer.';
+result.className='auth-message error';
+return;
+}
+if(button)button.disabled=true;
+if(wheel){
+wheel.classList.remove('spinning');
+void wheel.offsetWidth;
+wheel.classList.add('spinning');
+}
+result.textContent='Supabase vérifie votre éligibilité et effectue le tirage sécurisé...';
 result.className='auth-message';
 try{
 const {data,error}=await supabaseClient.rpc('gold_spin_wheel');
 if(error)throw error;
-result.textContent='Résultat : '+String(data?.message||data?.reward||data||'Tirage enregistré.');
+if(wheel){
+wheel.classList.remove('spinning');
+wheel.style.transition='transform .8s ease-out';
+wheel.style.transform='rotate(1800deg)';
+}
+const message=(data&&typeof data==='object')
+?(data.message||data.reward||JSON.stringify(data))
+:String(data??'Tirage enregistré.');
+result.textContent='Résultat Supabase : '+message;
 result.className='auth-message success';
 }catch(error){
-result.textContent='La roue doit être reliée à une fonction SQL de tirage sécurisée : '+error.message;
+if(wheel)wheel.classList.remove('spinning');
+result.textContent='Tirage impossible : '+error.message;
 result.className='auth-message error';
+}finally{
+if(button)button.disabled=false;
 }
 }
 
@@ -2167,90 +2319,106 @@ content.innerHTML=`
 await loadMyActiveProducts();
 }
 
+function kinshasaDateParts(value){
+const date=value?new Date(value):new Date();
+if(Number.isNaN(date.getTime()))return null;
+const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Lubumbashi',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
+const out={};parts.forEach(p=>{if(p.type!=='literal')out[p.type]=p.value;});
+return {year:Number(out.year),month:Number(out.month),day:Number(out.day)};
+}
+function kinshasaDateKey(value){
+const p=kinshasaDateParts(value);return p?Date.UTC(p.year,p.month-1,p.day):null;
+}
+function addDaysToKinshasaDate(value,days){
+const key=kinshasaDateKey(value);if(key===null)return null;
+const d=new Date(key+Number(days)*86400000);
+return d.toISOString().slice(0,10);
+}
+function kinshasaTodayKey(){return kinshasaDateKey(new Date());}
 function calculateProductEndDate(startValue,durationDays){
 if(!startValue||durationDays===null||durationDays===undefined)return null;
-const start=new Date(startValue);
-if(Number.isNaN(start.getTime()))return null;
-const days=Number(durationDays);
-if(!Number.isFinite(days)||days<=0)return null;
-start.setDate(start.getDate()+days);
-return start.toISOString();
+return addDaysToKinshasaDate(startValue,Number(durationDays));
+}
+function formatKinshasaDate(value){
+if(!value)return '—';
+const dateOnly=String(value).slice(0,10);
+const parts=dateOnly.split('-').map(Number);
+if(parts.length!==3||parts.some(Number.isNaN))return formatFinanceDate(value);
+return new Intl.DateTimeFormat('fr-FR',{timeZone:'Africa/Lubumbashi',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(Date.UTC(parts[0],parts[1]-1,parts[2],12)));
 }
 
 async function loadMyActiveProducts(){
 const box=document.getElementById('activeProductsList');
 if(!box||!currentUser)return;
 box.innerHTML='<div class="team-message">Chargement de vos produits actifs...</div>';
-
 try{
 const {data:purchases,error:purchasesError}=await supabaseClient
 .from('aigolci_purchases')
 .select('id,user_id,product_id,status,purchased_at,activated_at,completed_at,created_at,price_paid_cdf')
 .eq('user_id',currentUser.id)
 .order('purchased_at',{ascending:false});
-
 if(purchasesError)throw new Error('Lecture des achats : '+purchasesError.message);
-
-const activePurchases=(purchases||[]).filter(item=>normalizedStatus(item.status)==='active');
-
-if(!activePurchases.length){
-box.innerHTML='<div class="empty-card">Vous n’avez aucun produit actif pour le moment.<br>Les produits achetés et encore actifs apparaîtront ici.</div>';
-return;
-}
-
-const productIds=[...new Set(activePurchases.map(item=>item.product_id).filter(id=>id!==null&&id!==undefined))];
+const rows=(purchases||[]).filter(item=>['active','completed'].includes(normalizedStatus(item.status)));
+if(!rows.length){box.innerHTML='<div class="empty-card">Vous n’avez aucun produit actif pour le moment.<br>Vos produits achetés apparaîtront ici après activation.</div>';return;}
+const ids=[...new Set(rows.map(x=>x.product_id).filter(x=>x!==null&&x!==undefined))];
 let catalog=[];
-
-if(productIds.length){
-const {data:catalogData,error:catalogError}=await supabaseClient
-.from('aigolci_products')
-.select('id,product_code,product_name,category,price_cdf,daily_income_cdf,duration_days,advertised_total_cdf,is_active')
-.in('id',productIds);
-if(catalogError)throw new Error('Lecture du catalogue : '+catalogError.message);
-catalog=catalogData||[];
+if(ids.length){
+const {data,error}=await supabaseClient.from('aigolci_products')
+.select('id,product_code,product_name,category,price_cdf,daily_income_cdf,duration_days,advertised_total_cdf,purchase_limit,image_url,cob_maturity_only')
+.in('id',ids);
+if(error)throw new Error('Lecture du catalogue : '+error.message);
+catalog=data||[];
 }
-
-const catalogById={};
-catalog.forEach(product=>{catalogById[String(product.id)]=product;});
-
-const displayRows=activePurchases.map((purchase,index)=>{
-const product=catalogById[String(purchase.product_id)]||{};
-const code=product.product_code||'';
+const byId={};catalog.forEach(p=>byId[String(p.id)]=p);
+const today=kinshasaTodayKey();
+const displayRows=rows.map((purchase,index)=>{
+const product=byId[String(purchase.product_id)]||{};
+const code=String(product.product_code||'');
 const level=code?getVisibleProductName(code,index):'Produit';
 const presentation=code?getProductPresentation(code,index):productPresentation[index%productPresentation.length];
-const name=product.product_name||presentation.name||'Produit acheté';
-const purchasePrice=purchase.price_paid_cdf!==null&&purchase.price_paid_cdf!==undefined?Number(purchase.price_paid_cdf):Number(product.price_cdf||0);
 const start=purchase.activated_at||purchase.purchased_at||purchase.created_at;
-const end=purchase.completed_at||calculateProductEndDate(start,product.duration_days);
-
-return {
-purchaseId:purchase.id,code,level,name,image:presentation.image,price:purchasePrice,
-daily:product.daily_income_cdf,total:product.advertised_total_cdf,
-duration:product.duration_days,start,end,status:purchase.status
-};
+const duration=Math.max(0,Number(product.duration_days||0));
+const expiry=calculateProductEndDate(start,duration);
+const startKey=kinshasaDateKey(start);
+const expiryKey=expiry?Date.parse(expiry+'T00:00:00Z'):null;
+const elapsed=startKey===null||today===null?0:Math.max(0,Math.floor((today-startKey)/86400000));
+const progress=duration?Math.max(0,Math.min(duration,elapsed)):0;
+const remaining=duration?Math.max(0,duration-progress):0;
+const completed=normalizedStatus(purchase.status)==='completed'||(expiryKey!==null&&today>=expiryKey);
+const isCob=String(product.category||'').toUpperCase()==='COB'||product.cob_maturity_only===true||code.toUpperCase().startsWith('COB');
+const total=Number(product.advertised_total_cdf||0);
+return {purchaseId:purchase.id,code,level,name:product.product_name||presentation.name||'Produit acheté',image:product.image_url||presentation.image,
+price:purchase.price_paid_cdf!==null&&purchase.price_paid_cdf!==undefined?Number(purchase.price_paid_cdf):Number(product.price_cdf||0),
+ daily:Number(product.daily_income_cdf||0),total,duration,limit:product.purchase_limit,start,expiry,status:purchase.status,isCob,progress,remaining,completed};
 });
-
-box.innerHTML=displayRows.map(item=>`
-<div class="product-card">
-<img class="product-photo" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
+box.innerHTML=displayRows.map(item=>{
+const daysLabel=item.duration?`Jour ${Math.min(item.progress,item.duration)}/${item.duration} — reste ${item.remaining} jour${item.remaining>1?'s':''}`:'Durée non renseignée';
+const gainText=item.isCob?(item.completed?money(item.total):'000 FC'):money(0);
+return `<div class="product-card active-product-card">
+<div class="product-card-inner">
+<img class="product-photo" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy" onerror="this.style.display='none'">
 <div class="product-content">
-<span class="product-category-badge">ACTIF • ${escapeHTML(item.level)}</span>
+<span class="product-category-badge">${item.completed?'TERMINÉ':'ACTIF'} • ${escapeHTML(item.level)}</span>
 <h3 class="product-name">${escapeHTML(item.name)}</h3>
 <div class="product-price">Prix d'achat : ${money(item.price)}</div>
-<div class="product-details">
-${item.daily!==null&&item.daily!==undefined?`<div class="product-detail"><span>Revenu journalier annoncé</span><strong>${money(item.daily)}</strong></div>`:''}
-${item.total!==null&&item.total!==undefined?`<div class="product-detail"><span>Revenu total annoncé</span><strong>${money(item.total)}</strong></div>`:''}
-${item.duration!==null&&item.duration!==undefined?`<div class="product-detail"><span>Durée</span><strong>${escapeHTML(item.duration)} jours</strong></div>`:''}
-${item.start?`<div class="product-detail"><span>Date d'achat / activation</span><strong>${escapeHTML(formatFinanceDate(item.start))}</strong></div>`:''}
-${item.end?`<div class="product-detail"><span>Fin prévue</span><strong>${escapeHTML(formatFinanceDate(item.end))}</strong></div>`:''}
+</div></div>
+<div class="product-details" style="margin-top:12px">
+<div class="product-detail"><span>Revenu quotidien${item.isCob?' (référence)':''}</span><strong>${money(item.daily)}</strong></div>
+<div class="product-detail"><span>Limite d'achat</span><strong>${item.limit===null||item.limit===undefined?'—':escapeHTML(item.limit)+' fois'}</strong></div>
+<div class="product-detail"><span>Période</span><strong>${item.duration?escapeHTML(item.duration)+' jours':'—'}</strong></div>
+<div class="product-detail"><span>Total annoncé</span><strong>${money(item.total)}</strong></div>
+<div class="product-detail"><span>Date d'achat / activation</span><strong>${escapeHTML(formatFinanceDate(item.start))}</strong></div>
+<div class="product-detail"><span>Date d'expiration</span><strong>${escapeHTML(formatKinshasaDate(item.expiry))}</strong></div>
+${item.isCob?`<div class="product-detail"><span>Gains cumulés</span><strong>${gainText}</strong></div>`:''}
+<div class="product-detail"><span>Progression</span><strong>${escapeHTML(daysLabel)}</strong></div>
 </div>
-<div style="margin-top:12px"><span class="finance-status good">Produit actif</span></div>
-</div>
-</div>`).join('');
-
+${item.duration?`<div class="active-product-progress"><span style="width:${Math.min(100,(item.progress/item.duration)*100)}%"></span></div>`:''}
+<div class="active-product-status">${item.isCob?(item.completed?'Maturité atteinte':'Paiement global à la maturité'):(item.completed?'Période terminée':'Produit actif')}</div>
+</div>`;
+}).join('');
 }catch(error){
 console.error('Produits actifs :',error);
-box.innerHTML='<div class="team-message">Impossible de charger vos produits actifs : '+escapeHTML(error.message)+'. Vérifiez les autorisations de lecture de vos achats et du catalogue Supabase.</div>';
+box.innerHTML='<div class="team-message">Impossible de charger vos produits actifs : '+escapeHTML(error.message)+'. Vérifiez les autorisations Supabase.</div>';
 }
 }
 
@@ -2311,81 +2479,62 @@ message.className='auth-message error';
 }
 }
 
-let selectedSupportUserId=null;
-let supportFaqCache=[];
-
-function appendChatNotice(message){
-const box=document.getElementById('chatMessages');
-const bubble=document.createElement('div');bubble.className='faq-answer';bubble.textContent=message;box.appendChild(bubble);box.scrollTop=box.scrollHeight;
-}
-
-async function loadSupportFaq(){
-if(supportFaqCache.length)return supportFaqCache;
-const {data,error}=await supabaseClient.from('gold_support_faq').select('category,question,answer').eq('is_active',true).order('position',{ascending:true});
-if(error)throw error;
-supportFaqCache=data||[];return supportFaqCache;
-}
-
-async function useQuickMessage(category){
-try{
-const faq=await loadSupportFaq();
-const item=faq.find(x=>String(x.category).toLowerCase()===category.toLowerCase());
-if(item){appendChatNotice(item.answer);return;}
-const input=document.getElementById('chatInput');input.value=category;input.focus();
-}catch(error){appendChatNotice('Le service automatique est momentanément indisponible. Vous pouvez écrire directement à notre équipe.');}
+function useQuickMessage(message){
+document.getElementById('chatInput').value=message;
 }
 
 async function loadChat(){
-const box=document.getElementById('chatMessages');if(!box||!currentUser)return;
+const box=document.getElementById('chatMessages');
+if(!box||!currentUser)return;
 box.innerHTML='<div class="team-message">Chargement des messages...</div>';
+
 try{
-const {data,error}=await supabaseClient.from('aigolci_chat_messages').select('id,user_id,message,sender_role,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:true});
-if(error)throw error;box.innerHTML='';
-if(!data?.length){box.innerHTML='<div class="team-message">Bonjour ! Choisissez un sujet ci-dessus ou écrivez votre question.</div>';return;}
-data.forEach(message=>{const bubble=document.createElement('div');bubble.className='chat-bubble '+(message.sender_role==='admin'?'theirs':'mine');bubble.textContent=message.message;const time=document.createElement('div');time.className='chat-time';time.textContent=new Date(message.created_at).toLocaleString('fr-FR');bubble.appendChild(time);box.appendChild(bubble);});box.scrollTop=box.scrollHeight;
-}catch(error){box.innerHTML='<div class="team-message">Impossible de charger le chat : '+escapeHTML(error.message)+'</div>';}
+const {data,error}=await supabaseClient.from('aigolci_chat_messages')
+.select('id,user_id,message,sender_role,created_at')
+.eq('user_id',currentUser.id)
+.order('created_at',{ascending:true});
+
+if(error)throw error;
+box.innerHTML='';
+
+if(!data?.length){
+box.innerHTML='<div class="team-message">Bonjour ! Écrivez votre message pour contacter notre équipe.</div>';
+return;
+}
+
+data.forEach(message=>{
+const bubble=document.createElement('div');
+bubble.className='chat-bubble '+(message.sender_role==='admin'?'theirs':'mine');
+bubble.textContent=message.message;
+const time=document.createElement('div');
+time.className='chat-time';
+time.textContent=new Date(message.created_at).toLocaleString('fr-FR');
+bubble.appendChild(time);
+box.appendChild(bubble);
+});
+
+box.scrollTop=box.scrollHeight;
+
+}catch(error){
+box.innerHTML='<div class="team-message">Le chat doit être configuré dans Supabase avant son utilisation.</div>';
+}
 }
 
 async function sendChatMessage(){
-const input=document.getElementById('chatInput');const message=input.value.trim();if(!message||!currentUser)return;
-try{
-const faq=await loadSupportFaq();
-const normalized=message.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const match=faq.find(item=>{const q=String(item.question||'').toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'');const words=q.split(/[^a-z0-9]+/).filter(w=>w.length>3);return words.some(w=>normalized.includes(w));});
-if(match){appendChatNotice(match.answer);input.value='';return;}
-const {error}=await supabaseClient.from('aigolci_chat_messages').insert({user_id:currentUser.id,message,sender_role:'member'});
-if(error)throw error;input.value='';await loadChat();
-}catch(error){alert('Envoi impossible : '+error.message);}
-}
+const input=document.getElementById('chatInput');
+const message=input.value.trim();
+if(!message||!currentUser)return;
 
-function supportMemberInfo(userId){return (adminData.members||[]).find(m=>String(m.member_id||m.id)===String(userId))||{};}
-
-async function loadAdminSupport(){
-const list=document.getElementById('adminSupportThreads');if(!list)return;
-if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin'){list.textContent='Accès réservé à l’administration.';return;}
-list.innerHTML='<div class="team-message">Chargement des conversations...</div>';
 try{
-if(!adminData.members?.length)await loadAdminMembers();
-const {data,error}=await supabaseClient.from('aigolci_chat_messages').select('id,user_id,message,sender_role,created_at,is_read').order('created_at',{ascending:false}).limit(500);
-if(error)throw error;
-const latest=new Map();(data||[]).forEach(m=>{if(!latest.has(m.user_id))latest.set(m.user_id,m);});
-if(!latest.size){list.innerHTML='<div class="team-message">Aucun message reçu pour le moment.</div>';return;}
-list.innerHTML='';[...latest.entries()].sort((a,b)=>new Date(b[1].created_at)-new Date(a[1].created_at)).forEach(([uid,m])=>{
-const member=supportMemberInfo(uid);const name=member.full_name||member.phone||('Membre '+uid.slice(0,8));
-const button=document.createElement('button');button.className='admin-support-thread';const title=document.createElement('strong');title.textContent=name+(member.phone?' • '+member.phone:'');const preview=document.createElement('small');preview.textContent=(m.sender_role==='admin'?'Vous : ':'Membre : ')+m.message+' — '+new Date(m.created_at).toLocaleString('fr-FR');button.append(title,preview);button.onclick=()=>loadAdminSupportConversation(uid,name,member.phone||'');list.appendChild(button);
+const {error}=await supabaseClient.from('aigolci_chat_messages').insert({
+user_id:currentUser.id,message,sender_role:'member'
 });
-}catch(error){list.innerHTML='<div class="team-message">Erreur : '+escapeHTML(error.message)+'</div>';}
+if(error)throw error;
+input.value='';
+await loadChat();
+}catch(error){
+alert('Envoi impossible : '+error.message);
 }
-
-async function loadAdminSupportConversation(userId,name,phone){
-selectedSupportUserId=userId;document.getElementById('adminSupportMemberTitle').textContent=name+(phone?' • '+phone:'');
-const box=document.getElementById('adminSupportMessages');box.innerHTML='<div class="team-message">Chargement...</div>';
-try{const {data,error}=await supabaseClient.from('aigolci_chat_messages').select('id,message,sender_role,created_at').eq('user_id',userId).order('created_at',{ascending:true});if(error)throw error;box.innerHTML='';(data||[]).forEach(m=>{const b=document.createElement('div');b.className='chat-bubble '+(m.sender_role==='admin'?'mine':'theirs');b.textContent=m.message;const t=document.createElement('div');t.className='chat-time';t.textContent=new Date(m.created_at).toLocaleString('fr-FR');b.appendChild(t);box.appendChild(b);});if(!data?.length)box.textContent='Aucun message.';box.scrollTop=box.scrollHeight;}catch(error){box.textContent='Erreur : '+error.message;}
-}
-
-async function adminSendSupportReply(){
-const input=document.getElementById('adminSupportReply');const status=document.getElementById('adminSupportStatus');const message=input.value.trim();if(!selectedSupportUserId){status.textContent='Sélectionnez d’abord une conversation.';return;}if(!message)return;
-try{const {error}=await supabaseClient.from('aigolci_chat_messages').insert({user_id:selectedSupportUserId,message,sender_role:'admin'});if(error)throw error;input.value='';status.textContent='Réponse envoyée.';status.className='auth-message success';await loadAdminSupportConversation(selectedSupportUserId,document.getElementById('adminSupportMemberTitle').textContent,'');await loadAdminSupport();}catch(error){status.textContent='Envoi impossible : '+error.message;status.className='auth-message error';}
 }
 
 function applyPublicSettings(){
@@ -2500,7 +2649,6 @@ if(id==='adminProducts')loadAdminProducts();
 if(id==='adminTransactions')loadAdminTransactions();
 if(id==='adminMembers')loadAdminMembers();
 if(id==='adminSettings')fillAdminSettings();
-if(id==='adminSupport')loadAdminSupport();
 }
 
 async function loadAdminDashboard(){
@@ -2545,13 +2693,10 @@ const {data,error}=await supabaseClient.rpc('aigolci_admin_members');
 if(error)throw error;
 adminData.members=Array.isArray(data)?data:[];
 try{
-const {data:photoRows,error:photoError}=await supabaseClient.rpc('gold_admin_member_avatar_paths');
-if(photoError)throw photoError;
+const {data:photoRows,error:photoError}=await supabaseClient.rpc('gold_admin_member_avatar_paths');if(photoError)throw photoError;
 const photoMap=new Map((photoRows||[]).map(row=>[String(row.member_id),row.avatar_path]));
 adminData.members=adminData.members.map(member=>({...member,avatar_path:photoMap.get(String(member.member_id||member.id||''))||null}));
-}catch(photoError){
-console.warn('Photos des membres non chargées :',photoError.message);
-}
+}catch(photoError){console.warn('Photos des membres non chargées :',photoError.message);}
 renderAdminMembers();
 await loadAdminMemberPhotos();
 
@@ -2561,19 +2706,12 @@ box.innerHTML='<div class="team-message">Impossible de charger les membres : '+e
 }
 
 async function loadAdminMemberPhotos(){
-const members=(adminData.members||[]).filter(member=>member.avatar_path);
-if(!members.length)return;
+const members=(adminData.members||[]).filter(member=>member.avatar_path);if(!members.length)return;
 try{
 const paths=[...new Set(members.map(member=>member.avatar_path))];
-const {data,error}=await supabaseClient.storage.from('profile-photos').createSignedUrls(paths,3600);
-if(error)throw error;
+const {data,error}=await supabaseClient.storage.from('profile-photos').createSignedUrls(paths,3600);if(error)throw error;
 const urlMap=new Map((data||[]).map(item=>[item.path,item.signedUrl]));
-members.forEach(member=>{
-const id=String(member.member_id||member.id||'');
-const img=document.getElementById('adminMemberPhoto-'+id);
-const url=urlMap.get(member.avatar_path);
-if(img&&url)img.src=url;
-});
+members.forEach(member=>{const id=String(member.member_id||member.id||'');const img=document.getElementById('adminMemberPhoto-'+id);const url=urlMap.get(member.avatar_path);if(img&&url)img.src=url;});
 }catch(error){console.warn('Impossible de générer les aperçus des photos :',error.message);}
 }
 
@@ -2602,7 +2740,7 @@ const memberId=String(member.member_id||member.id||'');
 
 return `
 <div class="admin-member-card">
-${member.avatar_path?`<img id="adminMemberPhoto-${escapeHTML(memberId)}" class="admin-member-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23eee9dc'/%3E%3Ccircle cx='32' cy='23' r='11' fill='%23101D35'/%3E%3Cpath d='M10 60c2-14 10-21 22-21s20 7 22 21' fill='%23101D35'/%3E%3C/svg%3E" alt="Photo de ${escapeHTML(member.full_name||'membre')}">`:`<div class="admin-member-photo-empty" aria-label="Aucune photo">👤</div>`}
+${member.avatar_path?`<img id="adminMemberPhoto-${escapeHTML(memberId)}" class="admin-member-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23eee9dc'/%3E%3Ccircle cx='32' cy='23' r='11' fill='%23101D35'/%3E%3Cpath d='M10 60c2-14 10-21 22-21s20 7 22 21' fill='%23101D35'/%3E%3C/svg%3E" alt="Photo du membre">`:`<div class="admin-member-photo-empty" aria-label="Aucune photo">👤</div>`}
 <h4>${escapeHTML(member.full_name||'Membre')} <span class="status-badge ${blocked?'bad':'good'}">${blocked?'Bloqué':'Actif'}</span></h4>
 <p><b>Téléphone :</b> ${escapeHTML(member.phone||'Non renseigné')}</p>
 <p><b>Code membre :</b> ${escapeHTML(member.member_code||'Non renseigné')}</p>
@@ -2927,35 +3065,39 @@ alert('Traitement impossible : '+error.message+'. Vérifiez la fonction SQL séc
 
 async function loadAdminProducts(){
 const box=document.getElementById('adminProductsTable');
-box.innerHTML='<tr><td colspan="8">Chargement...</td></tr>';
+box.innerHTML='<tr><td colspan="9">Chargement...</td></tr>';
 
 try{
 const {data,error}=await supabaseClient.from('aigolci_products').select('*').order('id',{ascending:true});
 if(error)throw error;
-
 adminData.products=data||[];
 
 box.innerHTML=adminData.products.map((product,index)=>{
-const code=getVisibleProductName(product.product_code,index);
-const presentation=getProductPresentation(product.product_code,index);
+const code=String(product.product_code||'');
+const category=normalizeProductCategory(product,code);
+const presentation=getProductPresentation(code,index);
+const visibleName=product.product_name||product.name||presentation.name;
+const visibleCode=getVisibleProductName(code,index);
 const daily=product.daily_income_cdf===undefined||product.daily_income_cdf===null?'Non configuré':money(product.daily_income_cdf);
 const total=product.advertised_total_cdf===undefined||product.advertised_total_cdf===null?'Non configuré':money(product.advertised_total_cdf);
 const duration=product.duration_days===undefined||product.duration_days===null?'Non configurée':product.duration_days+' jours';
+const limit=product.purchase_limit===undefined||product.purchase_limit===null?'—':String(product.purchase_limit)+' fois';
 
 return `<tr>
-<td><strong>${escapeHTML(code)}</strong></td>
-<td>${escapeHTML(presentation.name)}</td>
-<td>GO</td>
+<td><strong>${escapeHTML(visibleCode)}</strong></td>
+<td>${escapeHTML(visibleName)}</td>
+<td>${escapeHTML(category)}</td>
 <td>${money(product.price_cdf)}</td>
 <td>${escapeHTML(daily)}</td>
 <td>${escapeHTML(total)}</td>
 <td>${escapeHTML(duration)}</td>
+<td>${escapeHTML(limit)}</td>
 <td>${product.is_active===false?'Inactif':'Actif'}</td>
 </tr>`;
-}).join('')||'<tr><td colspan="8">Aucun produit trouvé.</td></tr>';
+}).join('')||'<tr><td colspan="9">Aucun produit trouvé.</td></tr>';
 
 }catch(error){
-box.innerHTML='<tr><td colspan="8">'+escapeHTML(error.message)+'</td></tr>';
+box.innerHTML='<tr><td colspan="9">'+escapeHTML(error.message)+'</td></tr>';
 }
 }
 
@@ -3042,6 +3184,12 @@ else showAuthScreen();
 document.getElementById('loading').textContent='Erreur de connexion : '+error.message;
 }
 }
+
+window.loadApplication=loadApplication;
+window.getProductFallbackImage=getProductFallbackImage;
+window.showProductCategory=showProductCategory;
+window.buyProduct=buyProduct;
+window.initializeApp=initializeApp;
 
 supabaseClient.auth.onAuthStateChange((event,session)=>{
 if(event==='SIGNED_OUT')showAuthScreen();
