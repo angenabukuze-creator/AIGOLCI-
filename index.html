@@ -574,8 +574,8 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 
 <div id="adminProducts" class="admin-section">
 <div class="admin-card">
-<h3>Catalogue des produits G1 à G7</h3>
-<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Produit</th><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Revenu journalier</th><th>Revenu total annoncé</th><th>Durée</th><th>Actif</th></tr></thead><tbody id="adminProductsTable"></tbody></table></div>
+<h3>Catalogue des produits GO, CU, COB et DIA</h3>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Produit</th><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Revenu journalier</th><th>Revenu total annoncé</th><th>Durée</th><th>Limite</th><th>Actif</th></tr></thead><tbody id="adminProductsTable"></tbody></table></div>
 </div>
 </div>
 
@@ -718,6 +718,14 @@ const productPresentation=[
 {level:'G7',name:'Équipement minier professionnel',image:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85'}
 ];
 
+const cuProductPresentation=[
+{level:'CU1',name:'Minerai de cuivre du Katanga',image:'https://www.constructionworld.in/assets/uploads/img_33689_1775623807.webp'},
+{level:'CU2',name:'Cathodes de cuivre raffiné',image:'https://swarnametals.com/images/cathode.jpeg'},
+{level:'CU3',name:'Feuilles et barres de cuivre industriel',image:'https://cabland.ir/assets/img/portfolio/1.jpg'},
+{level:'CU4',name:'Cuivre cathodique de production',image:'https://mezometals.com/img/34.jpg'},
+{level:'CU5',name:'Cuivre électro-raffiné',image:'https://d1ymz67w5raq8g.cloudfront.net/Pictures/2000xAny/5/1/6/131516_iStock-175265325.jpg'}
+];
+
 const defaultProducts=[
 {code:'M1-1',category:'GO',level:'G1',name:productPresentation[0].name,price:15500,dailyIncome:null,totalIncome:null,durationDays:null,description:'Présentation du produit aurifère.',image:productPresentation[0].image},
 {code:'M1-2',category:'GO',level:'G2',name:productPresentation[1].name,price:61000,dailyIncome:null,totalIncome:null,durationDays:null,description:'Présentation du quartz aurifère.',image:productPresentation[1].image},
@@ -728,7 +736,16 @@ const defaultProducts=[
 {code:'M1-7',category:'GO',level:'G7',name:productPresentation[6].name,price:2500000,dailyIncome:null,totalIncome:null,durationDays:null,description:'Présentation des équipements miniers.',image:productPresentation[6].image}
 ];
 
-let products=defaultProducts.map(p=>({...p}));
+const cuDefaultProducts=[
+{code:'CU1',category:'CU',level:'CU1',name:cuProductPresentation[0].name,price:100000,dailyIncome:5000,totalIncome:275000,durationDays:55,purchaseLimit:2,description:'Minerai de cuivre du Katanga.',image:cuProductPresentation[0].image},
+{code:'CU2',category:'CU',level:'CU2',name:cuProductPresentation[1].name,price:250000,dailyIncome:13000,totalIncome:715000,durationDays:55,purchaseLimit:2,description:'Cathodes de cuivre raffiné.',image:cuProductPresentation[1].image},
+{code:'CU3',category:'CU',level:'CU3',name:cuProductPresentation[2].name,price:550000,dailyIncome:29700,totalIncome:1633500,durationDays:55,purchaseLimit:2,description:'Feuilles et barres de cuivre industriel.',image:cuProductPresentation[2].image},
+{code:'CU4',category:'CU',level:'CU4',name:cuProductPresentation[3].name,price:850000,dailyIncome:46750,totalIncome:2571250,durationDays:55,purchaseLimit:2,description:'Cuivre cathodique de production.',image:cuProductPresentation[3].image},
+{code:'CU5',category:'CU',level:'CU5',name:cuProductPresentation[4].name,price:1200000,dailyIncome:67200,totalIncome:3696000,durationDays:55,purchaseLimit:2,description:'Cuivre électro-raffiné.',image:cuProductPresentation[4].image}
+];
+
+let products=[...defaultProducts,...cuDefaultProducts].map(p=>({...p}));
+let selectedProductCategory='GO';
 
 const translations={
 fr:{home:"Accueil",products:"Produits",service:"Service",team:"Équipe",me:"Moi"},
@@ -1148,12 +1165,14 @@ console.warn('Le bonus de bienvenue doit être activé par sa fonction SQL sécu
 }
 
 function getVisibleProductName(code,index=0){
-const value=String(code||'');
-const match=value.match(/M1-(\d+)/i);
-if(match)return 'G'+match[1];
-const direct=value.match(/^G(\d+)$/i);
-if(direct)return 'G'+direct[1];
-return 'G'+(index+1);
+const value=String(code||'').toUpperCase();
+const cu=value.match(/^CU-?(\d+)$/);
+if(cu)return 'CU'+cu[1];
+const go=value.match(/^M1-(\d+)$/);
+if(go)return 'G'+go[1];
+const directGo=value.match(/^G(\d+)$/);
+if(directGo)return 'G'+directGo[1];
+return value||('Produit '+(index+1));
 }
 
 function getProductDatabaseCode(level){
@@ -1162,41 +1181,72 @@ return match?'M1-'+match[1]:null;
 }
 
 function getProductPresentation(code,index=0){
+const value=String(code||'').toUpperCase();
+const cu=value.match(/^CU-?(\d+)$/);
+if(cu){
+const number=Number(cu[1]);
+return cuProductPresentation[number-1]||cuProductPresentation[0];
+}
 const level=getVisibleProductName(code,index);
 const number=Number(level.replace('G',''));
 return productPresentation[number-1]||productPresentation[0];
 }
 
+function getProductFallbackImage(code,index=0){
+  const value=String(code||'').toUpperCase();
+  const isCopper=/^CU-?\d+$/.test(value);
+  const label=isCopper?value:'GOLD\'S';
+  const palette=isCopper?['#6b321b','#d8793c','#f3bd79']:['#4b3510','#d4af37','#f7e7a3'];
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${palette[0]}"/><stop offset=".55" stop-color="${palette[1]}"/><stop offset="1" stop-color="${palette[2]}"/></linearGradient><linearGradient id="ore" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0cf"/><stop offset=".45" stop-color="${palette[1]}"/><stop offset="1" stop-color="${palette[0]}"/></linearGradient></defs><rect width="640" height="480" fill="#172238"/><rect x="18" y="18" width="604" height="444" rx="28" fill="url(#bg)" opacity=".95"/><path d="M70 350 170 160 250 230 335 105 465 225 560 160 590 380 70 380Z" fill="url(#ore)" stroke="#fff1d6" stroke-width="8"/><path d="m160 300 75-125 55 120 75-155 90 165" fill="none" stroke="#fff4dc" stroke-width="13" opacity=".65"/><rect x="38" y="385" width="564" height="48" rx="12" fill="#101d35" opacity=".88"/><text x="320" y="418" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#f7df9b">${label} • GOLD'S</text></svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
+
+function normalizeProductCategory(row,code){
+const raw=String(row?.category||'').trim().toUpperCase();
+if(['GO','CU','COB','DIA'].includes(raw))return raw;
+return /^CU-?\d+$/i.test(String(code||''))?'CU':'GO';
+}
+
 async function loadProductCatalog(){
-products=defaultProducts.map(p=>({...p}));
+const fallbackProducts=[...defaultProducts,...cuDefaultProducts];
+products=fallbackProducts.map(p=>({...p}));
 try{
 const {data,error}=await supabaseClient.from('aigolci_products').select('*').order('id',{ascending:true});
 if(error)throw error;
 const rows=Array.isArray(data)?data:[];
-if(!rows.length){
-renderProducts();
-return;
-}
-products=defaultProducts.map((fallback,index)=>{
-const row=rows.find(item=>String(item.product_code||'').toUpperCase()===fallback.code.toUpperCase())||rows[index]||{};
-const presentation=getProductPresentation(fallback.code,index);
+if(rows.length){
+const rowsByCode=new Map();
+rows.forEach(row=>{
+const code=String(row.product_code||'').trim().toUpperCase();
+if(code)rowsByCode.set(code,row);
+});
+const mappedRows=rows.filter(row=>row.product_code).map((row,index)=>{
+const code=String(row.product_code).trim().toUpperCase();
+const fallback=fallbackProducts.find(p=>p.code.toUpperCase()===code)||{};
+const presentation=getProductPresentation(code,index);
+const category=normalizeProductCategory(row,code);
 return {
 ...fallback,
-name:presentation.name,
-image:presentation.image,
-price:row.price_cdf!==undefined&&row.price_cdf!==null?Number(row.price_cdf):fallback.price,
-dailyIncome:row.daily_income_cdf!==undefined&&row.daily_income_cdf!==null?Number(row.daily_income_cdf):fallback.dailyIncome,
-totalIncome:row.advertised_total_cdf!==undefined&&row.advertised_total_cdf!==null?Number(row.advertised_total_cdf):fallback.totalIncome,
-durationDays:row.duration_days!==undefined&&row.duration_days!==null?Number(row.duration_days):fallback.durationDays,
-purchaseLimit:(row.purchase_limit??row.purchase_limit_count??row.max_purchase??row.limit_count??row.purchase_limit_times??fallback.purchaseLimit),
-active:row.is_active===undefined?true:row.is_active!==false,
-level:'G'+(index+1),
-category:'GO'
+code,
+category,
+level:getVisibleProductName(code,index),
+name:row.product_name||row.name||fallback.name||presentation.name||code,
+price:row.price_cdf!==undefined&&row.price_cdf!==null&&Number.isFinite(Number(row.price_cdf))?Number(row.price_cdf):Number(fallback.price||0),
+ dailyIncome:row.daily_income_cdf!==undefined&&row.daily_income_cdf!==null&&Number.isFinite(Number(row.daily_income_cdf))?Number(row.daily_income_cdf):(fallback.dailyIncome??null),
+ totalIncome:row.advertised_total_cdf!==undefined&&row.advertised_total_cdf!==null&&Number.isFinite(Number(row.advertised_total_cdf))?Number(row.advertised_total_cdf):(fallback.totalIncome??null),
+ durationDays:row.duration_days!==undefined&&row.duration_days!==null&&Number.isFinite(Number(row.duration_days))?Number(row.duration_days):(fallback.durationDays??null),
+ purchaseLimit:(row.purchase_limit??row.purchase_limit_count??row.max_purchase??row.limit_count??row.purchase_limit_times??fallback.purchaseLimit??null),
+ image:row.image_url||row.image||fallback.image||presentation.image,
+ active:row.is_active===undefined?true:row.is_active!==false
 };
 }).filter(product=>product.active);
+const mappedCodes=new Set(mappedRows.map(p=>p.code.toUpperCase()));
+const missingFallbacks=fallbackProducts.filter(p=>!mappedCodes.has(p.code.toUpperCase()));
+products=[...mappedRows,...missingFallbacks];
+}
 }catch(error){
 console.warn('Catalogue Supabase non chargé, affichage des fiches locales :',error.message);
-products=defaultProducts.map(p=>({...p}));
+products=fallbackProducts.map(p=>({...p}));
 }
 renderProducts();
 }
@@ -1297,16 +1347,18 @@ invested.textContent='—';returned.textContent='—';today.textContent='—';
 }
 
 function showProductCategory(category,button){
+selectedProductCategory=String(category||'GO').toUpperCase();
 document.querySelectorAll('.product-tab').forEach(t=>t.classList.remove('active'));
-button.classList.add('active');
+if(button)button.classList.add('active');
 const productsBox=document.getElementById('GOProducts');
 const placeholder=document.getElementById('otherCategoryPlaceholder');
-if(category==='GO'){
-productsBox.style.display='flex';
-placeholder.style.display='none';
+if(selectedProductCategory==='GO'||selectedProductCategory==='CU'){
+if(productsBox)productsBox.style.display='flex';
+if(placeholder)placeholder.style.display='none';
+renderProducts();
 }else{
-productsBox.style.display='none';
-placeholder.style.display='block';
+if(productsBox)productsBox.style.display='none';
+if(placeholder)placeholder.style.display='block';
 }
 }
 
@@ -1314,21 +1366,22 @@ function renderProducts(){
 const box=document.getElementById('GOProducts');
 if(!box)return;
 box.innerHTML='';
-if(!products.length){
-box.innerHTML='<div class="empty-card">Aucun produit G1 à G7 actif pour le moment.</div>';
+const visibleProducts=products.filter(product=>String(product.category||'GO').toUpperCase()===selectedProductCategory&&product.active!==false);
+if(!visibleProducts.length){
+box.innerHTML='<div class="empty-card">Aucun produit '+escapeHTML(selectedProductCategory)+' disponible pour le moment.</div>';
 return;
 }
-products.forEach((product,index)=>{
+visibleProducts.forEach((product,index)=>{
 const card=document.createElement('div');
 card.className='product-card';
-const level=getVisibleProductName(product.code,index);
+const level=product.level||getVisibleProductName(product.code,index);
 const daily=product.dailyIncome===null||product.dailyIncome===undefined?'Non configuré':money(product.dailyIncome);
 const total=product.totalIncome===null||product.totalIncome===undefined?'Non configuré':money(product.totalIncome);
 const duration=product.durationDays===null||product.durationDays===undefined?'Non configurée':product.durationDays+' jours';
 const limit=product.purchaseLimit===undefined||product.purchaseLimit===null||product.purchaseLimit===''?'—':String(product.purchaseLimit)+' fois';
 card.innerHTML=`
 <div class="product-card-inner">
-<img class="product-photo" src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
+<img class="product-photo" src="${escapeHTML(product.image||getProductPresentation(product.code,index).image)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.onerror=null;this.src=getProductFallbackImage('${escapeHTML(product.code)}',${index})">
 <div class="product-content">
 <span class="product-category-badge">${escapeHTML(level)}</span>
 <h3 class="product-name">${escapeHTML(product.name)}</h3>
@@ -2204,7 +2257,7 @@ let catalog=[];
 if(productIds.length){
 const {data:catalogData,error:catalogError}=await supabaseClient
 .from('aigolci_products')
-.select('id,product_code,product_name,category,price_cdf,daily_income_cdf,duration_days,advertised_total_cdf,is_active')
+.select('id,product_code,product_name,category,price_cdf,daily_income_cdf,duration_days,advertised_total_cdf,is_active,image_url')
 .in('id',productIds);
 if(catalogError)throw new Error('Lecture du catalogue : '+catalogError.message);
 catalog=catalogData||[];
@@ -2224,7 +2277,7 @@ const start=purchase.activated_at||purchase.purchased_at||purchase.created_at;
 const end=purchase.completed_at||calculateProductEndDate(start,product.duration_days);
 
 return {
-purchaseId:purchase.id,code,level,name,image:presentation.image,price:purchasePrice,
+purchaseId:purchase.id,code,level,name,image:product.image_url||presentation.image,price:purchasePrice,
 daily:product.daily_income_cdf,total:product.advertised_total_cdf,
 duration:product.duration_days,start,end,status:purchase.status
 };
@@ -2880,35 +2933,39 @@ alert('Traitement impossible : '+error.message+'. Vérifiez la fonction SQL séc
 
 async function loadAdminProducts(){
 const box=document.getElementById('adminProductsTable');
-box.innerHTML='<tr><td colspan="8">Chargement...</td></tr>';
+box.innerHTML='<tr><td colspan="9">Chargement...</td></tr>';
 
 try{
 const {data,error}=await supabaseClient.from('aigolci_products').select('*').order('id',{ascending:true});
 if(error)throw error;
-
 adminData.products=data||[];
 
 box.innerHTML=adminData.products.map((product,index)=>{
-const code=getVisibleProductName(product.product_code,index);
-const presentation=getProductPresentation(product.product_code,index);
+const code=String(product.product_code||'');
+const category=normalizeProductCategory(product,code);
+const presentation=getProductPresentation(code,index);
+const visibleName=product.product_name||product.name||presentation.name;
+const visibleCode=getVisibleProductName(code,index);
 const daily=product.daily_income_cdf===undefined||product.daily_income_cdf===null?'Non configuré':money(product.daily_income_cdf);
 const total=product.advertised_total_cdf===undefined||product.advertised_total_cdf===null?'Non configuré':money(product.advertised_total_cdf);
 const duration=product.duration_days===undefined||product.duration_days===null?'Non configurée':product.duration_days+' jours';
+const limit=product.purchase_limit===undefined||product.purchase_limit===null?'—':String(product.purchase_limit)+' fois';
 
 return `<tr>
-<td><strong>${escapeHTML(code)}</strong></td>
-<td>${escapeHTML(presentation.name)}</td>
-<td>GO</td>
+<td><strong>${escapeHTML(visibleCode)}</strong></td>
+<td>${escapeHTML(visibleName)}</td>
+<td>${escapeHTML(category)}</td>
 <td>${money(product.price_cdf)}</td>
 <td>${escapeHTML(daily)}</td>
 <td>${escapeHTML(total)}</td>
 <td>${escapeHTML(duration)}</td>
+<td>${escapeHTML(limit)}</td>
 <td>${product.is_active===false?'Inactif':'Actif'}</td>
 </tr>`;
-}).join('')||'<tr><td colspan="8">Aucun produit trouvé.</td></tr>';
+}).join('')||'<tr><td colspan="9">Aucun produit trouvé.</td></tr>';
 
 }catch(error){
-box.innerHTML='<tr><td colspan="8">'+escapeHTML(error.message)+'</td></tr>';
+box.innerHTML='<tr><td colspan="9">'+escapeHTML(error.message)+'</td></tr>';
 }
 }
 
@@ -2997,6 +3054,9 @@ document.getElementById('loading').textContent='Erreur de connexion : '+error.me
 }
 
 window.loadApplication=loadApplication;
+window.getProductFallbackImage=getProductFallbackImage;
+window.showProductCategory=showProductCategory;
+window.buyProduct=buyProduct;
 window.initializeApp=initializeApp;
 
 supabaseClient.auth.onAuthStateChange((event,session)=>{
