@@ -86,15 +86,19 @@ button{cursor:pointer}
 .product-tab{border:0;border-radius:8px;background:white;color:#555;padding:11px 4px;font-size:13px;font-weight:bold;box-shadow:var(--shadow)}
 .product-tab.active{background:var(--navy);color:var(--gold)}
 .product-list{display:flex;flex-direction:column;gap:13px}
-.product-card{background:white;border-radius:13px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
-.product-photo{width:100%;height:175px;object-fit:cover;display:block;background:#eee}
-.product-content{padding:13px}
-.product-name{font-size:16px;font-weight:bold;color:var(--navy);margin-bottom:9px}
-.product-price{font-size:18px;font-weight:bold;color:#8B1538;margin-bottom:12px}
-.product-details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.product-detail{background:#f7f6f1;padding:10px 8px;border-radius:8px;min-height:53px}
-.product-detail span{display:block;color:#666;font-size:11px;margin-bottom:5px}
-.product-detail strong{display:block;color:#222;font-size:12px}
+.product-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #d9eee8;padding:12px 10px;margin:0 0 17px}
+.product-card-inner{display:grid;grid-template-columns: minmax(92px,30%) minmax(0,1fr);align-items:center;gap:10px}
+.product-photo{width:100%;height:112px;object-fit:cover;display:block;background:#eee;border-radius:3px}
+.product-content{min-width:0;padding:0}
+.product-name{font-size:16px;font-weight:800;color:#263fbd;margin:0 0 7px}
+.product-price{font-size:14px;font-weight:700;color:#222;margin:0 0 7px}
+.product-details{display:flex;flex-direction:column;gap:5px;border:1.5px solid #65cdb7;border-radius:13px;padding:8px 9px}
+.product-detail{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:0;padding:0;background:transparent;border-radius:0}
+.product-detail span{display:block;color:#666;font-size:12px;margin:0;flex:1}
+.product-detail strong{display:block;color:#222;font-size:12px;font-weight:500;text-align:right;white-space:nowrap}
+.product-card-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 7px}
+.product-hot{color:#07852d;font-size:14px;font-weight:800;white-space:nowrap}
+.product-category-badge{display:none}
 .product-category-badge{display:inline-block;background:#f5f0df;color:var(--navy);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;margin-bottom:8px}
 .buy-button{width:100%;height:43px;margin-top:12px;border:0;border-radius:9px;background:linear-gradient(120deg,var(--gold),var(--amber));color:var(--navy);font-size:14px;font-weight:bold;box-shadow:0 3px 8px #d4af3733}
 .category-placeholder{background:white;padding:25px 15px;border-radius:12px;text-align:center;color:#687386;line-height:1.7;box-shadow:var(--shadow)}
@@ -208,8 +212,9 @@ button{cursor:pointer}
 .wheel.spinning{transition:transform 4.8s cubic-bezier(.12,.72,.08,1);transform:rotate(1800deg)}
 @media(max-width:380px){
 .carousel{height:200px}.action-icon{width:45px;height:45px;font-size:24px}.action-card strong{font-size:12px}
-.wallet-card{padding:13px 9px}.wallet-card h3{font-size:12px}.product-photo{height:140px}
-.product-content{padding:10px}.product-tabs{grid-template-columns:repeat(2,1fr)}
+.wallet-card{padding:13px 9px}.wallet-card h3{font-size:12px}.product-photo{height:105px}
+.product-content{padding:0}.product-tabs{grid-template-columns:repeat(4,1fr)}
+.product-detail span{font-size:11px}.product-detail strong{font-size:11px}
 .logo{font-size:18px;letter-spacing:3px}.logo-mark{width:39px;height:39px;font-size:28px}
 }
 </style>
@@ -1150,74 +1155,39 @@ const number=Number(level.replace('G',''));
 return productPresentation[number-1]||productPresentation[0];
 }
 
+let activeProductCategory='GO';
 async function loadProductCatalog(){
 products=defaultProducts.map(p=>({...p}));
 try{
 const {data,error}=await supabaseClient.from('aigolci_products').select('*').order('id',{ascending:true});
 if(error)throw error;
 const rows=Array.isArray(data)?data:[];
-if(!rows.length){
-renderProducts();
-return;
-}
-products=defaultProducts.map((fallback,index)=>{
-const row=rows.find(item=>String(item.product_code||'').toUpperCase()===fallback.code.toUpperCase())||rows[index]||{};
-const presentation=getProductPresentation(fallback.code,index);
+if(rows.length){
+products=rows.map((row,index)=>{
+const code=String(row.product_code||row.code||('M1-'+(index+1)));
+const presentation=getProductPresentation(code,index);
+const fallback=defaultProducts.find(item=>item.code.toUpperCase()===code.toUpperCase())||{};
 return {
 ...fallback,
-name:presentation.name,
-image:presentation.image,
-price:row.price_cdf!==undefined&&row.price_cdf!==null?Number(row.price_cdf):fallback.price,
-dailyIncome:row.daily_income_cdf!==undefined&&row.daily_income_cdf!==null?Number(row.daily_income_cdf):fallback.dailyIncome,
-totalIncome:row.advertised_total_cdf!==undefined&&row.advertised_total_cdf!==null?Number(row.advertised_total_cdf):fallback.totalIncome,
-durationDays:row.duration_days!==undefined&&row.duration_days!==null?Number(row.duration_days):fallback.durationDays,
+code,
+category:String(row.category||fallback.category||'GO').toUpperCase(),
+name:row.product_name||row.name||presentation.name,
+image:row.image_url||row.image||presentation.image,
+price:row.price_cdf!==undefined&&row.price_cdf!==null?Number(row.price_cdf):(row.price!==undefined?Number(row.price):fallback.price),
+dailyIncome:row.daily_income_cdf!==undefined&&row.daily_income_cdf!==null?Number(row.daily_income_cdf):(row.daily_income!==undefined?Number(row.daily_income):fallback.dailyIncome),
+totalIncome:row.advertised_total_cdf!==undefined&&row.advertised_total_cdf!==null?Number(row.advertised_total_cdf):(row.total_income!==undefined?Number(row.total_income):fallback.totalIncome),
+durationDays:row.duration_days!==undefined&&row.duration_days!==null?Number(row.duration_days):(row.duration_days!==undefined?Number(row.duration_days):fallback.durationDays),
 active:row.is_active===undefined?true:row.is_active!==false,
-level:'G'+(index+1),
-category:'GO'
+level:getVisibleProductName(code,index)
 };
 }).filter(product=>product.active);
+}
 }catch(error){
-console.warn('Catalogue Supabase non chargé, affichage des fiches locales :',error.message);
+console.error('Catalogue Supabase non chargé :',error);
 products=defaultProducts.map(p=>({...p}));
 }
 renderProducts();
 }
-
-async function loadApplication(session,isNewRegistration=false){
-if(!session){
-showAuthScreen();
-return;
-}
-currentUser=session.user;
-document.getElementById('loading').style.display='none';
-document.getElementById('auth').style.display='none';
-document.getElementById('app').style.display='block';
-document.getElementById('appHeader').style.display='none';
-document.getElementById('memberPhone').textContent=session.user.phone||'Mon compte';
-document.getElementById('adminMenu').style.display='none';
-document.getElementById('homeAdminButton').style.display='none';
-
-try{
-await loadMyProfile();
-displayReferralLink();
-if(String(currentProfile.role||'').toLowerCase()==='admin'){
-document.getElementById('adminMenu').style.display='flex';
-document.getElementById('homeAdminButton').style.display='block';
-}
-document.getElementById('vipStatus').textContent=Number(currentProfile.vip_level||0)>0?'💎 VIP '+currentProfile.vip_level:'💎 Membre';
-if(isNewRegistration)await applySignupBonus();
-await loadPublicSettings();
-await loadProductCatalog();
-await loadWallet();
-navigate('homePage',document.querySelector('.nav-item'));
-}catch(error){
-console.error(error);
-alert(error.message);
-await supabaseClient.auth.signOut();
-showAuthScreen();
-}
-}
-
 function showAuthScreen(){
 currentUser=null;
 currentProfile=null;
@@ -1248,52 +1218,49 @@ if(page==='teamPage')loadTeam();
 }
 
 function showProductCategory(category,button){
+activeProductCategory=String(category||'GO').toUpperCase();
 document.querySelectorAll('.product-tab').forEach(t=>t.classList.remove('active'));
-button.classList.add('active');
-const productsBox=document.getElementById('GOProducts');
-const placeholder=document.getElementById('otherCategoryPlaceholder');
-if(category==='GO'){
-productsBox.style.display='flex';
-placeholder.style.display='none';
-}else{
-productsBox.style.display='none';
-placeholder.style.display='block';
-}
+if(button)button.classList.add('active');
+renderProducts();
 }
 
 function renderProducts(){
 const box=document.getElementById('GOProducts');
+const placeholder=document.getElementById('otherCategoryPlaceholder');
 if(!box)return;
+const visible=products.filter(product=>String(product.category||'GO').toUpperCase()===activeProductCategory);
+box.style.display='flex';
+if(placeholder)placeholder.style.display='none';
 box.innerHTML='';
-if(!products.length){
-box.innerHTML='<div class="empty-card">Aucun produit G1 à G7 actif pour le moment.</div>';
+if(!visible.length){
+box.innerHTML='<div class="empty-card">Aucun produit actif dans cette catégorie pour le moment.</div>';
 return;
 }
-products.forEach((product,index)=>{
+visible.forEach((product,index)=>{
 const card=document.createElement('div');
 card.className='product-card';
-const level=getVisibleProductName(product.code,index);
+const level=product.level||getVisibleProductName(product.code,index);
 const daily=product.dailyIncome===null||product.dailyIncome===undefined?'Non configuré':money(product.dailyIncome);
 const total=product.totalIncome===null||product.totalIncome===undefined?'Non configuré':money(product.totalIncome);
-const duration=product.durationDays===null||product.durationDays===undefined?'Non configurée':product.durationDays+' jours';
+const duration=product.durationDays===null||product.durationDays===undefined?'Non configurée':product.durationDays+' Jours';
 card.innerHTML=`
+<div class="product-card-heading"><h3 class="product-name">${escapeHTML(product.name)}</h3><span class="product-hot">Chaud</span></div>
+<div class="product-card-inner">
 <img class="product-photo" src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
 <div class="product-content">
-<span class="product-category-badge">GO • ${escapeHTML(level)}</span>
-<h3 class="product-name">${escapeHTML(product.name)}</h3>
-<div class="product-price">Prix : ${money(product.price)}</div>
 <div class="product-details">
-<div class="product-detail"><span>Revenu journalier</span><strong>${escapeHTML(daily)}</strong></div>
-<div class="product-detail"><span>Revenu total annoncé</span><strong>${escapeHTML(total)}</strong></div>
-<div class="product-detail"><span>Durée du produit</span><strong>${escapeHTML(duration)}</strong></div>
-<div class="product-detail"><span>Référence</span><strong>${escapeHTML(level)}</strong></div>
+<div class="product-detail"><span>Prix</span><strong>${money(product.price)}</strong></div>
+<div class="product-detail"><span>Revenu quotidien</span><strong>${escapeHTML(daily)}</strong></div>
+<div class="product-detail"><span>Produit limité</span><strong>${escapeHTML(product.purchase_limit??product.limit_count??'1 Fois')}</strong></div>
+<div class="product-detail"><span>Période de revenu</span><strong>${escapeHTML(duration)}</strong></div>
+<div class="product-detail"><span>Total des revenus</span><strong>${escapeHTML(total)}</strong></div>
 </div>
 <button class="buy-button" onclick="buyProduct('${escapeHTML(product.code)}')">Commander</button>
+</div>
 </div>`;
 box.appendChild(card);
 });
 }
-
 async function buyProduct(code){
 const product=products.find(p=>p.code===code);
 if(!product||!currentUser)return;
@@ -1562,9 +1529,12 @@ async function loadWithdrawalAccounts(){
 withdrawalAccounts=[];
 withdrawalAccountsError=null;
 try{
-const {data,error}=await supabaseClient.rpc('gold_get_withdrawal_accounts');
+const {data,error}=await supabaseClient.from('gold_withdrawal_accounts')
+.select('id,user_id,account_name,account_number,payment_method,created_at')
+.eq('user_id',currentUser.id)
+.maybeSingle();
 if(error)throw error;
-withdrawalAccounts=Array.isArray(data)?data:[];
+withdrawalAccounts=data?[data]:[];
 return withdrawalAccounts;
 }catch(error){
 withdrawalAccountsError=error;
