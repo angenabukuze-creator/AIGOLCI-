@@ -204,7 +204,8 @@ button{cursor:pointer}
 .finance-status.pending{background:#fff4d6;color:#805b00}.finance-status.good{background:#e8f5e9;color:#075b25}.finance-status.bad{background:#ffebee;color:#b71c1c}
 .active-product-note{background:#f5f0df;border:1px solid #e6d69b;border-radius:9px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.6}
 .wheel-area{text-align:center;padding:15px 5px}
-.wheel{width:220px;height:220px;border-radius:50%;margin:15px auto;border:8px solid var(--gold);background:conic-gradient(#f2a900 0 45deg,#fff 45deg 90deg,#1769aa 90deg 135deg,#fff 135deg 180deg,#f2a900 180deg 225deg,#fff 225deg 270deg,#1769aa 270deg 315deg,#fff 315deg 360deg);display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:bold;color:var(--navy);box-shadow:0 4px 14px #0002}
+.wheel{width:220px;height:220px;border-radius:50%;margin:15px auto;border:8px solid var(--gold);background:conic-gradient(#f2a900 0 45deg,#fff 45deg 90deg,#1769aa 90deg 135deg,#fff 135deg 180deg,#f2a900 180deg 225deg,#fff 225deg 270deg,#1769aa 270deg 315deg,#fff 315deg 360deg);display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:bold;color:var(--navy);box-shadow:0 4px 14px #0002;transform:rotate(0deg)} 
+.wheel.spinning{transition:transform 4.8s cubic-bezier(.12,.72,.08,1);transform:rotate(1800deg)}
 @media(max-width:380px){
 .carousel{height:200px}.action-icon{width:45px;height:45px;font-size:24px}.action-card strong{font-size:12px}
 .wallet-card{padding:13px 9px}.wallet-card h3{font-size:12px}.product-photo{height:140px}
@@ -241,11 +242,7 @@ button{cursor:pointer}
 <div id="auth" style="display:none">
 <div class="auth-container">
 <h1 class="auth-title">Bienvenue sur GOLD'S</h1>
-<p class="auth-description">Votre espace dédié aux matières premières et équipements miniers en République démocratique du Congo.</p>
-<div class="info-box">
-<strong>Bonus de bienvenue : 1 000 FC</strong><br>
-Le bonus est crédité uniquement par le système sécurisé après création et enregistrement du compte.
-</div>
+<p class="auth-description">Connectez-vous à votre espace GOLD'S ou créez votre compte.</p>
 <div class="auth-tabs">
 <button id="tabLogin" class="selected" onclick="showAuth('login')">Connexion</button>
 <button id="tabRegister" onclick="showAuth('register')">Inscription</button>
@@ -1734,8 +1731,12 @@ async function renderWithdraw(){
 const content=document.getElementById('subContent');
 
 content.innerHTML=`
-<h3>Demande de retrait</h3>
-<p style="margin:8px 0">Solde disponible : <strong id="withdrawBalance">Chargement...</strong></p>
+<h3>Retrait</h3>
+<div class="info-box" style="text-align:center">
+<strong style="font-size:18px">GOLD'S</strong><br>
+<strong>Retrait</strong>
+</div>
+<p style="margin:8px 0">Solde du compte : <strong id="withdrawBalance">Chargement...</strong></p>
 <div class="field">
 <label>Mode de retrait enregistré</label>
 <select id="withdrawMethod" onchange="onWithdrawMethodChange()">
@@ -1744,14 +1745,22 @@ content.innerHTML=`
 </div>
 <div id="withdrawAccountArea"><div class="info-box">Chargement de vos coordonnées de retrait...</div></div>
 <div class="field">
-<label>Montant à retirer (FC)</label>
-<input id="withdrawAmount" type="number" min="5000" step="1" placeholder="Montant en FC">
+<label>Entrez le montant CDF :</label>
+<input id="withdrawAmount" type="number" min="3000" max="2500000" step="1" placeholder="Montant en CDF">
+<p class="amount-note">Frais Sigle : 7%</p>
+</div>
+<div class="info-box">
+<strong>Règles de retrait</strong><br>
+1. Temps de retrait : Illimité<br>
+2. Montant de retrait : Le retrait minimum est de 3 000 CDF, le retrait maximum est de 2 500 000 CDF.<br>
+3. Des frais de 7% seront facturés sur chaque retrait, taxes incluses.<br>
+4. Délai de retrait : Chaque retrait sera crédité dans les 48 heures.
 </div>
 <div class="field">
 <label>Mot de passe de connexion (6 chiffres)</label>
 <input id="withdrawPassword" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="Confirmez votre identité">
 </div>
-<button class="main-button" onclick="submitWithdrawal()">Confirmer et envoyer la demande</button>
+<button class="main-button" onclick="submitWithdrawal()">Retrait</button>
 <p id="withdrawMessage" class="auth-message"></p>`;
 
 await loadWithdrawalAccounts();
@@ -1842,8 +1851,8 @@ msg.className='auth-message error';
 return;
 }
 
-if(!Number.isSafeInteger(amount)||amount<5000){
-msg.textContent='Le retrait minimum est de 5 000 FC.';
+if(!Number.isSafeInteger(amount)||amount<3000||amount>2500000){
+msg.textContent='Le montant doit être compris entre 3 000 CDF et 2 500 000 CDF.';
 msg.className='auth-message error';
 return;
 }
@@ -1912,16 +1921,40 @@ content.innerHTML=`
 
 async function spinFortuneWheel(){
 const result=document.getElementById('wheelResult');
-result.textContent='Vérification du tirage...';
+const wheel=document.getElementById('fortuneWheel');
+const button=document.querySelector('.wheel-area .main-button');
+if(!currentUser){
+result.textContent='Connectez-vous pour participer.';
+result.className='auth-message error';
+return;
+}
+if(button)button.disabled=true;
+if(wheel){
+wheel.classList.remove('spinning');
+void wheel.offsetWidth;
+wheel.classList.add('spinning');
+}
+result.textContent='Supabase vérifie votre éligibilité et effectue le tirage sécurisé...';
 result.className='auth-message';
 try{
 const {data,error}=await supabaseClient.rpc('gold_spin_wheel');
 if(error)throw error;
-result.textContent='Résultat : '+String(data?.message||data?.reward||data||'Tirage enregistré.');
+if(wheel){
+wheel.classList.remove('spinning');
+wheel.style.transition='transform .8s ease-out';
+wheel.style.transform='rotate(1800deg)';
+}
+const message=(data&&typeof data==='object')
+?(data.message||data.reward||JSON.stringify(data))
+:String(data??'Tirage enregistré.');
+result.textContent='Résultat Supabase : '+message;
 result.className='auth-message success';
 }catch(error){
-result.textContent='La roue doit être reliée à une fonction SQL de tirage sécurisée : '+error.message;
+if(wheel)wheel.classList.remove('spinning');
+result.textContent='Tirage impossible : '+error.message;
 result.className='auth-message error';
+}finally{
+if(button)button.disabled=false;
 }
 }
 
