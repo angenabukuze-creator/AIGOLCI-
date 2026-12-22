@@ -68,6 +68,7 @@ button{cursor:pointer}
 .action-card{background:white;min-height:105px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;box-shadow:var(--shadow);cursor:pointer;border-top:4px solid var(--gold)}
 .action-card.withdraw{border-top-color:var(--blue)}
 .action-icon{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:27px;color:var(--navy);background:linear-gradient(140deg,#f5df91,var(--gold))}
+.action-icon svg{width:34px;height:34px;display:block}.social-logo{width:38px;height:38px;display:block}.social-card{gap:8px}.social-card strong{font-size:11px}
 .withdraw .action-icon{background:linear-gradient(140deg,#294c78,#101D35);color:white}
 .action-card strong{font-size:14px}
 .section-title{font-size:17px;margin:19px 0 12px;color:var(--navy)}
@@ -219,7 +220,7 @@ button{cursor:pointer}
 @media(max-width:380px){
 .carousel{height:200px}.action-icon{width:45px;height:45px;font-size:24px}.action-card strong{font-size:12px}
 .wallet-card{padding:13px 9px}.wallet-card h3{font-size:12px}.product-photo{height:140px}
-.product-content{padding:10px}.product-tabs{grid-template-columns:repeat(2,1fr)}
+.product-content{padding:10px}.product-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.product-tab{padding:10px 2px;font-size:12px}
 .logo{font-size:18px;letter-spacing:3px}.logo-mark{width:39px;height:39px;font-size:28px}
 }
 
@@ -325,8 +326,8 @@ button{cursor:pointer}
 </div>
 
 <div class="action-grid">
-<div class="action-card" onclick="openMenu('recharge')"><div class="action-icon">＋</div><strong>Recharge</strong></div>
-<div class="action-card withdraw" onclick="openMenu('withdraw')"><div class="action-icon">↧</div><strong>Retrait</strong></div>
+<div class="action-card" onclick="openMenu('recharge')"><div class="action-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="11" width="34" height="27" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 19h34M15 29h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 23v11m-5.5-5.5H37.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div><strong>Recharge</strong></div>
+<div class="action-card withdraw" onclick="openMenu('withdraw')"><div class="action-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="11" width="34" height="27" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 19h34M15 29h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 22v12m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><strong>Retrait</strong></div>
 </div>
 
 <h2 class="section-title">Nos services</h2>
@@ -336,8 +337,8 @@ button{cursor:pointer}
 <div class="service-card" onclick="openMenu('agent')"><span class="icon">🤝</span><strong>Agent VIP</strong></div>
 <div class="service-card" onclick="openMenu('lottery')"><span class="icon">🎡</span><strong>Roue de Fortune</strong></div>
 <div class="service-card" onclick="openMenu('about')"><span class="icon">🇨🇩</span><strong>À propos</strong></div>
-<div class="service-card" onclick="openMenu('support')"><span class="icon">🎧</span><strong>Assistance</strong></div>
-<a class="service-card" href="https://chat.whatsapp.com/GkAkkXBNgzQHSEpGeoUOGg?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="icon">🟢</span><strong>Groupe WhatsApp</strong></a>
+<a class="service-card social-card whatsapp-card" href="https://chat.whatsapp.com/GkAkkXBNgzQHSEpGeoUOGg?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener noreferrer" aria-label="Rejoindre le groupe WhatsApp" style="text-decoration:none"><svg viewBox="0 0 48 48" class="social-logo" aria-hidden="true"><path fill="#25D366" d="M24 4C13 4 4 12.8 4 23.7c0 3.5.9 6.8 2.7 9.7L4 44l10.9-2.8a20.3 20.3 0 0 0 9.1 2.2h.1C35 43.4 44 34.6 44 23.7 44 18.4 41.9 13.5 38 9.8A20 20 0 0 0 24 4Z"/><path fill="#fff" d="M33.7 28.8c-.5-.2-3-1.5-3.5-1.7-.5-.2-.8-.2-1.1.3-.3.5-1.3 1.7-1.6 2-.3.3-.6.4-1.1.1-.5-.2-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.7-.8.2-.3.3-.5.5-.8.2-.3.1-.6 0-.8-.1-.2-1.1-2.7-1.5-3.7-.4-1-.8-.9-1.1-.9h-.9c-.3 0-.8.1-1.3.6s-1.7 1.7-1.7 4.1 1.8 4.8 2 5.1c.2.3 3.5 5.3 8.4 7.4 1.2.5 2.1.8 2.8 1 1.2.4 2.3.3 3.1.2 1-.1 3-1.2 3.4-2.4.4-1.2.4-2.2.3-2.4-.1-.2-.5-.3-1-.5Z"/></svg><strong>Groupe WhatsApp</strong></a>
+<a class="service-card social-card telegram-card" href="https://t.me/+dbpiuZGoZUE4MDhk" target="_blank" rel="noopener noreferrer" aria-label="Rejoindre le groupe Telegram" style="text-decoration:none"><svg viewBox="0 0 48 48" class="social-logo" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#229ED9"/><path fill="#fff" d="m10.5 23 25-9.6c1.2-.4 2.2.3 1.8 2l-4.3 20.2c-.3 1.4-1.2 1.7-2.4 1.1l-6.8-5-3.3 3.2c-.4.4-.7.7-1.4.7l.5-7 12.7-11.5c.6-.5-.1-.8-.9-.3L15.7 26.8l-6.6-2.1c-1.4-.4-1.4-1.4 1.4-1.7Z"/></svg><strong>Groupe Telegram</strong></a>
 </div>
 
 <div class="home-information">
@@ -395,7 +396,7 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 <section id="investPage" class="page">
 <div class="invest-intro">
 <h2>Nos produits</h2>
-<p>Découvrez les produits, leurs prix, leurs revenus journaliers, leurs limites et leurs périodes de revenu. Les valeurs affichées proviennent du catalogue Supabase.</p>
+
 </div>
 <div class="product-overview" aria-live="polite">
   <div class="product-overview-main"><strong id="investedSummary">0 CDF</strong><span>Montant total de l'investissement</span></div>
@@ -473,7 +474,6 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
   <div class="team-rule"><b>B — 3 %</b><span>Commission sur les dépôts validés du deuxième niveau.</span></div>
   <div class="team-rule"><b>C — 1 %</b><span>Commission sur les dépôts validés du troisième niveau.</span></div>
   <div class="team-rule"><b>D — 1 %</b><span>Commission sur les dépôts validés du quatrième niveau.</span></div>
-  <p class="team-rule-note">Important : une commission est déclenchée uniquement lorsqu'un dépôt réel est validé par l'administration. L'achat d'un produit n'est pas une condition pour recevoir une commission. Une demande en attente ou rejetée ne génère aucune commission.</p>
 </div>
 <button class="copy-button" onclick="loadTeam()">Actualiser mon équipe</button>
 </section>
@@ -516,7 +516,6 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 <div class="menu-item" onclick="openMenu('finance')"><div class="menu-left"><div class="menu-icon">⇄</div>Détails du financement</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('password')"><div class="menu-left"><div class="menu-icon">🔒</div>Mot de passe de connexion</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="openMenu('wallet')"><div class="menu-left"><div class="menu-icon">📱</div>Lier un numéro de retrait</div><span class="arrow">›</span></div>
-<div class="menu-item" onclick="openMenu('support')"><div class="menu-left"><div class="menu-icon">🎧</div>Service client</div><span class="arrow">›</span></div>
 <div class="menu-item" id="adminMenu" style="display:none" onclick="openAdmin()"><div class="menu-left"><div class="menu-icon">⚙</div>Administration</div><span class="arrow">›</span></div>
 <div class="menu-item" onclick="logout()"><div class="menu-left"><div class="menu-icon">⇥</div>Se déconnecter</div><span class="arrow">›</span></div>
 </section>
