@@ -211,6 +211,24 @@ button{cursor:pointer}
 .finance-entry-amount{font-size:16px;font-weight:bold;color:var(--navy);margin:7px 0}
 .finance-entry-description{font-size:12px;color:#666;line-height:1.5;overflow-wrap:anywhere}
 .finance-entry-date{font-size:11px;color:#888;margin-top:7px}
+.finance-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.finance-filter{min-width:0}
+.finance-entry.compact{border-left-width:4px;padding:13px 14px}
+.finance-entry.compact .finance-entry-type{font-size:13px}
+.finance-entry.compact .finance-entry-amount{margin:5px 0;font-size:17px}
+.finance-entry.compact .finance-entry-date{margin-top:5px}
+.admin-chat-layout{display:grid;grid-template-columns:minmax(180px, .85fr) minmax(0,1.5fr);gap:12px}
+.admin-chat-list{max-height:520px;overflow:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+.admin-chat-member{display:block;width:100%;text-align:left;padding:11px;border:0;border-bottom:1px solid #eee;background:#fff;color:var(--navy)}
+.admin-chat-member.active{background:#f5f0df;border-left:4px solid var(--gold)}
+.admin-chat-member small{display:block;color:#777;margin-top:4px;overflow-wrap:anywhere}
+.admin-chat-window{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;min-width:0}
+.admin-chat-window .chat-messages{height:350px}
+.admin-chat-compose{display:flex;gap:7px;margin-top:9px}
+.admin-chat-compose input{flex:1;min-width:0;border:1px solid #ddd;border-radius:8px;padding:10px}
+.admin-chat-compose button{border:0;border-radius:8px;background:var(--navy);color:var(--gold);padding:0 14px;font-weight:bold}
+@media(max-width:600px){.admin-chat-layout{grid-template-columns:1fr}.admin-chat-list{max-height:190px}.admin-chat-window .chat-messages{height:300px}}
+
 .finance-status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;white-space:nowrap}
 .finance-status.pending{background:#fff4d6;color:#805b00}.finance-status.good{background:#e8f5e9;color:#075b25}.finance-status.bad{background:#ffebee;color:#b71c1c}
 .active-product-note{background:#f5f0df;border:1px solid #e6d69b;border-radius:9px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.6}
@@ -554,6 +572,7 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 <button onclick="showAdminTab('adminVip',this)">VIP</button>
 <button onclick="showAdminTab('adminProducts',this)">Produits</button>
 <button onclick="showAdminTab('adminTransactions',this)">Transactions</button>
+<button onclick="showAdminTab('adminSupportChat',this);loadAdminSupportChat()">Assistance chat</button>
 <button onclick="showAdminTab('adminGifts',this)">Codes cadeaux</button>
 <button onclick="showAdminTab('adminSettings',this)">Publication</button>
 </div>
@@ -609,6 +628,21 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
 <p class="admin-note">Les 100 dernières opérations de tous les membres sont chargées par une fonction SQL réservée à l'administrateur.</p>
 <button class="main-button" onclick="loadAdminTransactions()">Actualiser l'historique</button>
 <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Membre</th><th>Téléphone</th><th>Type</th><th>Montant</th><th>Description</th><th>Date</th></tr></thead><tbody id="adminTransactionsTable"><tr><td colspan="6">Ouvrez cet onglet pour charger l'historique.</td></tr></tbody></table></div>
+</div>
+</div>
+
+<div id="adminSupportChat" class="admin-section">
+<div class="admin-card">
+<h3>Messages des membres</h3>
+<p class="admin-note">Sélectionnez une conversation pour lire les messages et répondre directement depuis l'administration.</p>
+<button class="main-button" type="button" onclick="loadAdminSupportChat()">Actualiser les messages</button>
+<div class="admin-chat-layout" style="margin-top:12px">
+ <div><strong style="display:block;margin:5px 0 8px">Conversations</strong><div id="adminChatMemberList" class="admin-chat-list"><div class="team-message">Chargement...</div></div></div>
+ <div class="admin-chat-window"><strong id="adminChatCurrentTitle">Choisissez un membre</strong><div id="adminChatMessages" class="chat-messages"><div class="team-message">Les messages apparaîtront ici.</div></div>
+  <div class="admin-chat-compose"><input id="adminChatReplyInput" type="text" maxlength="1000" placeholder="Écrire une réponse..." onkeydown="if(event.key==='Enter')sendAdminChatReply()"><button type="button" onclick="sendAdminChatReply()">Envoyer</button></div>
+ </div>
+</div>
+<div id="adminChatStatus" class="auth-message" aria-live="polite"></div>
 </div>
 </div>
 
@@ -2200,18 +2234,15 @@ return {key:'other',label:'Autre transaction'};
 async function renderFinance(){
 const content=document.getElementById('subContent');
 content.innerHTML=`
-<h3>Détails du financement</h3>
-<p style="color:#666;margin-top:6px">Consultez séparément vos dépôts, retraits, bonus, commissions et revenus gagnés.</p>
-<div class="finance-filters">
-<button class="finance-filter active" data-filter="all" onclick="filterFinance('all',this)">Tout</button>
-<button class="finance-filter" data-filter="deposit" onclick="filterFinance('deposit',this)">Dépôts</button>
-<button class="finance-filter" data-filter="withdrawal" onclick="filterFinance('withdrawal',this)">Retraits</button>
-<button class="finance-filter" data-filter="bonus" onclick="filterFinance('bonus',this)">Bonus</button>
-<button class="finance-filter" data-filter="commission" onclick="filterFinance('commission',this)">Commissions</button>
-<button class="finance-filter" data-filter="income" onclick="filterFinance('income',this)">Revenus gagnés</button>
+<h3>Transactions</h3>
+<div class="finance-tabs">
+<button class="finance-filter active" data-filter="other" onclick="filterFinance('other',this)">Autre</button>
+<button class="finance-filter" data-filter="deposit" onclick="filterFinance('deposit',this)">Recharge</button>
+<button class="finance-filter" data-filter="withdrawal" onclick="filterFinance('withdrawal',this)">Retrait</button>
 </div>
 <button class="secondary-button" onclick="loadFinanceHistory()">Actualiser l'historique</button>
 <div id="financeHistory" style="margin-top:12px"><div class="team-message">Chargement...</div></div>`;
+financeCurrentFilter='other';
 await loadFinanceHistory();
 }
 
@@ -2222,22 +2253,43 @@ if(button)button.classList.add('active');
 renderFinanceEntries();
 }
 
+function financeDisplayLabel(entry){
+if(entry.category==='deposit'){
+ if(isSuccessfulStatus(entry.status))return 'Recharge réussie';
+ if(['rejected','refused','failed','cancelled','canceled','declined'].includes(normalizedStatus(entry.status)))return 'Recharge rejetée';
+ return 'Rechargement en cours';
+}
+if(entry.category==='withdrawal'){
+ if(isSuccessfulStatus(entry.status))return 'Paiement réussi';
+ if(['rejected','refused','failed','cancelled','canceled','declined'].includes(normalizedStatus(entry.status)))return 'Retrait rejeté';
+ return 'Traitement bancaire';
+}
+return entry.label||'Autre';
+}
+
+function renderEntriesDate(value){
+if(!value)return 'Date non disponible';
+const date=new Date(value);if(Number.isNaN(date.getTime()))return 'Date non disponible';
+const day=String(date.getDate()).padStart(2,'0'),month=String(date.getMonth()+1).padStart(2,'0');
+const year=String(date.getFullYear()).slice(-2),hour=String(date.getHours()).padStart(2,'0'),minute=String(date.getMinutes()).padStart(2,'0');
+return `${day}/${month}/${year} ${hour}:${minute}`;
+}
+
 function renderFinanceEntries(){
 const box=document.getElementById('financeHistory');
 if(!box)return;
-const filtered=financeCurrentFilter==='all'?financeEntries:financeEntries.filter(entry=>entry.category===financeCurrentFilter);
-if(!filtered.length){
-box.innerHTML='<div class="team-message">Aucune transaction dans cette catégorie.</div>';
-return;
-}
-box.innerHTML=filtered.map(entry=>`
-<div class="finance-entry ${escapeHTML(entry.category)}">
-<div class="finance-entry-top"><span class="finance-entry-type">${escapeHTML(entry.label)}</span>${financeStatus(entry.status)}</div>
-<div class="finance-entry-amount">${money(entry.amount)}</div>
-${entry.method?`<p class="finance-entry-description"><strong>Moyen :</strong> ${escapeHTML(entry.method)}</p>`:''}
-${entry.description?`<p class="finance-entry-description">${escapeHTML(entry.description)}</p>`:''}
-<div class="finance-entry-date">${escapeHTML(formatFinanceDate(entry.date))}</div>
-</div>`).join('');
+const filtered=financeEntries.filter(entry=>entry.category===financeCurrentFilter);
+if(!filtered.length){box.innerHTML='<div class="team-message">Aucune transaction dans cette catégorie.</div>';return;}
+box.innerHTML=filtered.map(entry=>{
+ const label=financeDisplayLabel(entry);
+ const statusClass=entry.category==='other'?'good':(isSuccessfulStatus(entry.status)?'good':(['rejected','refused','failed','cancelled','canceled','declined'].includes(normalizedStatus(entry.status))?'bad':'pending'));
+ return `<div class="finance-entry compact ${escapeHTML(entry.category)}">
+ <div class="finance-entry-top"><span class="finance-entry-type">${escapeHTML(label)}</span><span class="finance-status ${statusClass}">${entry.category==='other'?'Confirmé':(statusClass==='good'?'Succès':statusClass==='bad'?'Rejeté':'En cours')}</span></div>
+ <div class="finance-entry-date">${escapeHTML(renderEntriesDate(entry.date))}</div>
+ <div class="finance-entry-amount">${money(entry.amount)}</div>
+ ${entry.category==='other'&&entry.description?`<p class="finance-entry-description">${escapeHTML(entry.description)}</p>`:''}
+ </div>`;
+}).join('');
 }
 
 async function loadFinanceHistory(){
@@ -2245,67 +2297,29 @@ const box=document.getElementById('financeHistory');
 if(!box||!currentUser)return;
 box.innerHTML='<div class="team-message">Chargement des opérations...</div>';
 financeEntries=[];
-
 try{
 const [depositsResult,withdrawalsResult,transactionsResult]=await Promise.all([
 supabaseClient.from('deposits').select('id,amount,payment_method,reference,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(200),
 supabaseClient.from('withdrawals').select('id,amount,payment_method,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(200),
 supabaseClient.from('aigolci_wallet_transactions').select('id,transaction_type,amount_cdf,description,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(300)
 ]);
-
 if(depositsResult.error)throw new Error('Dépôts : '+depositsResult.error.message);
 if(withdrawalsResult.error)throw new Error('Retraits : '+withdrawalsResult.error.message);
 if(transactionsResult.error)throw new Error('Portefeuille : '+transactionsResult.error.message);
-
 const entries=[];
-
-(depositsResult.data||[]).forEach(item=>entries.push({
-id:'deposit-'+item.id,
-category:'deposit',
-label:'Dépôt',
-amount:item.amount,
-method:item.payment_method,
-description:item.reference||'Demande de recharge',
-status:item.status||'pending',
-date:item.created_at
-}));
-
-(withdrawalsResult.data||[]).forEach(item=>entries.push({
-id:'withdrawal-'+item.id,
-category:'withdrawal',
-label:'Retrait',
-amount:item.amount,
-method:item.payment_method,
-description:'Demande de retrait',
-status:item.status||'pending',
-date:item.created_at
-}));
-
+(depositsResult.data||[]).forEach(item=>entries.push({id:'deposit-'+item.id,category:'deposit',label:'Recharge',amount:item.amount,method:item.payment_method,description:item.reference||'',status:item.status||'pending',date:item.created_at}));
+(withdrawalsResult.data||[]).forEach(item=>entries.push({id:'withdrawal-'+item.id,category:'withdrawal',label:'Retrait',amount:item.amount,method:item.payment_method,description:'',status:item.status||'pending',date:item.created_at}));
 (transactionsResult.data||[]).forEach(item=>{
-const category=getWalletTransactionCategory(item.transaction_type);
-if(!category)return;
-entries.push({
-id:'wallet-'+item.id,
-category:category.key,
-label:category.label,
-amount:item.amount_cdf,
-method:'',
-description:item.description||item.transaction_type||'Opération du portefeuille',
-status:'approved',
-date:item.created_at
+ const category=getWalletTransactionCategory(item.transaction_type);if(!category)return;
+ entries.push({id:'wallet-'+item.id,category:'other',label:category.label,amount:item.amount_cdf,method:'',description:item.description||category.label,status:'approved',date:item.created_at});
 });
-});
-
 entries.sort((a,b)=>new Date(b.date||0).getTime()-new Date(a.date||0).getTime());
 financeEntries=entries;
-financeCurrentFilter='all';
-document.querySelectorAll('.finance-filter').forEach(button=>button.classList.toggle('active',button.dataset.filter==='all'));
+const selected=document.querySelector('.finance-filter[data-filter="'+financeCurrentFilter+'"]');
+if(!selected)financeCurrentFilter='other';
+document.querySelectorAll('.finance-filter').forEach(button=>button.classList.toggle('active',button.dataset.filter===financeCurrentFilter));
 renderFinanceEntries();
-
-}catch(error){
-console.error('Historique financier :',error);
-box.innerHTML='<div class="team-message">Historique indisponible : '+escapeHTML(error.message)+'</div>';
-}
+}catch(error){console.error('Historique financier :',error);box.innerHTML='<div class="team-message">Historique indisponible : '+escapeHTML(error.message)+'</div>';}
 }
 
 async function renderActiveProducts(){
@@ -3140,6 +3154,69 @@ box.innerHTML=adminData.transactions.map(item=>`
 console.error('Historique global administrateur :',error);
 box.innerHTML='<tr><td colspan="6">Historique indisponible : '+escapeHTML(error.message)+'</td></tr>';
 }
+}
+
+let adminChatConversations=[];
+let adminChatSelectedUserId=null;
+
+function adminChatMemberInfo(userId){
+return (adminData.members||[]).find(m=>String(m.member_id||m.id||'')===String(userId))||{};
+}
+
+async function loadAdminSupportChat(){
+const list=document.getElementById('adminChatMemberList');
+if(!list||!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin')return;
+list.innerHTML='<div class="team-message">Chargement des conversations...</div>';
+try{
+if(!Array.isArray(adminData.members)||!adminData.members.length)await loadAdminMembers();
+const {data,error}=await supabaseClient.from('aigolci_chat_messages').select('id,user_id,message,sender_role,created_at,is_read').order('created_at',{ascending:false}).limit(600);
+if(error)throw error;
+const latestByUser=new Map();
+(data||[]).forEach(row=>{const uid=String(row.user_id);if(!latestByUser.has(uid))latestByUser.set(uid,{...row,unread:0});const item=latestByUser.get(uid);if(row.sender_role==='member'&&row.is_read===false)item.unread++;});
+adminChatConversations=[...latestByUser.values()];
+if(!adminChatConversations.length){list.innerHTML='<div class="team-message">Aucun message reçu pour le moment.</div>';return;}
+list.innerHTML=adminChatConversations.map(row=>{
+ const member=adminChatMemberInfo(row.user_id),name=member.full_name||member.phone||'Membre';
+ return `<button type="button" class="admin-chat-member ${String(row.user_id)===String(adminChatSelectedUserId)?'active':''}" onclick="openAdminChatConversation('${escapeHTML(row.user_id)}')"><strong>${escapeHTML(name)}</strong>${row.unread?` <span class="status-badge bad">${row.unread} nouveau(x)</span>`:''}<small>${escapeHTML(member.phone||row.user_id)}<br>${escapeHTML(String(row.message||'').slice(0,90))}</small></button>`;
+}).join('');
+if(adminChatSelectedUserId&&adminChatConversations.some(x=>String(x.user_id)===String(adminChatSelectedUserId)))await openAdminChatConversation(adminChatSelectedUserId);
+}catch(error){console.error('Chat admin:',error);list.innerHTML='<div class="team-message">Impossible de charger les messages : '+escapeHTML(error.message)+'</div>';}
+}
+
+async function openAdminChatConversation(userId){
+adminChatSelectedUserId=String(userId);
+const member=adminChatMemberInfo(userId);
+const title=document.getElementById('adminChatCurrentTitle');
+const box=document.getElementById('adminChatMessages');
+if(title)title.textContent=(member.full_name||member.phone||'Membre')+' • '+(member.phone||userId);
+if(box)box.innerHTML='<div class="team-message">Chargement des messages...</div>';
+document.querySelectorAll('.admin-chat-member').forEach(button=>button.classList.toggle('active',button.getAttribute('onclick')?.includes(String(userId))));
+try{
+const {data,error}=await supabaseClient.from('aigolci_chat_messages').select('id,user_id,message,sender_role,created_at,is_read').eq('user_id',userId).order('created_at',{ascending:true}).limit(300);
+if(error)throw error;
+if(!data?.length){box.innerHTML='<div class="team-message">Aucun message.</div>';return;}
+box.innerHTML='';
+data.forEach(row=>{
+ const bubble=document.createElement('div');bubble.className='chat-bubble '+(row.sender_role==='admin'?'mine':'theirs');bubble.textContent=row.message;
+ const time=document.createElement('div');time.className='chat-time';time.textContent=new Date(row.created_at).toLocaleString('fr-FR');bubble.appendChild(time);box.appendChild(bubble);
+});
+box.scrollTop=box.scrollHeight;
+const unreadIds=data.filter(row=>row.sender_role==='member'&&row.is_read===false).map(row=>row.id);
+if(unreadIds.length){const {error:updateError}=await supabaseClient.from('aigolci_chat_messages').update({is_read:true}).in('id',unreadIds);if(updateError)console.warn('Marquage lecture chat:',updateError.message);}
+}catch(error){box.innerHTML='<div class="team-message">Conversation indisponible : '+escapeHTML(error.message)+'</div>';}
+}
+
+async function sendAdminChatReply(){
+const input=document.getElementById('adminChatReplyInput'),status=document.getElementById('adminChatStatus');
+const message=input?.value.trim();
+if(!message||!adminChatSelectedUserId)return;
+if(!currentUser||String(currentProfile?.role||'').toLowerCase()!=='admin'){alert('Accès administrateur refusé.');return;}
+try{
+const {error}=await supabaseClient.from('aigolci_chat_messages').insert({user_id:adminChatSelectedUserId,message,sender_role:'admin'});
+if(error)throw error;
+input.value='';if(status)status.textContent='Réponse envoyée au membre.';
+await openAdminChatConversation(adminChatSelectedUserId);await loadAdminSupportChat();
+}catch(error){if(status)status.textContent='Envoi impossible : '+error.message;}
 }
 
 async function logout(){
