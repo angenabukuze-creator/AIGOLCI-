@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101D35">
 <meta name="description" content="GOLD'S - Plateforme dédiée aux matières premières et équipements miniers en RDC.">
+<link rel="manifest" href="/manifest.json">
+<meta name="application-name" content="GOLD'S">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GOLD'S">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>GOLD'S - Plateforme</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -3272,6 +3278,20 @@ if(event==='SIGNED_OUT')showAuthScreen();
 });
 
 initializeApp();
+</script>
+<script>
+// Enregistrement PWA GOLD'S pour PWABuilder et Android.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js", { scope: "/" })
+      .then(function (registration) {
+        console.log("GOLD'S : Service Worker actif", registration.scope);
+      })
+      .catch(function (error) {
+        console.error("GOLD'S : échec du Service Worker", error);
+      });
+  });
+}
 </script>
 </body>
 </html>
