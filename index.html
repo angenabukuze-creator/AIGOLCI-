@@ -259,6 +259,21 @@ button{cursor:pointer}
 .welcome-notice-card h2{text-align:center;color:var(--navy);font-size:20px;margin-bottom:12px}
 .welcome-notice-card p{color:#465267;font-size:14px;line-height:1.55;margin:0 0 9px}
 .welcome-notice-card button{width:100%;border:0;border-radius:11px;padding:14px;margin-top:9px;background:var(--navy);color:#fff;font-weight:bold;font-size:15px}
+.welcome-notice-card{max-height:88vh;overflow-y:auto}
+.welcome-investment-wrap{margin:14px 0 4px;padding:12px;background:#F1FAF9;border:1px solid #B8E3E2;border-radius:12px}
+.welcome-investment-wrap h3{font-size:14px;color:var(--navy);margin-bottom:6px}
+.welcome-investment-note{font-size:11px!important;color:#64748b!important;line-height:1.45!important}
+.welcome-investment-table{overflow-x:auto;background:white;border-radius:8px;margin-top:8px}
+.welcome-investment-table table{width:100%;border-collapse:collapse;min-width:460px}
+.welcome-investment-table th,.welcome-investment-table td{padding:8px 7px;border-bottom:1px solid #e8eeee;text-align:left;font-size:10px;white-space:nowrap}
+.welcome-investment-table th{background:#DDF2F1;color:var(--navy)}
+.deposit-step-card{background:white;border:1px solid #dcebea;border-radius:13px;padding:14px;margin:12px 0;box-shadow:var(--shadow)}
+.deposit-step-card h3{color:var(--navy);margin-bottom:10px;font-size:16px}
+.deposit-order{background:#F1FAF9;padding:10px;border-radius:8px;font-weight:bold;color:var(--navy);overflow-wrap:anywhere}
+.deposit-instruction-list{padding-left:20px;line-height:1.8;color:#394456;font-size:13px}
+.deposit-countdown{font-weight:bold;color:#1676bd}
+.deposit-bottom-actions{position:sticky;bottom:0;background:#fff;padding:10px 0 calc(8px + env(safe-area-inset-bottom));}
+
 @keyframes welcomeSlideUp{from{transform:translateY(35px);opacity:.5}to{transform:translateY(0);opacity:1}}
 
 .active-product-progress{height:8px;background:#e8e8e8;border-radius:20px;overflow:hidden;margin-top:8px}
@@ -725,6 +740,11 @@ La transparence, la sécurité des transactions et le respect des utilisateurs s
     <p>Votre espace GOLD'S vous ouvre les portes d'une plateforme dédiée aux matières premières et équipements miniers en RDC.</p>
     <p>Découvrez nos produits, suivez vos activités et gérez votre espace personnel en toute simplicité.</p>
     <p>Merci de faire confiance à GOLD'S. Construisons ensemble de nouvelles opportunités !</p>
+    <div class="welcome-investment-wrap">
+      <h3>📊 Tableau des produits et investissements</h3>
+      <p class="welcome-investment-note">Consultez les prix, revenus et durées actuellement configurés dans le catalogue GOLD'S.</p>
+      <div id="welcomeInvestmentTable" class="welcome-investment-table"><div class="team-message">Chargement du catalogue...</div></div>
+    </div>
     <button type="button" onclick="closeWelcomeNotice()">D'ACCORD</button>
   </div>
 </div>
@@ -1464,6 +1484,20 @@ function showWelcomeNotice(){
 const notice=document.getElementById('welcomeNotice');
 if(!notice||!currentUser)return;
 notice.style.display='flex';
+loadWelcomeInvestmentTable();
+}
+async function loadWelcomeInvestmentTable(){
+const box=document.getElementById('welcomeInvestmentTable');
+if(!box||!supabaseClient)return;
+try{
+const {data,error}=await supabaseClient.from('aigolci_products')
+.select('product_code,product_name,category,price_cdf,daily_income_cdf,advertised_total_cdf,duration_days,is_active')
+.eq('is_active',true).order('category').order('price_cdf');
+if(error)throw error;
+const rows=data||[];
+if(!rows.length){box.innerHTML='<div class="team-message">Aucun produit actif à afficher pour le moment.</div>';return;}
+box.innerHTML='<table><thead><tr><th>Code</th><th>Produit</th><th>Prix</th><th>Revenu/jour</th><th>Total annoncé</th><th>Durée</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+escapeHTML(r.product_code||'—')+'</td><td>'+escapeHTML(r.product_name||'—')+'</td><td>'+money(r.price_cdf||0)+'</td><td>'+money(r.daily_income_cdf||0)+'</td><td>'+money(r.advertised_total_cdf||0)+'</td><td>'+escapeHTML(r.duration_days??'—')+' j</td></tr>').join('')+'</tbody></table>';
+}catch(error){console.warn('Tableau d’investissement accueil :',error);box.innerHTML='<div class="team-message">Le catalogue sera affiché dès que les produits actifs seront disponibles.</div>';}
 }
 function closeWelcomeNotice(){
 const notice=document.getElementById('welcomeNotice');
@@ -1666,10 +1700,12 @@ const address=publicSettings[item.addressKey]||'';
 return `<strong>${escapeHTML(method)}</strong><br>Adresse de réception :<br><strong>${escapeHTML(address)}</strong><br><span style="color:#a11">Vérifiez le réseau avant tout transfert.</span>`;
 }
 
+let mobileDepositOrder=null;
+let mobileDepositTimer=null;
+
 function renderRecharge(){
 const content=document.getElementById('subContent');
-paymentCoordinatesCopied=false;
-currentPaymentMethod='';
+paymentCoordinatesCopied=false;currentPaymentMethod='';mobileDepositOrder=null;
 content.innerHTML=`
 <h3>Choisissez votre mode de paiement</h3>
 <div class="payment-choice">
@@ -1677,161 +1713,121 @@ content.innerHTML=`
 <button class="payment-option" id="cryptoOption" onclick="selectPaymentMode('crypto')">GOLD'S-2<br>CRYPTO-MONNAIE</button>
 </div>
 <div id="paymentMethods" class="payment-list"></div>
-<h3 style="margin-top:14px">Coordonnées de paiement</h3>
-<div id="paymentInstructions" class="info-box">Sélectionnez un opérateur pour afficher immédiatement son numéro ou son adresse.</div>
-<div id="paymentCopyMessage" class="auth-message"></div>
-<div id="rechargeFields" style="display:none">
-<hr style="border:0;border-top:1px solid #eee;margin:16px 0">
-<h3>Informations de votre transfert</h3>
-<div class="field"><label>Montant à recharger (FC)</label><input id="rechargeAmount" type="number" min="15500" step="1" placeholder="Saisir le montant" required></div>
-<div class="field"><label id="senderNumberLabel">Numéro qui va envoyer l'argent</label><input id="senderNumber" type="text" maxlength="100" placeholder="Numéro utilisé pour l'envoi" required></div>
-<div class="field"><label>ID de transaction ou SMS reçu de l'opérateur</label><textarea id="rechargeReference" maxlength="250" placeholder="Saisissez l'ID de transaction ou les informations du SMS reçu" required></textarea></div>
-<button class="main-button" onclick="submitRecharge()">Soumettre la demande</button>
-<p id="rechargeMessage" class="auth-message"></p>
-</div>`;
+<div id="paymentFlow"></div>`;
 selectPaymentMode('mobile');
 }
 
 function selectPaymentMode(mode){
-currentPaymentMode=mode;
-currentPaymentMethod='';
-paymentCoordinatesCopied=false;
+currentPaymentMode=mode;currentPaymentMethod='';paymentCoordinatesCopied=false;mobileDepositOrder=null;
 document.getElementById('mobileOption').classList.toggle('active',mode==='mobile');
 document.getElementById('cryptoOption').classList.toggle('active',mode==='crypto');
 const methods=mode==='mobile'?['Airtel Money','M-Pesa / Vodacom','Orange Money','Afrimoney']:['BEP20','TRC20 (TRX, USDT)'];
-const box=document.getElementById('paymentMethods');
-box.innerHTML='';
-methods.forEach(method=>{
-const button=document.createElement('button');
-button.className='payment-method';
-button.innerHTML=getOperatorLogo(method)+'<span>'+escapeHTML(method)+'</span>';
-button.onclick=()=>selectPaymentMethod(method,button);
-box.appendChild(button);
-});
-document.getElementById('paymentInstructions').innerHTML='<strong>Coordonnées officielles</strong><br>Sélectionnez un opérateur ci-dessus pour afficher son numéro ou son adresse. Cette zone restera affichée pendant votre recharge.';
-document.getElementById('paymentCopyMessage').textContent='';
-document.getElementById('rechargeFields').style.display='none';
+const box=document.getElementById('paymentMethods');box.innerHTML='';
+methods.forEach(method=>{const button=document.createElement('button');button.className='payment-method';button.innerHTML=getOperatorLogo(method)+'<span>'+escapeHTML(method)+'</span>';button.onclick=()=>selectPaymentMethod(method,button);box.appendChild(button);});
+document.getElementById('paymentFlow').innerHTML='<div class="info-box">Sélectionnez votre moyen de paiement pour continuer.</div>';
 }
 
 function selectPaymentMethod(method,button){
-currentPaymentMethod=method;
-paymentCoordinatesCopied=false;
-document.querySelectorAll('.payment-method').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-document.getElementById('paymentInstructions').innerHTML=getPaymentInformation(method)+'<button type="button" class="copy-button" onclick="copyPaymentCoordinates()">Copier le numéro / l’adresse de paiement</button>';
-document.getElementById('paymentCopyMessage').textContent='';
-const item=paymentMethods[method];
-const senderLabel=document.getElementById('senderNumberLabel');
-const senderInput=document.getElementById('senderNumber');
-if(item.type==='crypto'){
-senderLabel.textContent='Adresse du portefeuille qui va envoyer les fonds';
-senderInput.placeholder='Adresse du portefeuille expéditeur';
-}else{
-senderLabel.textContent="Numéro qui va envoyer l'argent";
-senderInput.placeholder='Numéro mobile utilisé pour l’envoi';
-}
-document.getElementById('rechargeFields').style.display='block';
+currentPaymentMethod=method;paymentCoordinatesCopied=false;
+document.querySelectorAll('.payment-method').forEach(b=>b.classList.remove('active'));button.classList.add('active');
+if(paymentMethods[method].type==='crypto'){renderCryptoPayment(method);return;}
+renderMobileAmountStep(method);
 }
 
-async function copyPaymentCoordinates(){
-const message=document.getElementById('paymentCopyMessage');
-const item=paymentMethods[currentPaymentMethod];
-if(!item){
-message.textContent='Choisissez d’abord un moyen de paiement.';
-message.className='auth-message error';
-return;
+function renderMobileAmountStep(method){
+const info=paymentMethods[method];
+const number=String(publicSettings[info.numberKey]||'').trim();
+const name=String(publicSettings[info.nameKey]||'').trim();
+const flow=document.getElementById('paymentFlow');
+flow.innerHTML=`<div class="deposit-step-card"><h3>1. Montant de recharge</h3>
+<div class="info-box"><strong>${escapeHTML(method)}</strong><br>Opération : <strong>${method==='Airtel Money'?'Retrait auprès d’un agent':method==='M-Pesa / Vodacom'?'Envoi d’argent':'Transfert d’argent'}</strong><br>Compte bénéficiaire : <strong>${escapeHTML(number||'Non configuré')}</strong><br>Nom : <strong>${escapeHTML(name||'Non configuré')}</strong></div>
+<div class="field"><label>Montant à recharger (FC)</label><input id="mobileDepositAmount" type="number" min="15500" step="1" placeholder="Saisir le montant"></div>
+<div class="field"><label>Votre numéro mobile</label><input id="mobileSenderNumber" type="tel" maxlength="20" placeholder="Numéro utilisé pour l’opération"></div>
+<button class="main-button" onclick="showMobilePaymentInstructions()">Continuer vers le paiement</button></div>`;
 }
-let coordinates=item.type==='mobile'?String(publicSettings[item.numberKey]||'').trim():String(publicSettings[item.addressKey]||'').trim();
-if(!coordinates){
-message.textContent='Les coordonnées de ce moyen de paiement ne sont pas disponibles. Contactez le service client.';
-message.className='auth-message error';
-return;
+
+function mobileUssdInstructions(method,number,amount){
+const n=escapeHTML(number),a=escapeHTML(money(amount));
+if(method==='Airtel Money')return {code:'*501#',label:'Retrait auprès d’un agent',steps:[`Composez *501# sur votre téléphone Airtel.`,`Choisissez 2 – CDF.`,`Choisissez 2 – Retrait Argent.`,`Choisissez 1 – Auprès d’un agent.`,`Entrez le numéro de l’agent / bénéficiaire : ${n}.`,`Entrez le montant : ${a}.`,`Vérifiez les informations et confirmez sur votre téléphone avec votre PIN secret.`]};
+if(method==='Orange Money')return {code:'*144#',label:'Transfert national',steps:[`Composez *144#.`,`Choisissez votre compte Franc (CDF).`,`Choisissez 1 – Je transfère l’argent.`,`Choisissez 1 – Transfert National.`,`Entrez le numéro bénéficiaire : ${n}.`,`Entrez le montant : ${a}.`,`Vérifiez le nom et les frais affichés, puis confirmez avec votre code secret.`]};
+if(method==='Afrimoney')return {code:'*1020#',label:'Envoi d’argent',steps:[`Composez *1020# puis validez.`,`Choisissez la devise CDF.`,`Sélectionnez « Envoi Argent ».`,`Entrez le numéro du bénéficiaire : ${n}.`,`Entrez le montant : ${a}.`,`Vérifiez les informations et confirmez avec votre PIN Afrimoney.`]};
+return {code:'*1222#',label:'Envoi / transfert M-Pesa',steps:[`Composez *1222# puis validez.`,`Choisissez l’option d’envoi ou de transfert d’argent dans le menu M-Pesa.`,`Entrez le numéro du bénéficiaire : ${n}.`,`Entrez le montant : ${a}.`,`Vérifiez le nom du bénéficiaire et les frais affichés avant de confirmer avec votre PIN M-Pesa.`]};
 }
-let copied=false;
+
+function showMobilePaymentInstructions(){
+const method=currentPaymentMethod;
+const amount=Number(document.getElementById('mobileDepositAmount')?.value);
+const sender=String(document.getElementById('mobileSenderNumber')?.value||'').trim();
+if(!Number.isSafeInteger(amount)||amount<15500){alert('Le montant minimum de recharge est de 15 500 FC.');return;}
+if(sender.replace(/\D/g,'').length<9){alert('Entrez le numéro mobile utilisé pour effectuer le paiement.');return;}
+const info=paymentMethods[method],beneficiary=String(publicSettings[info.numberKey]||'').trim(),beneficiaryName=String(publicSettings[info.nameKey]||'').trim();
+if(!beneficiary){alert('Le numéro bénéficiaire de '+method+' n’est pas encore configuré dans l’administration.');return;}
+mobileDepositOrder='GDS-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+const instructions=mobileUssdInstructions(method,beneficiary,amount);
+const flow=document.getElementById('paymentFlow');
+flow.innerHTML=`<div class="deposit-step-card"><h3>2. Effectuez le paiement</h3>
+<div class="deposit-order">Commande : ${escapeHTML(mobileDepositOrder)}</div>
+<p style="margin:10px 0;line-height:1.6">Montant : <strong>${money(amount)}</strong><br>Votre numéro : <strong>${escapeHTML(sender)}</strong><br>Compte bénéficiaire : <strong>${escapeHTML(beneficiary)}</strong><br>Nom du bénéficiaire : <strong>${escapeHTML(beneficiaryName||'—')}</strong><br>Opération : <strong>${escapeHTML(instructions.label)}</strong></p>
+<div class="info-box">Composez le code USSD de votre opérateur : <strong>${escapeHTML(instructions.code)}</strong><br><a class="main-button" style="display:block;text-align:center;text-decoration:none;padding:12px" href="tel:${instructions.code.replace('#','%23')}">☎ Ouvrir le clavier USSD ${escapeHTML(instructions.code)}</a></div>
+<h3>Étapes de paiement</h3><ol class="deposit-instruction-list">${instructions.steps.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')}</ol>
+<p style="margin-top:12px">Temps indicatif pour soumettre la demande : <span class="deposit-countdown" id="mobileDepositCountdown">30:00</span></p>
+<div class="deposit-bottom-actions"><button class="main-button" onclick="showMobileTransactionConfirmation()">J’ai effectué le paiement</button><button class="secondary-button" onclick="renderMobileAmountStep(currentPaymentMethod)">Retour</button></div></div>`;
+window.mobileDepositExpiresAt=Date.now()+30*60*1000;
+if(mobileDepositTimer)clearInterval(mobileDepositTimer);
+mobileDepositTimer=setInterval(()=>{const el=document.getElementById('mobileDepositCountdown');if(!el){clearInterval(mobileDepositTimer);return;}const left=Math.max(0,Math.ceil((window.mobileDepositExpiresAt-Date.now())/1000));el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left===0){clearInterval(mobileDepositTimer);el.textContent='Temps écoulé – vous pouvez toujours soumettre votre référence.';}},1000);
+window.mobileDepositData={amount,sender,beneficiary,method};
+}
+
+function showMobileTransactionConfirmation(){
+const flow=document.getElementById('paymentFlow');
+flow.innerHTML=`<div class="deposit-step-card"><h3>3. Confirmez votre transaction</h3><p style="line-height:1.6">Après avoir effectué le transfert sur votre téléphone, saisissez l’identifiant de transaction exact reçu par SMS de l’opérateur.</p>
+<div class="deposit-order">Commande : ${escapeHTML(mobileDepositOrder||'—')}</div>
+<div class="field" style="margin-top:12px"><label>ID de transaction reçu par SMS</label><input id="mobileTransactionId" maxlength="180" placeholder="Ex. référence de transaction SMS"></div>
+<button class="main-button" onclick="submitMobileRecharge()">Soumettre l’ID de transaction</button>
+<button class="secondary-button" onclick="showMobilePaymentInstructions()">Retour aux instructions</button><p id="mobileDepositMessage" class="auth-message"></p></div>`;
+}
+
+async function submitMobileRecharge(){
+const msg=document.getElementById('mobileDepositMessage');
+const tx=String(document.getElementById('mobileTransactionId')?.value||'').trim();
+if(tx.length<4){msg.textContent='Saisissez l’identifiant exact reçu par SMS.';msg.className='auth-message error';return;}
+if(!window.mobileDepositData||!mobileDepositOrder){msg.textContent='Cette commande de recharge n’est plus disponible. Recommencez.';msg.className='auth-message error';return;}
+const d=window.mobileDepositData;
+msg.textContent='Soumission en cours…';msg.className='auth-message';
 try{
-if(navigator.clipboard&&window.isSecureContext){
-await navigator.clipboard.writeText(coordinates);
-copied=true;
-}else{
-const temporary=document.createElement('textarea');
-temporary.value=coordinates;
-temporary.setAttribute('readonly','');
-temporary.style.position='fixed';
-temporary.style.opacity='0';
-temporary.style.left='-9999px';
-document.body.appendChild(temporary);
-temporary.select();
-temporary.setSelectionRange(0,temporary.value.length);
-copied=document.execCommand('copy');
-temporary.remove();
-}
-}catch(error){
-console.warn('Copie des coordonnées impossible :',error);
-}
-if(!copied){
-message.textContent='Copie impossible sur cet appareil. Vous pouvez sélectionner le numéro affiché.';
-message.className='auth-message error';
-return;
-}
-paymentCoordinatesCopied=true;
-message.textContent='Coordonnées copiées. Le numéro et les informations restent affichés ci-dessus.';
-message.className='auth-message success';
+const reference='Commande: '+mobileDepositOrder+' | Opération: '+(d.method==='Airtel Money'?'Retrait agent':d.method==='M-Pesa / Vodacom'?'Envoi argent':'Transfert argent')+' | Expéditeur: '+d.sender+' | Bénéficiaire: '+d.beneficiary+' | ID transaction SMS: '+tx;
+const {error}=await supabaseClient.rpc('gold_submit_deposit',{p_amount:d.amount,p_payment_method:d.method,p_reference:reference});
+if(error)throw error;
+if(mobileDepositTimer)clearInterval(mobileDepositTimer);
+document.getElementById('paymentFlow').innerHTML='<div class="deposit-step-card"><h3>✓ Demande envoyée</h3><p style="line-height:1.7">Votre demande de recharge '+money(d.amount)+' a été transmise à GOLD’S. Le portefeuille sera crédité uniquement après vérification et approbation par l’administration.</p><div class="deposit-order">Commande : '+escapeHTML(mobileDepositOrder)+'</div><button class="main-button" onclick="renderRecharge()">Terminer</button></div>';
+}catch(error){console.error(error);msg.textContent='Échec de soumission : '+error.message;msg.className='auth-message error';}
 }
 
-async function submitRecharge(){
-const msg=document.getElementById('rechargeMessage');
-if(!currentPaymentMethod){
-msg.textContent='Sélectionnez d’abord un opérateur de paiement.';
-msg.className='auth-message error';
-return;
+/* Le parcours crypto existant est conservé : mêmes réseaux, mêmes coordonnées et même RPC. */
+function renderCryptoPayment(method){
+const item=paymentMethods[method];
+const address=String(publicSettings[item.addressKey]||'').trim();
+const flow=document.getElementById('paymentFlow');
+flow.innerHTML=`<h3 style="margin-top:14px">Coordonnées crypto</h3><div class="info-box"><strong>${escapeHTML(method)}</strong><br>Adresse de réception :<br><strong>${escapeHTML(address||'Adresse non configurée')}</strong><br><span style="color:#a11">Vérifiez le réseau avant tout transfert.</span><button type="button" class="copy-button" onclick="copyPaymentCoordinates()">Copier l’adresse</button></div>
+<div class="deposit-step-card"><h3>Informations de votre transfert crypto</h3><div class="field"><label>Montant à recharger (FC)</label><input id="rechargeAmount" type="number" min="15500" step="1" placeholder="Saisir le montant"></div><div class="field"><label>Adresse du portefeuille expéditeur</label><input id="senderNumber" maxlength="120" placeholder="Adresse du portefeuille expéditeur"></div><div class="field"><label>ID de transaction / hash</label><textarea id="rechargeReference" maxlength="250" placeholder="Saisissez le hash de transaction"></textarea></div><button class="main-button" onclick="submitCryptoRecharge()">Soumettre la demande</button><p id="rechargeMessage" class="auth-message"></p></div>`;
 }
+async function copyPaymentCoordinates(){
+const message=document.getElementById('paymentFlow');const item=paymentMethods[currentPaymentMethod];
+if(!item)return;
+const coordinates=item.type==='mobile'?String(publicSettings[item.numberKey]||'').trim():String(publicSettings[item.addressKey]||'').trim();
+if(!coordinates){alert('Coordonnées non configurées dans l’administration.');return;}
+try{await navigator.clipboard.writeText(coordinates);alert('Coordonnées copiées.');}catch(e){alert('Copie indisponible. Sélectionnez le numéro affiché.');}
+}
+async function submitCryptoRecharge(){
+const msg=document.getElementById('rechargeMessage');
 const amount=Number(document.getElementById('rechargeAmount').value);
 const sender=document.getElementById('senderNumber').value.trim();
 const transactionReference=document.getElementById('rechargeReference').value.trim();
-
-if(!Number.isSafeInteger(amount)||amount<15500){
-msg.textContent='Montant invalide. Le minimum est de 15 500 FC.';
-msg.className='auth-message error';
-return;
+if(!Number.isSafeInteger(amount)||amount<15500){msg.textContent='Montant invalide. Le minimum est de 15 500 FC.';msg.className='auth-message error';return;}
+if(sender.length<20||transactionReference.length<8){msg.textContent='Renseignez l’adresse expéditrice et le hash de transaction.';msg.className='auth-message error';return;}
+msg.textContent='Envoi de la demande…';msg.className='auth-message';
+try{const reference='Expéditeur: '+sender+' | Transaction / hash: '+transactionReference;const {error}=await supabaseClient.rpc('gold_submit_deposit',{p_amount:amount,p_payment_method:currentPaymentMethod,p_reference:reference});if(error)throw error;msg.textContent='Demande crypto envoyée pour vérification. Le portefeuille sera crédité après approbation.';msg.className='auth-message success';}catch(error){msg.textContent='Demande non envoyée : '+error.message;msg.className='auth-message error';}
 }
-if(sender.length<6){
-msg.textContent='Renseignez le numéro ou l’adresse depuis lequel le transfert a été effectué.';
-msg.className='auth-message error';
-return;
-}
-if(transactionReference.length<3){
-msg.textContent='Renseignez l’ID de transaction ou les informations du SMS reçu.';
-msg.className='auth-message error';
-return;
-}
-
-const reference='Expéditeur : '+sender+' | Transaction / SMS : '+transactionReference;
-msg.textContent='Envoi de la demande...';
-msg.className='auth-message';
-
-try{
-const {data,error}=await supabaseClient.rpc('gold_submit_deposit',{
-p_amount:amount,
-p_payment_method:currentPaymentMethod,
-p_reference:reference
-});
-if(error)throw error;
-
-msg.textContent='Demande de recharge envoyée. Elle sera traitée après vérification du paiement.';
-msg.className='auth-message success';
-document.getElementById('rechargeAmount').value='';
-document.getElementById('senderNumber').value='';
-document.getElementById('rechargeReference').value='';
-paymentCoordinatesCopied=false;
-document.getElementById('rechargeFields').style.display='none';
-document.getElementById('paymentCopyMessage').textContent='Votre demande a été envoyée. Les coordonnées de paiement restent affichées.';
-}catch(error){
-console.error(error);
-msg.textContent='Demande non envoyée : '+error.message;
-msg.className='auth-message error';
-}
-}
-
 /* CHARGEMENT DU COMPTE DE RETRAIT */
 async function loadWithdrawalAccounts(){
 withdrawalAccounts=[];
